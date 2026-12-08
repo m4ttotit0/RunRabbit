@@ -32,6 +32,9 @@ var supports_two_players: bool = false
 ##Si el jugador completa el nivel, suena la musica de victoria.
 var sonido_victoria: AudioStreamPlayer
 const HAPPY_WHEELS_AUDIO = preload("res://assets/sounds/happy_wheels.mp3")
+## Si el jugador muere por cualquiera de las trampas o rami, suena el sonido de screamer.
+var sonido_screamer: AudioStreamPlayer
+const SCREAMER_AUDIO = preload("res://assets/sounds/screamer_sound.mp3")
 ## Texto que aparece al llegar a la meta.
 var win_text: String = "¡Final del nivel!"
 ## Si es true, aparece el "enemigo" que persigue al jugador copiando su
@@ -65,6 +68,11 @@ func _ready() -> void:
 	sonido_victoria.stream = HAPPY_WHEELS_AUDIO
 	sonido_victoria.process_mode = Node.PROCESS_MODE_ALWAYS
 	add_child(sonido_victoria)
+	
+	sonido_screamer = AudioStreamPlayer.new()
+	sonido_screamer.stream = SCREAMER_AUDIO
+	sonido_screamer.process_mode =Node.PROCESS_MODE_ALWAYS
+	add_child(sonido_screamer)
 	if win_panel:
 		win_panel.visible = false
 		# Para que los botones funcionen con el juego en pausa.
@@ -365,6 +373,8 @@ func mostrar_screamer() -> void:
 
 	if screamer and randf() < 0.2:
 		screamer.show()
+		if sonido_screamer:
+			sonido_screamer.play(0.3) ## Salta los primeros 0.3 segundos de silencio del audio
 		await get_tree().create_timer(1.5).timeout
 
 	# Si hay checkpoint, el nivel recargado pone al jugador ahí

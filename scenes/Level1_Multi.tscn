@@ -1,12 +1,12 @@
 [gd_scene format=3 uid="uid://b4q6qbt8lasjd"]
 
 [ext_resource type="Script" uid="uid://plm5oj3kwk0q" path="res://scripts/Level1_Multi.gd" id="1_fb7ev"]
-[ext_resource type="Texture2D" uid="uid://cictxejohj4f6" path="res://assets/fondo/dessert.png" id="2_fb7ev"]
-[ext_resource type="Texture2D" uid="uid://c3fcpi1vcg7ut" path="res://assets/extras/pisos y bloques/17435.png" id="3_vxdkg"]
+[ext_resource type="Texture2D" uid="uid://bn5haet4orf70" path="res://assets/fondo/nether2.png" id="2_kmhve"]
 [ext_resource type="Texture2D" uid="uid://drly336crpeex" path="res://assets/extras/pisos y bloques/17428.png" id="4_2dl0j"]
+[ext_resource type="Texture2D" uid="uid://c65x6lnkg6xtt" path="res://assets/extras/pisos y bloques/plataformaLargaNether.png" id="4_fb7ev"]
 [ext_resource type="Script" uid="uid://b5w7fr7xmyrtf" path="res://scenes/area_2d.gd" id="5_1ek4n"]
-[ext_resource type="Texture2D" uid="uid://ctxyfxywsebaf" path="res://assets/extras/pisos y bloques/19989.png" id="6_q4cb0"]
 [ext_resource type="Script" uid="uid://bddvd13s2xfp4" path="res://scripts/tramp_2.gd" id="7_t0cg2"]
+[ext_resource type="Texture2D" uid="uid://cr0rmjkhv4rp2" path="res://assets/extras/pisos y bloques/plataformaMulti.png" id="7_vxdkg"]
 [ext_resource type="Script" uid="uid://dxykcnes8pkwl" path="res://scripts/tramp_3.gd" id="8_au1f2"]
 [ext_resource type="Texture2D" uid="uid://cxi2vqxawp4ta" path="res://assets/extras/pisos y bloques/17430.png" id="9_0yexa"]
 [ext_resource type="PackedScene" uid="uid://cwx417bt1ib1" path="res://scenes/Player.tscn" id="10_tlii6"]
@@ -161,12 +161,12 @@ script = ExtResource("1_fb7ev")
 [node name="Background2" type="Sprite2D" parent="." unique_id=2101890485]
 position = Vector2(638.75, 324.50003)
 scale = Vector2(0.54088986, 0.3969512)
-texture = ExtResource("2_fb7ev")
+texture = ExtResource("2_kmhve")
 
 [node name="Background2" type="Sprite2D" parent="Background2" unique_id=103412580]
 position = Vector2(2362.41, 1.129)
 scale = Vector2(1.0020456, 1.0016956)
-texture = ExtResource("2_fb7ev")
+texture = ExtResource("2_kmhve")
 flip_h = true
 
 [node name="Player2" parent="." unique_id=1743865288 instance=ExtResource("21_vxdkg")]
@@ -208,9 +208,9 @@ position = Vector2(1124, 28)
 shape = SubResource("RectangleShape2D_ex2iu")
 
 [node name="Sprite2D" type="Sprite2D" parent="Ground" unique_id=740509682]
-position = Vector2(-728, -252)
-scale = Vector2(0.73437506, 0.5842593)
-texture = ExtResource("3_vxdkg")
+position = Vector2(-1032.7891, 26.697002)
+scale = Vector2(0.38123915, 0.968389)
+texture = ExtResource("4_fb7ev")
 
 [node name="Sprite2D" type="Sprite2D" parent="Ground/Sprite2D" unique_id=466142103]
 position = Vector2(2207.3188, -6.846239)
@@ -218,9 +218,9 @@ scale = Vector2(1.0067388, 1.017974)
 texture = ExtResource("4_2dl0j")
 
 [node name="Sprite2D2" type="Sprite2D" parent="Ground" unique_id=854010711]
-position = Vector2(-33, -257)
-scale = Vector2(0.76484376, 0.5972223)
-texture = ExtResource("4_2dl0j")
+position = Vector2(-408.79416, 26.246544)
+scale = Vector2(0.7770354, 0.97487044)
+texture = ExtResource("4_fb7ev")
 
 [node name="AnimationPlayer" type="AnimationPlayer" parent="Ground" unique_id=1609900368]
 libraries/ = SubResource("AnimationLibrary_2meft")
@@ -229,9 +229,9 @@ libraries/ = SubResource("AnimationLibrary_2meft")
 script = ExtResource("5_1ek4n")
 
 [node name="Trampa1" type="Sprite2D" parent="Ground/Tramp1" unique_id=748946721]
-position = Vector2(-808, 24)
-scale = Vector2(0.5237192, 0.5831784)
-texture = ExtResource("6_q4cb0")
+position = Vector2(-805, 30.864555)
+scale = Vector2(0.64356434, 0.5323298)
+texture = ExtResource("7_vxdkg")
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Ground/Tramp1" unique_id=352211242]
 position = Vector2(-818, 13)
@@ -252,13 +252,22 @@ script = ExtResource("8_au1f2")
 [node name="Trampa2" type="Sprite2D" parent="Ground/Tramp3" unique_id=176872899]
 position = Vector2(697, 188.99997)
 scale = Vector2(0.5382868, 0.5894958)
-texture = ExtResource("6_q4cb0")
+texture = ExtResource("7_vxdkg")
 
 [node name="CollisionShape2D2" type="CollisionShape2D" parent="Ground/Tramp3" unique_id=24229962]
 position = Vector2(691, 18)
 scale = Vector2(0.99999994, 0.99999994)
 shape = SubResource("RectangleShape2D_333di")
 debug_color = Color(0.9454673, 7.70092e-06, 0.5946111, 0.41960785)
+
+[node name="PlataformaLargaNether" type="Sprite2D" parent="Ground" unique_id=1735594373]
+position = Vector2(283, 29.75)
+scale = Vector2(0.8430913, 0.9244604)
+texture = ExtResource("4_fb7ev")
+
+[node name="PlataformaLargaNether2" type="Sprite2D" parent="Ground" unique_id=365926344]
+position = Vector2(1169, 24)
+texture = ExtResource("4_fb7ev")
 
 [node name="PlatformB" type="StaticBody2D" parent="." unique_id=86756453]
 position = Vector2(1800, 580)
@@ -268,9 +277,9 @@ position = Vector2(-221.75, 16)
 shape = SubResource("RectangleShape2D_is4ao")
 
 [node name="bloque" type="Sprite2D" parent="PlatformB" unique_id=1589299565]
-position = Vector2(-212.00003, 15.000006)
-scale = Vector2(0.34459448, 0.18971811)
-texture = ExtResource("9_0yexa")
+position = Vector2(-207.99997, 8.000011)
+scale = Vector2(0.53863376, 0.13930348)
+texture = ExtResource("7_vxdkg")
 
 [node name="Sprite2D" type="Sprite2D" parent="PlatformB" unique_id=896680143]
 visible = false
