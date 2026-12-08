@@ -22,9 +22,11 @@ func _ready() -> void:
 
 
 func _unhandled_input(event: InputEvent) -> void:
-	if not (event is InputEventKey and event.pressed and not event.echo):
-		return
-	if event.keycode != KEY_ESCAPE:
+	var is_escape: bool = event is InputEventKey and event.pressed and not event.echo \
+			and event.keycode == KEY_ESCAPE
+	var is_start: bool = event is InputEventJoypadButton and event.pressed \
+			and event.button_index == JOY_BUTTON_START
+	if not (is_escape or is_start):
 		return
 	get_viewport().set_input_as_handled()
 	if root.visible:

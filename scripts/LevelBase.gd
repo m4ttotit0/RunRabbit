@@ -339,6 +339,9 @@ func _win() -> void:
 			win_label.text = win_text
 		win_panel.visible = true
 		get_tree().paused = true
+		var retry := win_panel.get_node_or_null("CenterContainer/PanelContainer/VBoxContainer/HBoxContainer/RetryButton") as Button
+		if retry:
+			retry.grab_focus()
 	else:
 		get_tree().change_scene_to_file(LEVEL_SELECT_SCENE)
 
