@@ -66,6 +66,14 @@ const SCRIPTS_ZONA_MUERTE := ["zona_muerte.gd", "dead.gd", "die.gd"]
 ## Qué tan rápido cambia el volumen (más bajo = transición más suave).
 @export var suavizado_audio: float = 1.2
 
+@export_group("Overlay")
+@export var overlay_activo: bool = true
+@export var radio_overlay_max: float = 1000.0
+@export var radio_overlay_min: float = 120.0
+@export var suavizado_overlay: float = 1.2
+
+const VIGNETTE_SHADER := preload("res://shaders/vignette_proximidad.gdshader")
+
 @onready var sprite: AnimatedSprite2D = $AnimatedSprite2D
 @onready var forma: CollisionShape2D = $CollisionShape2D
 @onready var area: Area2D = $Area2D
@@ -86,6 +94,11 @@ var musica: Node = null
 var musica_volumen_original: float = 0.0
 ## Cercanía suavizada (0 = lejos, 1 = encima) que controla el audio.
 var _cercania_suave: float = 0.0
+
+var _overlay: ColorRect = null
+var _overlay_material: ShaderMaterial = null
+var _overlay_suave: float = 0.0
+var _overlay_tiempo: float = 0.0
 
 
 func _ready() -> void:
@@ -132,6 +145,7 @@ func _iniciar() -> void:
 	else:
 		musica = null
 
+	_crear_overlay()
 	_protocolo_aparicion()
 
 
@@ -224,12 +238,14 @@ func _pies_de(cs: CollisionShape2D, cuerpo: Node2D) -> float:
 func _physics_process(delta: float) -> void:
 	if estado == Estado.DETENIDO:
 		_actualizar_audio(delta, 0.0)
+		_actualizar_overlay(delta, 0.0)
 		return
 	if not is_instance_valid(jugador) or (nivel and nivel.get("jugador_muerto") == true):
 		_detener()
 		return
 	if estado != Estado.PERSIGUIENDO:
 		_actualizar_audio(delta, 0.0)
+		_actualizar_overlay(delta, 0.0)
 		return
 
 	var en_suelo := is_on_floor()
@@ -255,6 +271,7 @@ func _physics_process(delta: float) -> void:
 	_revisar_caida_y_atasco(delta, dx)
 	_actualizar_animacion()
 	_actualizar_audio(delta, _cercania())
+	_actualizar_overlay(delta, _cercania_overlay())
 
 
 func _debe_saltar(dx: float, dy: float) -> bool:
@@ -399,6 +416,52 @@ func _detener() -> void:
 func _exit_tree() -> void:
 	if musica and is_instance_valid(musica):
 		musica.volume_db = musica_volumen_original
+	if is_instance_valid(_overlay):
+		_overlay.queue_free()
+
+
+func _crear_overlay() -> void:
+	if not overlay_activo or nivel == null or is_instance_valid(_overlay):
+		return
+
+	_overlay_material = ShaderMaterial.new()
+	_overlay_material.shader = VIGNETTE_SHADER
+	_overlay_material.set_shader_parameter("intensidad", 0.0)
+
+	_overlay = ColorRect.new()
+	_overlay.name = "OverlayProximidad"
+	_overlay.material = _overlay_material
+	_overlay.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	_overlay.set_anchors_preset(Control.PRESET_FULL_RECT)
+
+	var capa := nivel.get_node_or_null("UI") as CanvasLayer
+	if capa == null:
+		capa = CanvasLayer.new()
+		capa.name = "CapaOverlayProximidad"
+		nivel.add_child(capa)
+	capa.add_child(_overlay)
+	capa.move_child(_overlay, 0)
+
+
+func _cercania_overlay() -> float:
+	var distancia := global_position.distance_to(jugador.global_position)
+	return clampf(inverse_lerp(radio_overlay_max, radio_overlay_min, distancia), 0.0, 1.0)
+
+
+func _actualizar_overlay(delta: float, objetivo: float) -> void:
+	if _overlay_material == null:
+		return
+	_overlay_suave = move_toward(_overlay_suave, objetivo, suavizado_overlay * delta)
+	_overlay_tiempo += delta
+
+	var pulso := 0.0
+	if _overlay_suave > 0.5:
+		var fuerza := smoothstep(0.5, 1.0, _overlay_suave)
+		pulso = (sin(_overlay_tiempo * (3.0 + 7.0 * _overlay_suave)) * 0.5 + 0.5) * fuerza
+
+	_overlay_material.set_shader_parameter("intensidad", _overlay_suave)
+	_overlay_material.set_shader_parameter("pulso", pulso)
+	_overlay.visible = _overlay_suave > 0.001
 
 
 # ---------------------------------------------------------------------------

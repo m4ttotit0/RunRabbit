@@ -1,43 +1,144 @@
 extends Control
 
 @onready var mode_panel: Control = $ModePanel
+@onready var control_panel: Control = $ControlPanel
 @onready var load_panel: Control = $LoadPanel
+@onready var play_button: Button = $LevelSelectButton
+@onready var quit_button: Button = $QuitButton
+@onready var load_yes_button: Button = $LoadPanel/CenterContainer/PanelContainer/VBoxContainer/LoadYesButton
+@onready var one_player_button: Button = $ModePanel/CenterContainer/PanelContainer/VBoxContainer/OnePlayerButton
+@onready var keyboard_button: Button = $ControlPanel/CenterContainer/PanelContainer/VBoxContainer/KeyboardButton
+@onready var control_hint_label: Label = $ControlPanel/CenterContainer/PanelContainer/VBoxContainer/ControlHintLabel
+
+const HINT_NORMAL_COLOR := Color(0.85, 0.9, 1.0)
+const HINT_WARNING_COLOR := Color(1.0, 0.55, 0.55)
 
 
 func _ready() -> void:
 	mode_panel.visible = false
+	control_panel.visible = false
 	# Al abrir el juego se pregunta (una sola vez) si cargar la partida.
 	load_panel.visible = not GameData.load_prompt_shown
+	_sync_background_focus()
+	if load_panel.visible:
+		load_yes_button.grab_focus()
+	else:
+		play_button.grab_focus()
+	Input.joy_connection_changed.connect(_on_joy_connection_changed)
+
+
+func _sync_background_focus() -> void:
+	var panel_open := mode_panel.visible or control_panel.visible or load_panel.visible
+	var mode := Control.FOCUS_NONE if panel_open else Control.FOCUS_ALL
+	play_button.focus_mode = mode
+	quit_button.focus_mode = mode
+
+
+func _unhandled_input(event: InputEvent) -> void:
+	if not event.is_action_pressed("ui_cancel"):
+		return
+	if control_panel.visible:
+		_on_control_back_button_pressed()
+	elif mode_panel.visible:
+		_on_mode_back_button_pressed()
+	else:
+		return
+	get_viewport().set_input_as_handled()
 
 
 func _on_load_yes_button_pressed() -> void:
 	GameData.load_game()
 	GameData.load_prompt_shown = true
 	load_panel.visible = false
+	_sync_background_focus()
+	play_button.grab_focus()
 
 
 func _on_load_no_button_pressed() -> void:
 	GameData.delete_save_and_start_new()
 	GameData.load_prompt_shown = true
 	load_panel.visible = false
+	_sync_background_focus()
+	play_button.grab_focus()
 
 
 func _on_level_select_button_pressed() -> void:
 	mode_panel.visible = true
+	_sync_background_focus()
+	one_player_button.grab_focus()
 
 
 func _on_one_player_button_pressed() -> void:
-	GameData.two_players = false
-	get_tree().change_scene_to_file("res://scenes/LevelSelect.tscn")
+	_open_control_panel(false)
 
 
 func _on_two_players_button_pressed() -> void:
-	GameData.two_players = true
-	get_tree().change_scene_to_file("res://scenes/LevelSelect_multi.tscn")
+	_open_control_panel(true)
 
 
 func _on_mode_back_button_pressed() -> void:
 	mode_panel.visible = false
+	_sync_background_focus()
+	play_button.grab_focus()
+
+
+func _open_control_panel(two_players: bool) -> void:
+	GameData.two_players = two_players
+	mode_panel.visible = false
+	control_panel.visible = true
+	_sync_background_focus()
+	_update_control_hint()
+	keyboard_button.grab_focus()
+
+
+func _on_keyboard_button_pressed() -> void:
+	GameData.input_mode = GameData.InputMode.KEYBOARD
+	_go_to_level_select()
+
+
+func _on_gamepad_button_pressed() -> void:
+	if Input.get_connected_joypads().is_empty():
+		_update_control_hint()
+		return
+	GameData.input_mode = GameData.InputMode.GAMEPAD
+	_go_to_level_select()
+
+
+func _on_control_back_button_pressed() -> void:
+	control_panel.visible = false
+	mode_panel.visible = true
+	one_player_button.grab_focus()
+
+
+func _go_to_level_select() -> void:
+	if GameData.two_players:
+		get_tree().change_scene_to_file("res://scenes/LevelSelect_multi.tscn")
+	else:
+		get_tree().change_scene_to_file("res://scenes/LevelSelect.tscn")
+
+
+func _on_joy_connection_changed(_device: int, _connected: bool) -> void:
+	if control_panel.visible:
+		_update_control_hint()
+
+
+func _update_control_hint() -> void:
+	var pads := Input.get_connected_joypads()
+	var warning := false
+	var text := ""
+	if pads.is_empty():
+		text = "No se detectó ningún control. Conéctalo para usar \"Control de juego\"."
+		warning = true
+	elif not GameData.two_players:
+		text = "Control detectado: %s" % Input.get_joy_name(pads[0])
+	elif pads.size() == 1:
+		text = "Jugador 1: control · Jugador 2: teclado (A, D, W)"
+	else:
+		text = "Jugador 1: control 1 · Jugador 2: control 2"
+	control_hint_label.text = text
+	control_hint_label.add_theme_color_override(
+		"font_color", HINT_WARNING_COLOR if warning else HINT_NORMAL_COLOR
+	)
 
 
 func _on_quit_button_pressed() -> void:

@@ -19,6 +19,14 @@ const TOTAL_LEVELS := 5
 ## Modo de juego elegido: false = un jugador, true = dos jugadores.
 var two_players: bool = false
 
+enum InputMode { KEYBOARD, GAMEPAD }
+var input_mode: int = InputMode.KEYBOARD
+
+
+func uses_gamepad() -> bool:
+	return input_mode == InputMode.GAMEPAD
+
+
 ## Último nivel desbloqueado (el nivel 1 siempre está disponible).
 var unlocked_level: int = 1
 
@@ -51,7 +59,28 @@ var save_path: String = ""
 
 
 func _ready() -> void:
+	process_mode = Node.PROCESS_MODE_ALWAYS
 	_setup_save_folder()
+
+
+func _input(event: InputEvent) -> void:
+	if not (event is InputEventJoypadButton and event.pressed):
+		return
+	if OS.is_debug_build():
+		print("[Control] dispositivo=%d (%s) boton=%d conocido=%s" % [
+			event.device, Input.get_joy_name(event.device), event.button_index,
+			Input.is_joy_known(event.device)])
+
+	var accept: bool = event.button_index == JOY_BUTTON_A
+	if not accept and not Input.is_joy_known(event.device):
+		accept = event.button_index in [JOY_BUTTON_B, JOY_BUTTON_X, JOY_BUTTON_Y]
+	if not accept:
+		return
+
+	var focused := get_viewport().gui_get_focus_owner()
+	if focused is BaseButton and focused.is_visible_in_tree() and not focused.disabled:
+		get_viewport().set_input_as_handled()
+		focused.pressed.emit()
 
 
 # ---------------------------------------------------------------------------

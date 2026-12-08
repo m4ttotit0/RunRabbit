@@ -8,31 +8,15 @@ var was_on_the_floor = true
 const SPEED = 500.0
 const JUMP_VELOCITY = -850.0
 
-## 1 = WASD, 2 = flechas.
+const PlayerInputScript := preload("res://scripts/PlayerInput.gd")
+
 @export var player_id: int = 2
 
-var _left: Array[String] = []
-var _right: Array[String] = []
-var _jump: Array[String] = []
+var _controls
 
 func _ready() -> void: #Para que lo reconozcan las trampas
 	add_to_group("jugador")
-	# Fuerza a que Player 2 use siempre p2_left, p2_right y p2_jump (A, D, W)
-	_left = ["p2_left"]
-	_right = ["p2_right"]
-	_jump = ["p2_jump"]
-
-func _pressed(actions: Array[String]) -> bool:
-	for a in actions:
-		if Input.is_action_pressed(a):
-			return true
-	return false
-
-func _just_pressed(actions: Array[String]) -> bool:
-	for a in actions:
-		if Input.is_action_just_pressed(a):
-			return true
-	return false
+	_controls = PlayerInputScript.new(player_id)
 
 func _physics_process(delta: float) -> void:     
 	# ANIMACIONES :3
@@ -46,14 +30,14 @@ func _physics_process(delta: float) -> void:
 		animated_sprite_2d.animation = "jumping2"   
 
 
-	if _just_pressed(_jump) and is_on_floor():          
+	if _controls.jump_just_pressed() and is_on_floor():
 		velocity.y = JUMP_VELOCITY   
 		# AGREGAR SONIDO :3
 		jump_sound.play()
 
 	# Get the input direction and handle the movement/deceleration.      
 	# As good practice, you should replace UI actions with custom gameplay actions.      
-	var direction := float(_pressed(_right)) - float(_pressed(_left))
+	var direction: float = _controls.direction()
 	if direction:          
 		velocity.x = direction * SPEED      
 	else:          velocity.x = move_toward(velocity.x, 0, SPEED)    
