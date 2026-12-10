@@ -10,6 +10,9 @@ extends Control
 @onready var keyboard_button: Button = $ControlPanel/CenterContainer/PanelContainer/VBoxContainer/KeyboardButton
 @onready var control_hint_label: Label = $ControlPanel/CenterContainer/PanelContainer/VBoxContainer/ControlHintLabel
 
+# Botón para activar o desactivar los screamers
+@onready var screamer_toggle: CheckButton = $ScreamerToggle
+
 const HINT_NORMAL_COLOR := Color(0.85, 0.9, 1.0)
 const HINT_WARNING_COLOR := Color(1.0, 0.55, 0.55)
 
@@ -17,13 +20,22 @@ const HINT_WARNING_COLOR := Color(1.0, 0.55, 0.55)
 func _ready() -> void:
 	mode_panel.visible = false
 	control_panel.visible = false
+
+	# Configurar la opción de los screamers
+	screamer_toggle.button_pressed = GameData.screamers_enabled
+	_actualizar_texto_screamer()
+	screamer_toggle.toggled.connect(_on_screamer_toggle_toggled)
+
 	# Al abrir el juego se pregunta (una sola vez) si cargar la partida.
 	load_panel.visible = not GameData.load_prompt_shown
+
 	_sync_background_focus()
+
 	if load_panel.visible:
 		load_yes_button.grab_focus()
 	else:
 		play_button.grab_focus()
+
 	Input.joy_connection_changed.connect(_on_joy_connection_changed)
 
 
@@ -126,6 +138,7 @@ func _update_control_hint() -> void:
 	var pads := Input.get_connected_joypads()
 	var warning := false
 	var text := ""
+
 	if pads.is_empty():
 		text = "No se detectó ningún control. Conéctalo para usar \"Control de juego\"."
 		warning = true
@@ -135,6 +148,7 @@ func _update_control_hint() -> void:
 		text = "Jugador 1: control · Jugador 2: teclado (A, D, W)"
 	else:
 		text = "Jugador 1: control 1 · Jugador 2: control 2"
+
 	control_hint_label.text = text
 	control_hint_label.add_theme_color_override(
 		"font_color", HINT_WARNING_COLOR if warning else HINT_NORMAL_COLOR
@@ -143,3 +157,17 @@ func _update_control_hint() -> void:
 
 func _on_quit_button_pressed() -> void:
 	get_tree().quit()
+
+
+# Actualizar el estado de los screamers
+func _on_screamer_toggle_toggled(pressed: bool) -> void:
+	GameData.screamers_enabled = pressed
+	_actualizar_texto_screamer()
+
+
+# Cambiar el texto del botón
+func _actualizar_texto_screamer() -> void:
+	if GameData.screamers_enabled:
+		screamer_toggle.text = "Screamers: ACTIVADOS"
+	else:
+		screamer_toggle.text = "Screamers: DESACTIVADOS"

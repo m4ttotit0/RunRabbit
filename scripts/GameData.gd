@@ -19,6 +19,9 @@ const TOTAL_LEVELS := 5
 ## Modo de juego elegido: false = un jugador, true = dos jugadores.
 var two_players: bool = false
 
+# Permite activar o desactivar los screamers.
+var screamers_enabled: bool = true
+
 enum InputMode { KEYBOARD, GAMEPAD }
 var input_mode: int = InputMode.KEYBOARD
 

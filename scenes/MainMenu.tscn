@@ -205,7 +205,7 @@ layout_mode = 2
 theme_override_font_sizes/font_size = 22
 text = "Volver"
 
-[node name="ControlPanel" type="Control" parent="."]
+[node name="ControlPanel" type="Control" parent="." unique_id=241697278]
 visible = false
 layout_mode = 1
 anchors_preset = 15
@@ -214,7 +214,7 @@ anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
 
-[node name="Dim" type="ColorRect" parent="ControlPanel"]
+[node name="Dim" type="ColorRect" parent="ControlPanel" unique_id=1015824078]
 layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
@@ -223,7 +223,7 @@ grow_horizontal = 2
 grow_vertical = 2
 color = Color(0, 0, 0, 0.6)
 
-[node name="CenterContainer" type="CenterContainer" parent="ControlPanel"]
+[node name="CenterContainer" type="CenterContainer" parent="ControlPanel" unique_id=434569136]
 layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
@@ -231,40 +231,40 @@ anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
 
-[node name="PanelContainer" type="PanelContainer" parent="ControlPanel/CenterContainer"]
+[node name="PanelContainer" type="PanelContainer" parent="ControlPanel/CenterContainer" unique_id=564494247]
 layout_mode = 2
 
-[node name="VBoxContainer" type="VBoxContainer" parent="ControlPanel/CenterContainer/PanelContainer"]
+[node name="VBoxContainer" type="VBoxContainer" parent="ControlPanel/CenterContainer/PanelContainer" unique_id=1460403]
 custom_minimum_size = Vector2(360, 0)
 layout_mode = 2
 theme_override_constants/separation = 20
 
-[node name="ControlLabel" type="Label" parent="ControlPanel/CenterContainer/PanelContainer/VBoxContainer"]
+[node name="ControlLabel" type="Label" parent="ControlPanel/CenterContainer/PanelContainer/VBoxContainer" unique_id=981767328]
 layout_mode = 2
 theme_override_font_sizes/font_size = 32
 text = "¿De qué forma desea jugar?"
 horizontal_alignment = 1
 
-[node name="KeyboardButton" type="Button" parent="ControlPanel/CenterContainer/PanelContainer/VBoxContainer"]
+[node name="KeyboardButton" type="Button" parent="ControlPanel/CenterContainer/PanelContainer/VBoxContainer" unique_id=852798488]
 custom_minimum_size = Vector2(260, 56)
 layout_mode = 2
 theme_override_font_sizes/font_size = 29
 text = "Teclado"
 
-[node name="GamepadButton" type="Button" parent="ControlPanel/CenterContainer/PanelContainer/VBoxContainer"]
+[node name="GamepadButton" type="Button" parent="ControlPanel/CenterContainer/PanelContainer/VBoxContainer" unique_id=1311907877]
 custom_minimum_size = Vector2(260, 56)
 layout_mode = 2
 theme_override_font_sizes/font_size = 29
 text = "Control de juego"
 
-[node name="ControlHintLabel" type="Label" parent="ControlPanel/CenterContainer/PanelContainer/VBoxContainer"]
+[node name="ControlHintLabel" type="Label" parent="ControlPanel/CenterContainer/PanelContainer/VBoxContainer" unique_id=725385894]
 custom_minimum_size = Vector2(360, 0)
 layout_mode = 2
 theme_override_font_sizes/font_size = 18
 horizontal_alignment = 1
 autowrap_mode = 3
 
-[node name="ControlBackButton" type="Button" parent="ControlPanel/CenterContainer/PanelContainer/VBoxContainer"]
+[node name="ControlBackButton" type="Button" parent="ControlPanel/CenterContainer/PanelContainer/VBoxContainer" unique_id=1436315633]
 custom_minimum_size = Vector2(260, 48)
 layout_mode = 2
 theme_override_font_sizes/font_size = 22
@@ -327,6 +327,15 @@ text = "No, deseo borrar la partida anterior"
 stream = ExtResource("3_2wh52")
 volume_db = -2.0
 autoplay = true
+
+[node name="ScreamerToggle" type="CheckButton" parent="." unique_id=1273451881]
+modulate = Color(0.9882353, 0.39215687, 0.5803922, 1)
+layout_mode = 0
+offset_left = 880.0
+offset_top = 19.0
+offset_right = 1107.0
+offset_bottom = 50.0
+text = "Screamers: ACTIVADOS"
 
 [connection signal="pressed" from="QuitButton" to="." method="_on_quit_button_pressed"]
 [connection signal="pressed" from="LevelSelectButton" to="." method="_on_level_select_button_pressed"]

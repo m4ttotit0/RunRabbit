@@ -374,7 +374,7 @@ func mostrar_screamer() -> void:
 			p.set_physics_process(false)
 			p.set_process_input(false)
 
-	if screamer and randf() < 0.2:
+	if GameData.screamers_enabled and screamer and randf() < 0.2:
 		screamer.show()
 		if sonido_screamer:
 			sonido_screamer.play(0.3) ## Salta los primeros 0.3 segundos de silencio del audio
