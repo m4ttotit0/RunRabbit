@@ -9,5 +9,8 @@ func _ready() -> void:
 func _on_body_entered(body: Node2D) -> void:
 	if body.is_in_group("jugador") and not activada:
 		activada = true
-		await get_tree().create_timer(0.5).timeout #Para que se vea pue
-		get_tree().reload_current_scene()
+		var nivel := get_tree().current_scene
+		if nivel.has_method("mostrar_screamer"):
+			nivel.call_deferred("mostrar_screamer")
+		else:
+			get_tree().call_deferred("reload_current_scene")

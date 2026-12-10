@@ -1,13 +1,11 @@
 [gd_scene format=3 uid="uid://b4q6qbt8lasjd"]
 
 [ext_resource type="Script" uid="uid://plm5oj3kwk0q" path="res://scripts/Level1_Multi.gd" id="1_fb7ev"]
-[ext_resource type="Texture2D" uid="uid://cictxejohj4f6" path="res://assets/fondo/dessert.png" id="2_fb7ev"]
-[ext_resource type="Texture2D" uid="uid://c3fcpi1vcg7ut" path="res://assets/extras/pisos y bloques/17435.png" id="3_vxdkg"]
+[ext_resource type="PackedScene" uid="uid://d7el6lajdqh2" path="res://scenes/caida_bloqueNether.tscn" id="piso_falso"]
+[ext_resource type="Texture2D" uid="uid://bn5haet4orf70" path="res://assets/fondo/nether2.png" id="2_kmhve"]
 [ext_resource type="Texture2D" uid="uid://drly336crpeex" path="res://assets/extras/pisos y bloques/17428.png" id="4_2dl0j"]
-[ext_resource type="Script" uid="uid://b5w7fr7xmyrtf" path="res://scenes/area_2d.gd" id="5_1ek4n"]
-[ext_resource type="Texture2D" uid="uid://ctxyfxywsebaf" path="res://assets/extras/pisos y bloques/19989.png" id="6_q4cb0"]
-[ext_resource type="Script" uid="uid://bddvd13s2xfp4" path="res://scripts/tramp_2.gd" id="7_t0cg2"]
-[ext_resource type="Script" uid="uid://dxykcnes8pkwl" path="res://scripts/tramp_3.gd" id="8_au1f2"]
+[ext_resource type="Texture2D" uid="uid://c65x6lnkg6xtt" path="res://assets/extras/pisos y bloques/plataformaLargaNether.png" id="4_fb7ev"]
+[ext_resource type="Texture2D" uid="uid://cr0rmjkhv4rp2" path="res://assets/extras/pisos y bloques/plataformaMulti.png" id="7_vxdkg"]
 [ext_resource type="Texture2D" uid="uid://cxi2vqxawp4ta" path="res://assets/extras/pisos y bloques/17430.png" id="9_0yexa"]
 [ext_resource type="PackedScene" uid="uid://cwx417bt1ib1" path="res://scenes/Player.tscn" id="10_tlii6"]
 [ext_resource type="PackedScene" uid="uid://c6l6tjumwbgw8" path="res://scenes/Star.tscn" id="11_5oixv"]
@@ -33,95 +31,23 @@ size = Vector2(741, 136)
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_ex2iu"]
 size = Vector2(768, 129)
 
-[sub_resource type="Animation" id="Animation_2meft"]
-resource_name = "Caida"
-tracks/0/type = "value"
-tracks/0/imported = false
-tracks/0/enabled = true
-tracks/0/path = NodePath("Tramp3/Trampa2:position")
-tracks/0/interp = 1
-tracks/0/loop_wrap = true
-tracks/0/keys = {
-"times": PackedFloat32Array(0, 0.5),
-"transitions": PackedFloat32Array(1, 1),
-"update": 0,
-"values": [Vector2(694, 23.999985), Vector2(697, 188.99997)]
-}
-tracks/1/type = "value"
-tracks/1/imported = false
-tracks/1/enabled = true
-tracks/1/path = NodePath("Tramp3/CollisionShape2D2:disabled")
-tracks/1/interp = 1
-tracks/1/loop_wrap = true
-tracks/1/keys = {
-"times": PackedFloat32Array(0.64),
-"transitions": PackedFloat32Array(1),
-"update": 1,
-"values": [true]
-}
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_piso1"]
+size = Vector2(112, 114.01205)
 
-[sub_resource type="Animation" id="Animation_4dyl1"]
-length = 0.001
-tracks/0/type = "value"
-tracks/0/imported = false
-tracks/0/enabled = true
-tracks/0/path = NodePath("Tramp3/Trampa2:position")
-tracks/0/interp = 1
-tracks/0/loop_wrap = true
-tracks/0/keys = {
-"times": PackedFloat32Array(0),
-"transitions": PackedFloat32Array(1),
-"update": 0,
-"values": [Vector2(697, 188.99997)]
-}
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_sensor1"]
+size = Vector2(108, 115.66269)
 
-[sub_resource type="Animation" id="Animation_av1gt"]
-resource_name = "bloque"
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_pisoM"]
+size = Vector2(99, 114.01205)
 
-[sub_resource type="Animation" id="Animation_jxjwb"]
-resource_name = "position"
-length = 1.0333333
-tracks/0/type = "value"
-tracks/0/imported = false
-tracks/0/enabled = true
-tracks/0/path = NodePath("Tramp1/Trampa1:position")
-tracks/0/interp = 1
-tracks/0/loop_wrap = true
-tracks/0/keys = {
-"times": PackedFloat32Array(0.001, 0.55, 1),
-"transitions": PackedFloat32Array(1, 1, 1),
-"update": 0,
-"values": [Vector2(-808.0001, 24), Vector2(-812.00006, 173), Vector2(-813.00006, 194)]
-}
-tracks/1/type = "value"
-tracks/1/imported = false
-tracks/1/enabled = true
-tracks/1/path = NodePath("Tramp1/CollisionShape2D:disabled")
-tracks/1/interp = 1
-tracks/1/loop_wrap = true
-tracks/1/keys = {
-"times": PackedFloat32Array(0.71),
-"transitions": PackedFloat32Array(1),
-"update": 1,
-"values": [true]
-}
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_sensorM"]
+size = Vector2(95, 115.66269)
 
-[sub_resource type="AnimationLibrary" id="AnimationLibrary_2meft"]
-_data = {
-&"Caida": SubResource("Animation_2meft"),
-&"RESET": SubResource("Animation_4dyl1"),
-&"bloque": SubResource("Animation_av1gt"),
-&"position": SubResource("Animation_jxjwb")
-}
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_piso2"]
+size = Vector2(105, 114.01205)
 
-[sub_resource type="RectangleShape2D" id="RectangleShape2D_qi68r"]
-size = Vector2(95, 108)
-
-[sub_resource type="RectangleShape2D" id="RectangleShape2D_um4jh"]
-size = Vector2(92, 122)
-
-[sub_resource type="RectangleShape2D" id="RectangleShape2D_333di"]
-size = Vector2(99, 120)
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_sensor2"]
+size = Vector2(101, 115.66269)
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_is4ao"]
 size = Vector2(81.5, 28)
@@ -161,17 +87,13 @@ script = ExtResource("1_fb7ev")
 [node name="Background2" type="Sprite2D" parent="." unique_id=2101890485]
 position = Vector2(638.75, 324.50003)
 scale = Vector2(0.54088986, 0.3969512)
-texture = ExtResource("2_fb7ev")
+texture = ExtResource("2_kmhve")
 
 [node name="Background2" type="Sprite2D" parent="Background2" unique_id=103412580]
 position = Vector2(2362.41, 1.129)
 scale = Vector2(1.0020456, 1.0016956)
-texture = ExtResource("2_fb7ev")
+texture = ExtResource("2_kmhve")
 flip_h = true
-
-[node name="Player2" parent="." unique_id=1743865288 instance=ExtResource("21_vxdkg")]
-position = Vector2(185.00006, 557.99994)
-scale = Vector2(1.7, 1.7)
 
 [node name="ColorRect" type="ColorRect" parent="." unique_id=934847618]
 offset_left = -8.0
@@ -186,17 +108,17 @@ position = Vector2(1100, 660)
 
 [node name="ColorRect" type="ColorRect" parent="Ground" unique_id=1567998462]
 offset_left = -1188.0
-offset_top = -42.0
+offset_top = -36.0
 offset_right = 1212.0
 offset_bottom = 94.0
-color = Color(0.6, 0.50980395, 0.2784314, 1)
+color = Color(0.07, 0.01, 0.01, 1)
 
 [node name="ColGround1" type="CollisionShape2D" parent="Ground" unique_id=1622320504]
-position = Vector2(-482, 26.5)
+position = Vector2(-482, 30.5)
 shape = SubResource("RectangleShape2D_ground")
 
 [node name="ColGround2" type="CollisionShape2D" parent="Ground" unique_id=1274423590]
-position = Vector2(-1051.5, 29)
+position = Vector2(-1051.5, 29.5)
 shape = SubResource("RectangleShape2D_rc7hq")
 
 [node name="ColGround3" type="CollisionShape2D" parent="Ground" unique_id=123115108]
@@ -204,61 +126,87 @@ position = Vector2(268.5, 32)
 shape = SubResource("RectangleShape2D_r73rx")
 
 [node name="ColGround4" type="CollisionShape2D" parent="Ground" unique_id=737055791]
-position = Vector2(1124, 28)
+position = Vector2(1124, 28.5)
 shape = SubResource("RectangleShape2D_ex2iu")
 
 [node name="Sprite2D" type="Sprite2D" parent="Ground" unique_id=740509682]
-position = Vector2(-728, -252)
-scale = Vector2(0.73437506, 0.5842593)
-texture = ExtResource("3_vxdkg")
+position = Vector2(-1051.5, 31.303)
+scale = Vector2(0.4133, 0.968389)
+texture = ExtResource("4_fb7ev")
 
 [node name="Sprite2D" type="Sprite2D" parent="Ground/Sprite2D" unique_id=466142103]
+visible = false
 position = Vector2(2207.3188, -6.846239)
 scale = Vector2(1.0067388, 1.017974)
 texture = ExtResource("4_2dl0j")
 
 [node name="Sprite2D2" type="Sprite2D" parent="Ground" unique_id=854010711]
-position = Vector2(-33, -257)
-scale = Vector2(0.76484376, 0.5972223)
-texture = ExtResource("4_2dl0j")
+position = Vector2(-482, 31.754)
+scale = Vector2(0.6674, 0.97487044)
+texture = ExtResource("4_fb7ev")
 
-[node name="AnimationPlayer" type="AnimationPlayer" parent="Ground" unique_id=1609900368]
-libraries/ = SubResource("AnimationLibrary_2meft")
+[node name="PlataformaLargaNether" type="Sprite2D" parent="Ground" unique_id=1735594373]
+position = Vector2(268.5, 28.25)
+scale = Vector2(0.8677, 0.9244604)
+texture = ExtResource("4_fb7ev")
 
-[node name="Tramp1" type="Area2D" parent="Ground" unique_id=2004920445]
-script = ExtResource("5_1ek4n")
+[node name="PlataformaLargaNether2" type="Sprite2D" parent="Ground" unique_id=365926344]
+position = Vector2(1169, 33.5)
+texture = ExtResource("4_fb7ev")
 
-[node name="Trampa1" type="Sprite2D" parent="Ground/Tramp1" unique_id=748946721]
-position = Vector2(-808, 24)
-scale = Vector2(0.5237192, 0.5831784)
-texture = ExtResource("6_q4cb0")
+[node name="PisoFalso1" parent="." instance=ExtResource("piso_falso")]
+position = Vector2(279, 689)
 
-[node name="CollisionShape2D" type="CollisionShape2D" parent="Ground/Tramp1" unique_id=352211242]
-position = Vector2(-818, 13)
-shape = SubResource("RectangleShape2D_qi68r")
-debug_color = Color(0.9731359, 0, 0.4394883, 0.41960785)
+[node name="Sprite2D" parent="PisoFalso1/AnimatableBody2D" index="0"]
+position = Vector2(-66, -65)
+scale = Vector2(0.8, 0.9684)
+centered = false
+region_rect = Rect2(200, 0, 165, 139)
 
-[node name="Tramp2" type="Area2D" parent="Ground" unique_id=1245845900]
-script = ExtResource("7_t0cg2")
+[node name="CollisionShape2D" parent="PisoFalso1/AnimatableBody2D" index="1"]
+shape = SubResource("RectangleShape2D_piso1")
 
-[node name="CollisionShape2D" type="CollisionShape2D" parent="Ground/Tramp2" unique_id=196405402]
-position = Vector2(-150, 23)
-shape = SubResource("RectangleShape2D_um4jh")
-debug_color = Color(0.92335653, 4.9863458e-05, 0.6859954, 0.41960785)
+[node name="AnimationPlayer" parent="PisoFalso1/AnimatableBody2D" index="2"]
+speed_scale = 2.5
 
-[node name="Tramp3" type="Area2D" parent="Ground" unique_id=374735113]
-script = ExtResource("8_au1f2")
+[node name="CollisionShape2D" parent="PisoFalso1/SensorPisar" index="0"]
+shape = SubResource("RectangleShape2D_sensor1")
 
-[node name="Trampa2" type="Sprite2D" parent="Ground/Tramp3" unique_id=176872899]
-position = Vector2(697, 188.99997)
-scale = Vector2(0.5382868, 0.5894958)
-texture = ExtResource("6_q4cb0")
+[node name="PisoFalso2" parent="." instance=ExtResource("piso_falso")]
+position = Vector2(1789.5, 689)
 
-[node name="CollisionShape2D2" type="CollisionShape2D" parent="Ground/Tramp3" unique_id=24229962]
-position = Vector2(691, 18)
-scale = Vector2(0.99999994, 0.99999994)
-shape = SubResource("RectangleShape2D_333di")
-debug_color = Color(0.9454673, 7.70092e-06, 0.5946111, 0.41960785)
+[node name="Sprite2D" parent="PisoFalso2/AnimatableBody2D" index="0"]
+position = Vector2(-62.5, -65)
+scale = Vector2(0.8, 0.9684)
+centered = false
+region_rect = Rect2(300, 0, 159, 139)
+
+[node name="CollisionShape2D" parent="PisoFalso2/AnimatableBody2D" index="1"]
+shape = SubResource("RectangleShape2D_piso2")
+
+[node name="AnimationPlayer" parent="PisoFalso2/AnimatableBody2D" index="2"]
+speed_scale = 2.5
+
+[node name="CollisionShape2D" parent="PisoFalso2/SensorPisar" index="0"]
+shape = SubResource("RectangleShape2D_sensor2")
+
+[node name="PisoFalso3" parent="." instance=ExtResource("piso_falso")]
+position = Vector2(950.5, 689)
+
+[node name="Sprite2D" parent="PisoFalso3/AnimatableBody2D" index="0"]
+position = Vector2(-59.5, -65)
+scale = Vector2(0.8, 0.9684)
+centered = false
+region_rect = Rect2(200, 0, 149, 139)
+
+[node name="CollisionShape2D" parent="PisoFalso3/AnimatableBody2D" index="1"]
+shape = SubResource("RectangleShape2D_pisoM")
+
+[node name="AnimationPlayer" parent="PisoFalso3/AnimatableBody2D" index="2"]
+speed_scale = 2.5
+
+[node name="CollisionShape2D" parent="PisoFalso3/SensorPisar" index="0"]
+shape = SubResource("RectangleShape2D_sensorM")
 
 [node name="PlatformB" type="StaticBody2D" parent="." unique_id=86756453]
 position = Vector2(1800, 580)
@@ -268,9 +216,9 @@ position = Vector2(-221.75, 16)
 shape = SubResource("RectangleShape2D_is4ao")
 
 [node name="bloque" type="Sprite2D" parent="PlatformB" unique_id=1589299565]
-position = Vector2(-212.00003, 15.000006)
-scale = Vector2(0.34459448, 0.18971811)
-texture = ExtResource("9_0yexa")
+position = Vector2(-207.99997, 8.000011)
+scale = Vector2(0.53863376, 0.13930348)
+texture = ExtResource("7_vxdkg")
 
 [node name="Sprite2D" type="Sprite2D" parent="PlatformB" unique_id=896680143]
 visible = false
@@ -282,6 +230,10 @@ texture = ExtResource("9_0yexa")
 position = Vector2(18.625, -100)
 scale = Vector2(0.99999994, 0.99999994)
 shape = SubResource("RectangleShape2D_platform")
+
+[node name="Player2" parent="." unique_id=1743865288 instance=ExtResource("21_vxdkg")]
+position = Vector2(185.00006, 557.99994)
+scale = Vector2(1.7, 1.7)
 
 [node name="StartMarker" type="Marker2D" parent="." unique_id=1795464747]
 position = Vector2(100, 580)
@@ -329,7 +281,7 @@ scale = Vector2(0.27470776, 0.25178027)
 texture = ExtResource("12_0kg2p")
 
 [node name="Puas" type="Sprite2D" parent="." unique_id=1372948785]
-position = Vector2(507, 607)
+position = Vector2(507, 612.627)
 scale = Vector2(0.38345864, 0.39215687)
 texture = ExtResource("13_jhfk8")
 
@@ -338,7 +290,7 @@ position = Vector2(1100, 660)
 script = ExtResource("14_o84vs")
 
 [node name="CollisionShape2D2" type="CollisionShape2D" parent="Puas2" unique_id=349726204]
-position = Vector2(-592, -49.75)
+position = Vector2(-592, -45.75)
 shape = SubResource("RectangleShape2D_cfsmy")
 debug_color = Color(0.8114921, 0.41129196, 0, 0.41960785)
 
@@ -347,12 +299,12 @@ position = Vector2(1100, 660)
 script = ExtResource("14_o84vs")
 
 [node name="CollisionShape2D2" type="CollisionShape2D" parent="Puas3" unique_id=1955775716]
-position = Vector2(182, -50)
+position = Vector2(182, -45.75)
 shape = SubResource("RectangleShape2D_cfsmy")
 debug_color = Color(0.8114921, 0.41129196, 0, 0.41960785)
 
 [node name="Sprite2D" type="Sprite2D" parent="Puas3" unique_id=2071529475]
-position = Vector2(184, -53)
+position = Vector2(184, -47.088)
 scale = Vector2(0.31203008, 0.38235295)
 texture = ExtResource("13_jhfk8")
 

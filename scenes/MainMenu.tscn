@@ -205,6 +205,71 @@ layout_mode = 2
 theme_override_font_sizes/font_size = 22
 text = "Volver"
 
+[node name="ControlPanel" type="Control" parent="."]
+visible = false
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="Dim" type="ColorRect" parent="ControlPanel"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0, 0, 0, 0.6)
+
+[node name="CenterContainer" type="CenterContainer" parent="ControlPanel"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="PanelContainer" type="PanelContainer" parent="ControlPanel/CenterContainer"]
+layout_mode = 2
+
+[node name="VBoxContainer" type="VBoxContainer" parent="ControlPanel/CenterContainer/PanelContainer"]
+custom_minimum_size = Vector2(360, 0)
+layout_mode = 2
+theme_override_constants/separation = 20
+
+[node name="ControlLabel" type="Label" parent="ControlPanel/CenterContainer/PanelContainer/VBoxContainer"]
+layout_mode = 2
+theme_override_font_sizes/font_size = 32
+text = "¿De qué forma desea jugar?"
+horizontal_alignment = 1
+
+[node name="KeyboardButton" type="Button" parent="ControlPanel/CenterContainer/PanelContainer/VBoxContainer"]
+custom_minimum_size = Vector2(260, 56)
+layout_mode = 2
+theme_override_font_sizes/font_size = 29
+text = "Teclado"
+
+[node name="GamepadButton" type="Button" parent="ControlPanel/CenterContainer/PanelContainer/VBoxContainer"]
+custom_minimum_size = Vector2(260, 56)
+layout_mode = 2
+theme_override_font_sizes/font_size = 29
+text = "Control de juego"
+
+[node name="ControlHintLabel" type="Label" parent="ControlPanel/CenterContainer/PanelContainer/VBoxContainer"]
+custom_minimum_size = Vector2(360, 0)
+layout_mode = 2
+theme_override_font_sizes/font_size = 18
+horizontal_alignment = 1
+autowrap_mode = 3
+
+[node name="ControlBackButton" type="Button" parent="ControlPanel/CenterContainer/PanelContainer/VBoxContainer"]
+custom_minimum_size = Vector2(260, 48)
+layout_mode = 2
+theme_override_font_sizes/font_size = 22
+text = "Volver"
+
 [node name="LoadPanel" type="Control" parent="." unique_id=250384136]
 visible = false
 layout_mode = 1
@@ -268,5 +333,8 @@ autoplay = true
 [connection signal="pressed" from="ModePanel/CenterContainer/PanelContainer/VBoxContainer/OnePlayerButton" to="." method="_on_one_player_button_pressed"]
 [connection signal="pressed" from="ModePanel/CenterContainer/PanelContainer/VBoxContainer/TwoPlayersButton" to="." method="_on_two_players_button_pressed"]
 [connection signal="pressed" from="ModePanel/CenterContainer/PanelContainer/VBoxContainer/ModeBackButton" to="." method="_on_mode_back_button_pressed"]
+[connection signal="pressed" from="ControlPanel/CenterContainer/PanelContainer/VBoxContainer/KeyboardButton" to="." method="_on_keyboard_button_pressed"]
+[connection signal="pressed" from="ControlPanel/CenterContainer/PanelContainer/VBoxContainer/GamepadButton" to="." method="_on_gamepad_button_pressed"]
+[connection signal="pressed" from="ControlPanel/CenterContainer/PanelContainer/VBoxContainer/ControlBackButton" to="." method="_on_control_back_button_pressed"]
 [connection signal="pressed" from="LoadPanel/CenterContainer/PanelContainer/VBoxContainer/LoadYesButton" to="." method="_on_load_yes_button_pressed"]
 [connection signal="pressed" from="LoadPanel/CenterContainer/PanelContainer/VBoxContainer/LoadNoButton" to="." method="_on_load_no_button_pressed"]

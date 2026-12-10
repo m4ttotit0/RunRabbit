@@ -26,6 +26,15 @@ func _ready() -> void:
 		)
 
 	_refresh()
+	_focus_first_available()
+
+
+func _focus_first_available() -> void:
+	for stage in LEVEL_PATHS.keys():
+		var button: Button = get_node_or_null("Stage%d" % stage)
+		if button != null and not button.disabled:
+			button.grab_focus()
+			return
 
 
 func _refresh() -> void:
