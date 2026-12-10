@@ -17,14 +17,69 @@
 [ext_resource type="Texture2D" uid="uid://dt8h6qua3p0ap" path="res://scenes/1Formato16_9.png" id="10_nc4bu"]
 [ext_resource type="Texture2D" uid="uid://3vwvkrnn4rq6" path="res://assets/extras/ataques/17439.png" id="13_3lyxo"]
 [ext_resource type="Script" uid="uid://ddue6b1b46rf6" path="res://scenes/caida.gd" id="14_fdjco"]
+[ext_resource type="Texture2D" uid="uid://c62lfsv5wiuji" path="res://assets/extras/pisos y bloques/arbol fondo.png" id="14_wfi4v"]
+[ext_resource type="Texture2D" uid="uid://bav756ckf3pg6" path="res://assets/extras/suelo.png" id="15_dqpnp"]
 [ext_resource type="Texture2D" uid="uid://cpe5p3l6624kv" path="res://assets/extras/petalo uwu.png" id="15_j6k30"]
+[ext_resource type="Script" uid="uid://glmmvedx5l31" path="res://scripts/canion.gd" id="16_os2ol"]
+[ext_resource type="Texture2D" uid="uid://cp620oh66sx1p" path="res://assets/extras/ataques/17468.png" id="17_4cr4v"]
 [ext_resource type="PackedScene" uid="uid://bgt0nlmhl3n6i" path="res://scenes/moving_platform.tscn" id="19_sq4nl"]
+[ext_resource type="PackedScene" uid="uid://drs5jbveexfga" path="res://scenes/checkpoint.tscn" id="21_ih4os"]
+[ext_resource type="Texture2D" uid="uid://dwij3hw7ycnq3" path="res://assets/extras/pisos y bloques/cielo.png" id="22_ih4os"]
+[ext_resource type="PackedScene" uid="uid://dbspiqtncc4ym" path="res://scenes/Portal.tscn" id="23_v4vlh"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_player"]
 size = Vector2(366.66663, 1185.965)
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_star"]
 size = Vector2(28, 39)
+
+[sub_resource type="CapsuleShape2D" id="CapsuleShape2D_meta"]
+radius = 43.0
+height = 152.0
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_muerte"]
+size = Vector2(7254, 20)
+
+[sub_resource type="CapsuleShape2D" id="CapsuleShape2D_j6k30"]
+radius = 30.0
+height = 98.0
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_wdt6j"]
+size = Vector2(106, 60)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_sq4nl"]
+size = Vector2(134, 98)
+
+[sub_resource type="ParticleProcessMaterial" id="ParticleProcessMaterial_onogs"]
+particle_flag_disable_z = true
+emission_shape = 3
+emission_box_extents = Vector3(1200, 10, 1)
+angular_velocity_min = -408.0
+angular_velocity_max = 39.999985
+gravity = Vector3(-15, 35, 0)
+scale_min = 0.39999998
+scale_max = 0.59999996
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_as2id"]
+size = Vector2(50, 13.5)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_sxdbp"]
+size = Vector2(50.5, 48)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_yj460"]
+size = Vector2(51, 16)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_wfi4v"]
+size = Vector2(79, 96)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_ih4os"]
+size = Vector2(65, 96)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_m2oh0"]
+size = Vector2(188, 20)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_inkxb"]
+size = Vector2(86, 72)
 
 [sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_3lyxo"]
 texture = ExtResource("5_6dfl3")
@@ -816,13 +871,6 @@ sources/3 = SubResource("TileSetAtlasSource_jkc4i")
 sources/1 = SubResource("TileSetAtlasSource_6dfl3")
 sources/0 = SubResource("TileSetAtlasSource_3lyxo")
 
-[sub_resource type="CapsuleShape2D" id="CapsuleShape2D_meta"]
-radius = 43.0
-height = 152.0
-
-[sub_resource type="RectangleShape2D" id="RectangleShape2D_muerte"]
-size = Vector2(4000, 20)
-
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_jkc4i"]
 size = Vector2(173.3729, 55.579136)
 
@@ -866,29 +914,6 @@ _data = {
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_fdjco"]
 size = Vector2(171.42868, 41.19825)
 
-[sub_resource type="CapsuleShape2D" id="CapsuleShape2D_j6k30"]
-radius = 30.0
-height = 98.0
-
-[sub_resource type="RectangleShape2D" id="RectangleShape2D_wdt6j"]
-size = Vector2(106, 60)
-
-[sub_resource type="ParticleProcessMaterial" id="ParticleProcessMaterial_onogs"]
-particle_flag_disable_z = true
-emission_shape = 3
-emission_box_extents = Vector3(1200, 10, 1)
-angular_velocity_min = -408.0
-angular_velocity_max = 39.999985
-gravity = Vector3(-15, 35, 0)
-scale_min = 0.39999998
-scale_max = 0.59999996
-
-[sub_resource type="RectangleShape2D" id="RectangleShape2D_as2id"]
-size = Vector2(50, 13.5)
-
-[sub_resource type="RectangleShape2D" id="RectangleShape2D_sxdbp"]
-size = Vector2(50.5, 48)
-
 [node name="Level5" type="Node2D" unique_id=418657248]
 script = ExtResource("1_gbv5o")
 
@@ -902,6 +927,30 @@ texture = ExtResource("2_fdrx2")
 expand_mode = 1
 flip_h = true
 metadata/_edit_use_anchors_ = true
+metadata/_edit_lock_ = true
+
+[node name="TextureRect3" type="TextureRect" parent="." unique_id=917935123]
+texture_filter = 1
+offset_left = 3300.0
+offset_top = -412.0
+offset_right = 4950.0
+offset_bottom = 738.0
+texture = ExtResource("2_fdrx2")
+expand_mode = 1
+metadata/_edit_use_anchors_ = true
+metadata/_edit_lock_ = true
+
+[node name="TextureRect4" type="TextureRect" parent="." unique_id=1960319252]
+texture_filter = 1
+offset_left = 4950.0
+offset_top = -412.0
+offset_right = 6600.0
+offset_bottom = 738.0
+texture = ExtResource("2_fdrx2")
+expand_mode = 1
+flip_h = true
+metadata/_edit_use_anchors_ = true
+metadata/_edit_lock_ = true
 
 [node name="TextureRect" type="TextureRect" parent="." unique_id=521614224]
 texture_filter = 1
@@ -911,10 +960,12 @@ offset_bottom = 738.0
 texture = ExtResource("2_fdrx2")
 expand_mode = 1
 metadata/_edit_use_anchors_ = true
+metadata/_edit_lock_ = true
 
 [node name="Player" parent="." unique_id=2085764056 instance=ExtResource("3_us807")]
-position = Vector2(100, 560)
+position = Vector2(3497, -89.00006)
 scale = Vector2(0.09, 0.09)
+metadata/_edit_group_ = true
 
 [node name="CollisionShape2D" parent="Player" index="0" unique_id=1050723180]
 position = Vector2(105.555664, -259.64917)
@@ -925,7 +976,7 @@ position = Vector2(0, 2)
 zoom = Vector2(1, 1)
 limit_left = -1
 limit_top = -400
-limit_right = 2300
+limit_right = 6594
 limit_bottom = 722
 
 [node name="AnimatedSprite2D" parent="Player" index="2" unique_id=1913535713]
@@ -933,7 +984,8 @@ position = Vector2(115.789474, -315.7895)
 scale = Vector2(0.7, 0.686)
 
 [node name="Star" parent="." unique_id=543364100 instance=ExtResource("4_vacet")]
-position = Vector2(1000, 560)
+position = Vector2(3684, 342)
+metadata/_edit_group_ = true
 
 [node name="CollisionShape2D" parent="Star" index="0" unique_id=1907839505]
 position = Vector2(0, -3.5)
@@ -942,15 +994,9 @@ shape = SubResource("RectangleShape2D_star")
 [node name="Sprite2D" parent="Star" index="1" unique_id=312082972]
 position = Vector2(3, -5)
 
-[node name="TileMapLayer" type="TileMapLayer" parent="." unique_id=543515434]
-texture_filter = 1
-position = Vector2(0, -5)
-scale = Vector2(3, 3)
-tile_map_data = PackedByteArray("AAAxAEAAAwAFAAcAAAAAAAsAAQACAAEAAAACAAsAAQACAAEAAAADAAsAAQACAAEAAAAMAAsAAQACAAYAAAANAAsAAQACAAYAAAAAAAwAAQABAAYAAAAAAA0AAQABAAcAAAABAA0AAQACAAcAAAACAA0AAQACAAcAAAADAA0AAQACAAcAAAAEAA0AAQACAAcAAAAIAA0AAQACAAcAAAAJAA0AAQACAAcAAAAKAA0AAQACAAcAAAALAA0AAQACAAcAAAAMAA0AAQACAAcAAAANAA0AAQACAAcAAAAOAA0AAQACAAcAAAABAAwAAQACAAYAAAACAAwAAQACAAYAAAADAAwAAQACAAYAAAAEAAwAAQACAAYAAAAIAAwAAQACAAYAAAAJAAwAAQACAAYAAAAKAAwAAQACAAYAAAALAAwAAQACAAYAAAAMAAwAAQACAAYAAAANAAwAAQACAAYAAAAOAAwAAQACAAYAAAAtAAsAAQACAAEAAAAtAAwAAQACAAYAAAAtAA0AAQACAAcAAAAuAAsAAQACAAEAAAAuAAwAAQACAAYAAAAuAA0AAQACAAcAAAAvAAsAAQACAAEAAAAvAAwAAQACAAYAAAAvAA0AAQACAAcAAAAwAAsAAQADAAEAAAAwAAwAAQADAAYAAAAwAA0AAQADAAcAAAATAA0AAQACAAcAAAAUAA0AAQACAAcAAAAVAAwAAQACAAYAAAAVAA0AAQACAAcAAAAWAAwAAQACAAYAAAAWAA0AAQACAAcAAAAeAAsAAQACAAEAAAAeAAwAAQACAAYAAAAeAA0AAQACAAcAAAAfAAsAAQACAAEAAAAfAAwAAQACAAYAAAAfAA0AAQACAAcAAAAgAAsAAQACAAEAAAAgAAwAAQACAAYAAAAgAA0AAQACAAcAAAAhAAsAAQACAAEAAAAhAAwAAQACAAYAAAAhAA0AAQACAAcAAAAEAAsAAQACAAEAAAAIAAsAAQACAAEAAAABAAsAAQACAAEAAAAJAAsAAQACAAEAAAAKAAsAAQACAAYAAAAKAAoAAQACAAEAAAALAAsAAQACAAYAAAAMAAoAAQACAAYAAAALAAkAAQACAAEAAAALAAoAAQACAAYAAAAMAAkAAQACAAYAAAANAAkAAQACAAYAAAANAAoAAQACAAYAAAAMAAgAAQACAAEAAAANAAgAAQACAAYAAAAOAAoAAQACAAYAAAAOAAsAAQACAAYAAAANAAcAAQACAAEAAAAOAAcAAQACAAEAAAAOAAgAAQACAAYAAAAOAAkAAQACAAYAAAASAA0AAQACAAcAAAASAAsAAQACAAEAAAAQAA0AAQACAAcAAAAQAAsAAQACAAEAAAAPAA0AAQACAAcAAAARAA0AAQACAAcAAAAVAAsAAQACAAYAAAAWAAsAAQACAAYAAAAVAAoAAQACAAYAAAAWAAoAAQACAAYAAAAVAAkAAQACAAEAAAAWAAkAAQACAAEAAAAdAAwAAQACAAYAAAAdAA0AAQACAAcAAAAdAAsAAQACAAEAAAA=")
-tile_set = SubResource("TileSet_3lyxo")
-
 [node name="EndPoint" type="Area2D" parent="." unique_id=557792150]
-position = Vector2(2150, 540)
+position = Vector2(5440, 449)
+metadata/_edit_group_ = true
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="EndPoint" unique_id=994624411]
 position = Vector2(402, -36)
@@ -965,7 +1011,7 @@ texture = ExtResource("7_5f1xg")
 script = ExtResource("8_smyfx")
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="zona_muerte" unique_id=1985416980]
-position = Vector2(1100, 790)
+position = Vector2(2727, 790)
 shape = SubResource("RectangleShape2D_muerte")
 debug_color = Color(0.24313726, 0, 0.49803922, 0.8)
 
@@ -1065,169 +1111,6 @@ custom_minimum_size = Vector2(120, 44)
 layout_mode = 2
 text = "Menu"
 
-[node name="CaidaBloque1" type="Node2D" parent="." unique_id=847202237]
-texture_filter = 1
-position = Vector2(1253, 466)
-scale = Vector2(0.91, 0.91)
-script = ExtResource("8_3lyxo")
-metadata/_edit_group_ = true
-
-[node name="bloque" type="AnimatableBody2D" parent="CaidaBloque1" unique_id=923592188]
-
-[node name="TileMapLayer" type="TileMapLayer" parent="CaidaBloque1/bloque" unique_id=1925036551]
-position = Vector2(-1.098999, -21.977966)
-scale = Vector2(3, 3)
-tile_map_data = PackedByteArray("AADu/wQAAQACAAYAAADs/wQAAQACAAYAAADv/wQAAQACAAYAAADs/wMAAQACAAEAAADt/wMAAQACAAEAAADu/wMAAQACAAEAAADv/wMAAQACAAEAAADt/wQAAQACAAYAAADs/wUAAQACAAcAAADt/wUAAQACAAcAAADu/wUAAQACAAcAAADv/wUAAQACAAcAAAA=")
-tile_set = SubResource("TileSet_3lyxo")
-collision_enabled = false
-
-[node name="Sprite2D" type="Sprite2D" parent="CaidaBloque1/bloque" unique_id=1086560920]
-position = Vector2(-368, 20)
-scale = Vector2(0.99, 0.99)
-region_enabled = true
-region_rect = Rect2(4.003754, 5.005199, 125.01344, 475.01373)
-
-[node name="CollisionShape2D" type="CollisionShape2D" parent="CaidaBloque1/bloque" unique_id=210998346]
-position = Vector2(-992.1806, 174.40826)
-scale = Vector2(0.99999964, 0.99999964)
-shape = SubResource("RectangleShape2D_jkc4i")
-
-[node name="AnimationPlayer" type="AnimationPlayer" parent="CaidaBloque1/bloque" unique_id=587493776]
-libraries/ = SubResource("AnimationLibrary_3lyxo")
-
-[node name="SensorPisar" type="Area2D" parent="CaidaBloque1" unique_id=294088712]
-position = Vector2(-1.0989926, 5.4944816)
-scale = Vector2(0.99999994, 0.99999994)
-
-[node name="CollisionShape2D" type="CollisionShape2D" parent="CaidaBloque1/SensorPisar" unique_id=452250921]
-position = Vector2(-992.3079, 123.07684)
-scale = Vector2(0.9999988, 0.9999988)
-shape = SubResource("RectangleShape2D_fdjco")
-debug_color = Color(0.6604895, 0.37509295, 0.89386314, 0.41960785)
-
-[node name="CaidaBloque3" type="Node2D" parent="." unique_id=224067370]
-texture_filter = 1
-position = Vector2(3077, 328.00003)
-scale = Vector2(0.91, 0.91)
-script = ExtResource("8_3lyxo")
-tiempo_espera = 0.04
-metadata/_edit_group_ = true
-
-[node name="bloque" type="AnimatableBody2D" parent="CaidaBloque3" unique_id=1347183025]
-
-[node name="TileMapLayer" type="TileMapLayer" parent="CaidaBloque3/bloque" unique_id=1734041387]
-position = Vector2(-1.098999, -21.977966)
-scale = Vector2(3, 3)
-tile_map_data = PackedByteArray("AADs/wMAAQACAAEAAADt/wMAAQACAAEAAADu/wMAAQACAAEAAAA=")
-tile_set = SubResource("TileSet_3lyxo")
-collision_enabled = false
-
-[node name="Sprite2D" type="Sprite2D" parent="CaidaBloque3/bloque" unique_id=100722616]
-position = Vector2(-368, 20)
-scale = Vector2(0.99, 0.99)
-region_enabled = true
-region_rect = Rect2(4.003754, 5.005199, 125.01344, 475.01373)
-
-[node name="CollisionShape2D" type="CollisionShape2D" parent="CaidaBloque3/bloque" unique_id=503960476]
-position = Vector2(-992.1806, 174.40826)
-scale = Vector2(0.99999964, 0.99999964)
-shape = SubResource("RectangleShape2D_jkc4i")
-
-[node name="AnimationPlayer" type="AnimationPlayer" parent="CaidaBloque3/bloque" unique_id=611754750]
-libraries/ = SubResource("AnimationLibrary_3lyxo")
-
-[node name="SensorPisar" type="Area2D" parent="CaidaBloque3" unique_id=1115102801]
-position = Vector2(-1.0989926, 5.4944816)
-scale = Vector2(0.99999994, 0.99999994)
-
-[node name="CollisionShape2D" type="CollisionShape2D" parent="CaidaBloque3/SensorPisar" unique_id=1935415842]
-position = Vector2(-992.3079, 123.07684)
-scale = Vector2(0.9999988, 0.9999988)
-shape = SubResource("RectangleShape2D_fdjco")
-debug_color = Color(0.6604895, 0.37509295, 0.89386314, 0.41960785)
-
-[node name="CaidaBloque4" type="Node2D" parent="." unique_id=1518135848]
-texture_filter = 1
-position = Vector2(3293.0002, 245.00002)
-scale = Vector2(0.91, 0.91)
-script = ExtResource("8_3lyxo")
-tiempo_espera = 0.04
-metadata/_edit_group_ = true
-
-[node name="bloque" type="AnimatableBody2D" parent="CaidaBloque4" unique_id=930911991]
-
-[node name="TileMapLayer" type="TileMapLayer" parent="CaidaBloque4/bloque" unique_id=1894469382]
-position = Vector2(-1.098999, -21.977966)
-scale = Vector2(3, 3)
-tile_map_data = PackedByteArray("AADs/wMAAQACAAEAAADt/wMAAQACAAEAAADu/wMAAQACAAEAAAA=")
-tile_set = SubResource("TileSet_3lyxo")
-collision_enabled = false
-
-[node name="Sprite2D" type="Sprite2D" parent="CaidaBloque4/bloque" unique_id=590302363]
-position = Vector2(-368, 20)
-scale = Vector2(0.99, 0.99)
-region_enabled = true
-region_rect = Rect2(4.003754, 5.005199, 125.01344, 475.01373)
-
-[node name="CollisionShape2D" type="CollisionShape2D" parent="CaidaBloque4/bloque" unique_id=247902532]
-position = Vector2(-992.1806, 174.40826)
-scale = Vector2(0.99999964, 0.99999964)
-shape = SubResource("RectangleShape2D_jkc4i")
-
-[node name="AnimationPlayer" type="AnimationPlayer" parent="CaidaBloque4/bloque" unique_id=77675407]
-libraries/ = SubResource("AnimationLibrary_3lyxo")
-
-[node name="SensorPisar" type="Area2D" parent="CaidaBloque4" unique_id=937713077]
-position = Vector2(-1.0989926, 5.4944816)
-scale = Vector2(0.99999994, 0.99999994)
-
-[node name="CollisionShape2D" type="CollisionShape2D" parent="CaidaBloque4/SensorPisar" unique_id=778465432]
-position = Vector2(-992.3079, 123.07684)
-scale = Vector2(0.9999988, 0.9999988)
-shape = SubResource("RectangleShape2D_fdjco")
-debug_color = Color(0.6604895, 0.37509295, 0.89386314, 0.41960785)
-
-[node name="CaidaBloque2" type="Node2D" parent="." unique_id=810813822]
-texture_filter = 1
-position = Vector2(2843, 387)
-scale = Vector2(0.91, 0.91)
-script = ExtResource("8_3lyxo")
-tiempo_espera = 0.04
-metadata/_edit_group_ = true
-
-[node name="bloque" type="AnimatableBody2D" parent="CaidaBloque2" unique_id=74930974]
-
-[node name="TileMapLayer" type="TileMapLayer" parent="CaidaBloque2/bloque" unique_id=187662448]
-position = Vector2(-1.098999, -21.977966)
-scale = Vector2(3, 3)
-tile_map_data = PackedByteArray("AADs/wMAAQACAAEAAADt/wMAAQACAAEAAADu/wMAAQACAAEAAAA=")
-tile_set = SubResource("TileSet_3lyxo")
-collision_enabled = false
-
-[node name="Sprite2D" type="Sprite2D" parent="CaidaBloque2/bloque" unique_id=1155130922]
-position = Vector2(-368, 20)
-scale = Vector2(0.99, 0.99)
-region_enabled = true
-region_rect = Rect2(4.003754, 5.005199, 125.01344, 475.01373)
-
-[node name="CollisionShape2D" type="CollisionShape2D" parent="CaidaBloque2/bloque" unique_id=680220013]
-position = Vector2(-992.1806, 174.40826)
-scale = Vector2(0.99999964, 0.99999964)
-shape = SubResource("RectangleShape2D_jkc4i")
-
-[node name="AnimationPlayer" type="AnimationPlayer" parent="CaidaBloque2/bloque" unique_id=1886302443]
-libraries/ = SubResource("AnimationLibrary_3lyxo")
-
-[node name="SensorPisar" type="Area2D" parent="CaidaBloque2" unique_id=2117631954]
-position = Vector2(-1.0989926, 5.4944816)
-scale = Vector2(0.99999994, 0.99999994)
-
-[node name="CollisionShape2D" type="CollisionShape2D" parent="CaidaBloque2/SensorPisar" unique_id=344035342]
-position = Vector2(-992.3079, 123.07684)
-scale = Vector2(0.9999988, 0.9999988)
-shape = SubResource("RectangleShape2D_fdjco")
-debug_color = Color(0.6604895, 0.37509295, 0.89386314, 0.41960785)
-
 [node name="Anclas" type="Node2D" parent="." unique_id=170513186]
 position = Vector2(8, -49)
 
@@ -1281,8 +1164,8 @@ script = ExtResource("14_fdjco")
 objeto_que_cae = NodePath("../Ancla2")
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Anclas/Caida2" unique_id=553253157]
-position = Vector2(-1447, 662)
-shape = SubResource("RectangleShape2D_wdt6j")
+position = Vector2(-1461, 643)
+shape = SubResource("RectangleShape2D_sq4nl")
 debug_color = Color(0.9590079, 2.0214916e-06, 0.526672, 0.41960785)
 
 [node name="caida de petalos" type="GPUParticles2D" parent="." unique_id=213165515]
@@ -1465,6 +1348,342 @@ debug_color = Color(0.9106365, 0.18449885, 0.58325475, 0.41960785)
 position = Vector2(1.25, -19)
 shape = SubResource("RectangleShape2D_sxdbp")
 
+[node name="Puas8" type="Area2D" parent="TrampasPuas" unique_id=1399808961]
+position = Vector2(2669, 693)
+script = ExtResource("3_as2id")
+distancia_oculta = 0.0
+metadata/_edit_group_ = true
+
+[node name="Sprite2D" type="Sprite2D" parent="TrampasPuas/Puas8" unique_id=1311813667]
+position = Vector2(1.9999142, -3.3919852)
+scale = Vector2(0.41577035, 0.36188215)
+texture = ExtResource("4_sxdbp")
+region_enabled = true
+region_rect = Rect2(35.327675, 54.81716, 103.81809, 47.415825)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="TrampasPuas/Puas8" unique_id=1932177215]
+position = Vector2(1, -2)
+shape = SubResource("RectangleShape2D_as2id")
+debug_color = Color(0.9106365, 0.18449885, 0.58325475, 0.41960785)
+
+[node name="SensorPiso" type="Area2D" parent="TrampasPuas/Puas8" unique_id=983512741]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="TrampasPuas/Puas8/SensorPiso" unique_id=139775203]
+position = Vector2(1.25, -19)
+shape = SubResource("RectangleShape2D_sxdbp")
+
+[node name="Puas9" type="Area2D" parent="TrampasPuas" unique_id=387572796]
+position = Vector2(2714, 693)
+script = ExtResource("3_as2id")
+distancia_oculta = 0.0
+metadata/_edit_group_ = true
+
+[node name="Sprite2D" type="Sprite2D" parent="TrampasPuas/Puas9" unique_id=516017971]
+position = Vector2(1.9999142, -3.3919852)
+scale = Vector2(0.41577035, 0.36188215)
+texture = ExtResource("4_sxdbp")
+region_enabled = true
+region_rect = Rect2(35.327675, 54.81716, 103.81809, 47.415825)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="TrampasPuas/Puas9" unique_id=1051649687]
+position = Vector2(1, -2)
+shape = SubResource("RectangleShape2D_as2id")
+debug_color = Color(0.9106365, 0.18449885, 0.58325475, 0.41960785)
+
+[node name="SensorPiso" type="Area2D" parent="TrampasPuas/Puas9" unique_id=1925216573]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="TrampasPuas/Puas9/SensorPiso" unique_id=396671124]
+position = Vector2(1.25, -19)
+shape = SubResource("RectangleShape2D_sxdbp")
+
+[node name="Puas10" type="Area2D" parent="TrampasPuas" unique_id=1931034693]
+position = Vector2(2759, 693)
+script = ExtResource("3_as2id")
+distancia_oculta = 0.0
+metadata/_edit_group_ = true
+
+[node name="Sprite2D" type="Sprite2D" parent="TrampasPuas/Puas10" unique_id=1686750444]
+position = Vector2(1.9999142, -3.3919852)
+scale = Vector2(0.41577035, 0.36188215)
+texture = ExtResource("4_sxdbp")
+region_enabled = true
+region_rect = Rect2(35.327675, 54.81716, 103.81809, 47.415825)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="TrampasPuas/Puas10" unique_id=1891092463]
+position = Vector2(1, -2)
+shape = SubResource("RectangleShape2D_as2id")
+debug_color = Color(0.9106365, 0.18449885, 0.58325475, 0.41960785)
+
+[node name="SensorPiso" type="Area2D" parent="TrampasPuas/Puas10" unique_id=194872429]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="TrampasPuas/Puas10/SensorPiso" unique_id=647108618]
+position = Vector2(1.25, -19)
+shape = SubResource("RectangleShape2D_sxdbp")
+
+[node name="Puas11" type="Area2D" parent="TrampasPuas" unique_id=995827892]
+position = Vector2(2802, 693)
+script = ExtResource("3_as2id")
+distancia_oculta = 0.0
+metadata/_edit_group_ = true
+
+[node name="Sprite2D" type="Sprite2D" parent="TrampasPuas/Puas11" unique_id=102349109]
+position = Vector2(1.9999142, -3.3919852)
+scale = Vector2(0.41577035, 0.36188215)
+texture = ExtResource("4_sxdbp")
+region_enabled = true
+region_rect = Rect2(35.327675, 54.81716, 103.81809, 47.415825)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="TrampasPuas/Puas11" unique_id=1298533085]
+position = Vector2(1, -2)
+shape = SubResource("RectangleShape2D_as2id")
+debug_color = Color(0.9106365, 0.18449885, 0.58325475, 0.41960785)
+
+[node name="SensorPiso" type="Area2D" parent="TrampasPuas/Puas11" unique_id=546025746]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="TrampasPuas/Puas11/SensorPiso" unique_id=869111804]
+position = Vector2(1.25, -19)
+shape = SubResource("RectangleShape2D_sxdbp")
+
+[node name="Puas12" type="Area2D" parent="TrampasPuas" unique_id=758232722]
+position = Vector2(2845, 693)
+script = ExtResource("3_as2id")
+distancia_oculta = 0.0
+metadata/_edit_group_ = true
+
+[node name="Sprite2D" type="Sprite2D" parent="TrampasPuas/Puas12" unique_id=1246223098]
+position = Vector2(1.9999142, -3.3919852)
+scale = Vector2(0.41577035, 0.36188215)
+texture = ExtResource("4_sxdbp")
+region_enabled = true
+region_rect = Rect2(35.327675, 54.81716, 103.81809, 47.415825)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="TrampasPuas/Puas12" unique_id=686400820]
+position = Vector2(1, -2)
+shape = SubResource("RectangleShape2D_as2id")
+debug_color = Color(0.9106365, 0.18449885, 0.58325475, 0.41960785)
+
+[node name="SensorPiso" type="Area2D" parent="TrampasPuas/Puas12" unique_id=1887259888]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="TrampasPuas/Puas12/SensorPiso" unique_id=1043479116]
+position = Vector2(1.25, -19)
+shape = SubResource("RectangleShape2D_sxdbp")
+
+[node name="Puas13" type="Area2D" parent="TrampasPuas" unique_id=265699611]
+position = Vector2(2889, 693)
+script = ExtResource("3_as2id")
+distancia_oculta = 0.0
+metadata/_edit_group_ = true
+
+[node name="Sprite2D" type="Sprite2D" parent="TrampasPuas/Puas13" unique_id=1497679135]
+position = Vector2(1.9999142, -3.3919852)
+scale = Vector2(0.41577035, 0.36188215)
+texture = ExtResource("4_sxdbp")
+region_enabled = true
+region_rect = Rect2(35.327675, 54.81716, 103.81809, 47.415825)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="TrampasPuas/Puas13" unique_id=1018703262]
+position = Vector2(1, -2)
+shape = SubResource("RectangleShape2D_as2id")
+debug_color = Color(0.9106365, 0.18449885, 0.58325475, 0.41960785)
+
+[node name="SensorPiso" type="Area2D" parent="TrampasPuas/Puas13" unique_id=1514840890]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="TrampasPuas/Puas13/SensorPiso" unique_id=1705834512]
+position = Vector2(1.25, -19)
+shape = SubResource("RectangleShape2D_sxdbp")
+
+[node name="Puas14" type="Area2D" parent="TrampasPuas" unique_id=1995869934]
+position = Vector2(2933, 693)
+script = ExtResource("3_as2id")
+distancia_oculta = 0.0
+metadata/_edit_group_ = true
+
+[node name="Sprite2D" type="Sprite2D" parent="TrampasPuas/Puas14" unique_id=1547378174]
+position = Vector2(1.9999142, -3.3919852)
+scale = Vector2(0.41577035, 0.36188215)
+texture = ExtResource("4_sxdbp")
+region_enabled = true
+region_rect = Rect2(35.327675, 54.81716, 103.81809, 47.415825)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="TrampasPuas/Puas14" unique_id=2069029795]
+position = Vector2(1, -2)
+shape = SubResource("RectangleShape2D_as2id")
+debug_color = Color(0.9106365, 0.18449885, 0.58325475, 0.41960785)
+
+[node name="SensorPiso" type="Area2D" parent="TrampasPuas/Puas14" unique_id=415243273]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="TrampasPuas/Puas14/SensorPiso" unique_id=1530130305]
+position = Vector2(1.25, -19)
+shape = SubResource("RectangleShape2D_sxdbp")
+
+[node name="Puas15" type="Area2D" parent="TrampasPuas" unique_id=1467033003]
+position = Vector2(2978, 693)
+script = ExtResource("3_as2id")
+distancia_oculta = 0.0
+metadata/_edit_group_ = true
+
+[node name="Sprite2D" type="Sprite2D" parent="TrampasPuas/Puas15" unique_id=1953992402]
+position = Vector2(1.9999142, -3.3919852)
+scale = Vector2(0.41577035, 0.36188215)
+texture = ExtResource("4_sxdbp")
+region_enabled = true
+region_rect = Rect2(35.327675, 54.81716, 103.81809, 47.415825)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="TrampasPuas/Puas15" unique_id=553583538]
+position = Vector2(1, -2)
+shape = SubResource("RectangleShape2D_as2id")
+debug_color = Color(0.9106365, 0.18449885, 0.58325475, 0.41960785)
+
+[node name="SensorPiso" type="Area2D" parent="TrampasPuas/Puas15" unique_id=1981776394]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="TrampasPuas/Puas15/SensorPiso" unique_id=13631496]
+position = Vector2(1.25, -19)
+shape = SubResource("RectangleShape2D_sxdbp")
+
+[node name="Puas16" type="Area2D" parent="TrampasPuas" unique_id=1715029513]
+position = Vector2(3021, 693)
+script = ExtResource("3_as2id")
+distancia_oculta = 0.0
+metadata/_edit_group_ = true
+
+[node name="Sprite2D" type="Sprite2D" parent="TrampasPuas/Puas16" unique_id=1234004944]
+position = Vector2(1.9999142, -3.3919852)
+scale = Vector2(0.41577035, 0.36188215)
+texture = ExtResource("4_sxdbp")
+region_enabled = true
+region_rect = Rect2(35.327675, 54.81716, 103.81809, 47.415825)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="TrampasPuas/Puas16" unique_id=132022363]
+position = Vector2(1, -2)
+shape = SubResource("RectangleShape2D_as2id")
+debug_color = Color(0.9106365, 0.18449885, 0.58325475, 0.41960785)
+
+[node name="SensorPiso" type="Area2D" parent="TrampasPuas/Puas16" unique_id=1191814774]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="TrampasPuas/Puas16/SensorPiso" unique_id=2059518087]
+position = Vector2(1.25, -19)
+shape = SubResource("RectangleShape2D_sxdbp")
+
+[node name="Puas17" type="Area2D" parent="TrampasPuas" unique_id=1426679531]
+position = Vector2(3405, 855)
+script = ExtResource("3_as2id")
+distancia_oculta = 0.0
+metadata/_edit_group_ = true
+
+[node name="Sprite2D" type="Sprite2D" parent="TrampasPuas/Puas17" unique_id=396731815]
+position = Vector2(1.9999142, -3.3919852)
+scale = Vector2(0.41577035, 0.36188215)
+texture = ExtResource("4_sxdbp")
+region_enabled = true
+region_rect = Rect2(35.327675, 54.81716, 103.81809, 47.415825)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="TrampasPuas/Puas17" unique_id=1809885147]
+position = Vector2(1, -2)
+shape = SubResource("RectangleShape2D_as2id")
+debug_color = Color(0.9106365, 0.18449885, 0.58325475, 0.41960785)
+
+[node name="SensorPiso" type="Area2D" parent="TrampasPuas/Puas17" unique_id=286687932]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="TrampasPuas/Puas17/SensorPiso" unique_id=1183096571]
+position = Vector2(1.25, -19)
+shape = SubResource("RectangleShape2D_sxdbp")
+
+[node name="Puas18" type="Area2D" parent="TrampasPuas" unique_id=1193832249]
+position = Vector2(2782, 474)
+script = ExtResource("3_as2id")
+metadata/_edit_group_ = true
+
+[node name="Sprite2D" type="Sprite2D" parent="TrampasPuas/Puas18" unique_id=1909483896]
+position = Vector2(-7.0000744, -1.9999869)
+scale = Vector2(0.4157703, 0.36188215)
+texture = ExtResource("4_sxdbp")
+region_enabled = true
+region_rect = Rect2(0, 0, 140, 136)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="TrampasPuas/Puas18" unique_id=116314877]
+position = Vector2(-1.5, 2)
+shape = SubResource("RectangleShape2D_yj460")
+debug_color = Color(0.9106365, 0.18449885, 0.58325475, 0.41960785)
+
+[node name="SensorPiso" type="Area2D" parent="TrampasPuas/Puas18" unique_id=2122012530]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="TrampasPuas/Puas18/SensorPiso" unique_id=1404031906]
+position = Vector2(-2.5, -53)
+shape = SubResource("RectangleShape2D_wfi4v")
+
+[node name="Puas19" type="Area2D" parent="TrampasPuas" unique_id=1131364532]
+position = Vector2(2999, 419)
+script = ExtResource("3_as2id")
+metadata/_edit_group_ = true
+
+[node name="Sprite2D" type="Sprite2D" parent="TrampasPuas/Puas19" unique_id=355747669]
+position = Vector2(-7.0000744, -1.9999869)
+scale = Vector2(0.4157703, 0.36188215)
+texture = ExtResource("4_sxdbp")
+region_enabled = true
+region_rect = Rect2(0, 0, 140, 136)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="TrampasPuas/Puas19" unique_id=1445864793]
+position = Vector2(-1.5, 2)
+shape = SubResource("RectangleShape2D_yj460")
+debug_color = Color(0.9106365, 0.18449885, 0.58325475, 0.41960785)
+
+[node name="SensorPiso" type="Area2D" parent="TrampasPuas/Puas19" unique_id=1323387973]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="TrampasPuas/Puas19/SensorPiso" unique_id=1105876678]
+position = Vector2(4.5, -53)
+shape = SubResource("RectangleShape2D_ih4os")
+
+[node name="sprite fondo arbol" type="Sprite2D" parent="." unique_id=1284782817]
+position = Vector2(3547.9998, 179)
+scale = Vector2(1.5256411, 2.4545455)
+texture = ExtResource("14_wfi4v")
+
+[node name="Sprite2D Suelo" type="Sprite2D" parent="." unique_id=19895468]
+position = Vector2(3766.0002, 755.5)
+scale = Vector2(20.989681, 1.7500023)
+texture = ExtResource("15_dqpnp")
+
+[node name="Canions" type="Node2D" parent="." unique_id=767543167]
+position = Vector2(3766.0002, 755.5)
+scale = Vector2(20.989681, 1.7500023)
+
+[node name="canion1" type="StaticBody2D" parent="Canions" unique_id=1259783085]
+position = Vector2(-0.47643733, -357.4281)
+scale = Vector2(0.042, 0.5)
+script = ExtResource("16_os2ol")
+disparar_a_la_derecha = true
+metadata/_edit_group_ = true
+
+[node name="Sprite2D" type="Sprite2D" parent="Canions/canion1" unique_id=845139678]
+scale = Vector2(0.15, 0.15)
+texture = ExtResource("17_4cr4v")
+flip_h = true
+region_enabled = true
+region_rect = Rect2(143.883, 104.739, 610.567, 507.856)
+
+[node name="PuntoDisparo" type="Marker2D" parent="Canions/canion1" unique_id=302617699]
+position = Vector2(45.373734, -10.2857065)
+
+[node name="ZonaProximidad" type="Area2D" parent="Canions/canion1" unique_id=600356088]
+position = Vector2(91.881905, -14.857118)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Canions/canion1/ZonaProximidad" unique_id=1049442930]
+position = Vector2(41.97086, 2.2857113)
+shape = SubResource("RectangleShape2D_m2oh0")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Canions/canion1" unique_id=1549914219]
+position = Vector2(-3, 0)
+shape = SubResource("RectangleShape2D_inkxb")
+debug_color = Color(0.8307031, 0.30248347, 0.64350206, 0.41960785)
+
+[node name="TileMapLayer" type="TileMapLayer" parent="." unique_id=543515434]
+texture_filter = 1
+position = Vector2(0, -5)
+scale = Vector2(3, 3)
+tile_map_data = PackedByteArray("AAAxAEAAAwAFAAcAAAAAAAsAAQABAAEAAAACAAsAAQACAAEAAAADAAsAAQACAAEAAAAMAAsAAQACAAYAAAANAAsAAQACAAYAAAAAAAwAAQABAAYAAAAAAA0AAQABAAcAAAABAA0AAQACAAcAAAACAA0AAQACAAcAAAADAA0AAQACAAcAAAAEAA0AAQACAAcAAAAIAA0AAQABAAcAAAAJAA0AAQACAAcAAAAKAA0AAQACAAcAAAALAA0AAQACAAcAAAAMAA0AAQACAAcAAAANAA0AAQACAAcAAAAOAA0AAQACAAcAAAABAAwAAQACAAYAAAACAAwAAQACAAYAAAADAAwAAQACAAYAAAAEAAwAAQACAAYAAAAIAAwAAQABAAYAAAAJAAwAAQACAAYAAAAKAAwAAQACAAYAAAALAAwAAQACAAYAAAAMAAwAAQACAAYAAAANAAwAAQACAAYAAAAOAAwAAQADAAYAAAAtAAsAAQABAAEAAAAtAAwAAQABAAYAAAAtAA0AAQABAAcAAAAuAAsAAQACAAEAAAAuAAwAAQACAAYAAAAuAA0AAQACAAcAAAAvAAsAAQACAAEAAAAvAAwAAQACAAYAAAAvAA0AAQACAAcAAAAwAAsAAQADAAEAAAAwAAwAAQADAAYAAAAwAA0AAQACAAcAAAATAA0AAQACAAcAAAAUAA0AAQACAAcAAAAVAAwAAQABAAYAAAAVAA0AAQACAAcAAAAWAAwAAQADAAYAAAAWAA0AAQADAAcAAAAeAAsAAQACAAEAAAAeAAwAAQACAAYAAAAeAA0AAQACAAcAAAAfAAsAAQACAAEAAAAfAAwAAQACAAYAAAAfAA0AAQACAAcAAAAgAAsAAQACAAEAAAAgAAwAAQACAAYAAAAgAA0AAQACAAcAAAAhAAsAAQADAAEAAAAhAAwAAQADAAYAAAAhAA0AAQADAAcAAAAEAAsAAQACAAEAAAAIAAsAAQABAAEAAAABAAsAAQACAAEAAAAJAAsAAQACAAEAAAAKAAsAAQACAAYAAAAKAAoAAQABAAEAAAALAAsAAQACAAYAAAAMAAoAAQACAAYAAAALAAkAAQABAAEAAAALAAoAAQACAAYAAAAMAAkAAQACAAYAAAANAAkAAQACAAYAAAANAAoAAQACAAYAAAAMAAgAAQABAAEAAAANAAgAAQACAAYAAAAOAAoAAQADAAYAAAAOAAsAAQADAAYAAAANAAcAAQABAAEAAAAOAAcAAQADAAEAAAAOAAgAAQADAAYAAAAOAAkAAQADAAYAAAASAA0AAQACAAcAAAASAAsAAQAAAAAAAAAQAA0AAQACAAcAAAAQAAsAAQAAAAAAAAAPAA0AAQACAAcAAAARAA0AAQACAAcAAAAVAAsAAQABAAYAAAAWAAsAAQADAAYAAAAVAAoAAQABAAYAAAAWAAoAAQADAAYAAAAVAAkAAQABAAEAAAAWAAkAAQADAAEAAAAdAAwAAQABAAYAAAAdAA0AAQABAAcAAAAdAAsAAQABAAEAAAAzAAkAAQABAAAAAAA0AAkAAQADAAAAAAAxAA0AAQACAAcAAAAyAA0AAQACAAcAAAAzAA0AAQACAAcAAAA0AA0AAQACAAcAAAA1AA0AAQACAAcAAAA2AA0AAQACAAcAAAA3AA0AAQACAAcAAAA4AA0AAQADAAcAAAA2AAgAAQABAAAAAAA3AAgAAQADAAAAAABBAAsAAQACAAEAAABBAAwAAQACAAYAAABBAA0AAQACAAcAAABCAAsAAQACAAEAAABCAAwAAQACAAYAAABCAA0AAQACAAcAAABDAAsAAQACAAEAAABDAAwAAQACAAYAAABDAA0AAQACAAcAAABEAAsAAQACAAEAAABEAAwAAQACAAYAAABEAA0AAQACAAcAAABFAAsAAQACAAEAAABFAAwAAQACAAYAAABFAA0AAQACAAcAAABGAAsAAQACAAEAAABGAAwAAQACAAYAAABGAA0AAQACAAcAAABHAAsAAQACAAEAAABHAAwAAQACAAYAAABHAA0AAQACAAcAAABIAAsAAQACAAEAAABIAAwAAQACAAYAAABIAA0AAQACAAcAAABJAAsAAQACAAEAAABJAAwAAQACAAYAAABJAA0AAQACAAcAAABKAAsAAQACAAEAAABKAAwAAQACAAYAAABKAA0AAQACAAcAAABLAAsAAQACAAEAAABLAAwAAQACAAYAAABLAA0AAQACAAcAAABMAAsAAQACAAEAAABMAAwAAQACAAYAAABMAA0AAQACAAcAAABNAAsAAQACAAEAAABNAAwAAQACAAYAAABNAA0AAQACAAcAAABBAAEAAQASAAEAAABBAAIAAQASAAEAAABBAAMAAQARAAAAAABCAAEAAQATAAAAAABCAAIAAQARAAAAAABCAAMAAQASAAEAAABCAAQAAQASAAEAAABDAAIAAQASAAAAAABDAAMAAQASAAEAAABDAAQAAQASAAEAAABDAAUAAQARAAQAAABDAAYAAQAQAAQAAABDAAcAAQAQAAUAAABDAAgAAQAQAAUAAABDAAkAAQAQAAUAAABDAAoAAQARAAYAAABEAAIAAQATAAAAAABEAAMAAQASAAEAAABEAAQAAQASAAEAAABFAAMAAQATAAAAAABFAAQAAQATAAIAAAA+AAEAAQARAAAAAAA+AAIAAQARAAEAAAA+AAMAAQARAAIAAAA/AAAAAQARAAAAAAA/AAEAAQASAAEAAAA/AAIAAQASAAEAAAA/AAMAAQASAAEAAAA/AAQAAQARAAIAAAA/AAYAAQASAAQAAABAAAAAAQASAAAAAABAAAEAAQASAAEAAABAAAIAAQASAAEAAABAAAMAAQASAAEAAABAAAQAAQARAAQAAABAAAUAAQAQAAQAAABAAAYAAQAQAAYAAABAAAcAAQAQAAQAAABAAAgAAQAQAAUAAABAAAkAAQAQAAUAAABAAAoAAQARAAYAAABBAAAAAQATAAAAAABBAAQAAQARAAIAAABCAAUAAQARAAIAAABEAAUAAQATAAIAAABAAAsAAQABAAEAAABAAAwAAQABAAYAAABAAA0AAQABAAcAAABGAAMAAQASAAMAAABHAAMAAQASAAMAAABIAAMAAQASAAMAAABJAAMAAQASAAMAAABKAAMAAQASAAMAAABLAAMAAQASAAMAAABMAAMAAQASAAMAAABNAAMAAQASAAMAAABOAAMAAQASAAMAAABPAAMAAQASAAMAAABQAAMAAQASAAMAAABRAAMAAQASAAMAAABSAAMAAQASAAMAAAA=")
+tile_set = SubResource("TileSet_3lyxo")
+
 [node name="BloquesInvisibles" type="Node2D" parent="." unique_id=705613097]
 position = Vector2(697, 946)
 
@@ -1474,8 +1693,201 @@ position = Vector2(199, -498)
 [node name="BloqueInvisible2" parent="BloquesInvisibles" unique_id=1936076566 instance=ExtResource("3_sxdbp")]
 position = Vector2(303, -498)
 
-[node name="MovingPlatformBloque" parent="." unique_id=1713670942 instance=ExtResource("19_sq4nl")]
-position = Vector2(1312, 440)
+[node name="BloqueInvisible3" parent="BloquesInvisibles" unique_id=573420886 instance=ExtResource("3_sxdbp")]
+position = Vector2(2304, -666)
+
+[node name="BloqueInvisible4" parent="BloquesInvisibles" unique_id=2126199383 instance=ExtResource("3_sxdbp")]
+position = Vector2(3268, -591)
+
+[node name="MovingPlatforms" type="Node2D" parent="." unique_id=965206723]
+position = Vector2(2073, -467)
+scale = Vector2(3, 3)
+
+[node name="MovingPlatformBloque" parent="MovingPlatforms" unique_id=1713670942 instance=ExtResource("19_sq4nl")]
+position = Vector2(-253.66666, 302.33334)
+scale = Vector2(1, 1)
+
+[node name="CaidaBloque1" type="Node2D" parent="MovingPlatforms" unique_id=847202237]
+texture_filter = 1
+position = Vector2(-273.3333, 311)
+scale = Vector2(0.30333334, 0.30333334)
+script = ExtResource("8_3lyxo")
+metadata/_edit_group_ = true
+
+[node name="bloque" type="AnimatableBody2D" parent="MovingPlatforms/CaidaBloque1" unique_id=923592188]
+
+[node name="TileMapLayer" type="TileMapLayer" parent="MovingPlatforms/CaidaBloque1/bloque" unique_id=1925036551]
+position = Vector2(-1.098999, -21.977966)
+scale = Vector2(3, 3)
+tile_map_data = PackedByteArray("AADu/wQAAQACAAYAAADs/wQAAQACAAYAAADv/wQAAQACAAYAAADs/wMAAQACAAEAAADt/wMAAQACAAEAAADu/wMAAQACAAEAAADv/wMAAQACAAEAAADt/wQAAQACAAYAAADs/wUAAQACAAcAAADt/wUAAQACAAcAAADu/wUAAQACAAcAAADv/wUAAQACAAcAAAA=")
+tile_set = SubResource("TileSet_3lyxo")
+collision_enabled = false
+
+[node name="Sprite2D" type="Sprite2D" parent="MovingPlatforms/CaidaBloque1/bloque" unique_id=1086560920]
+position = Vector2(-368, 20)
+scale = Vector2(0.99, 0.99)
+region_enabled = true
+region_rect = Rect2(4.003754, 5.005199, 125.01344, 475.01373)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="MovingPlatforms/CaidaBloque1/bloque" unique_id=210998346]
+position = Vector2(-992.1806, 174.40826)
+scale = Vector2(0.99999964, 0.99999964)
+shape = SubResource("RectangleShape2D_jkc4i")
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="MovingPlatforms/CaidaBloque1/bloque" unique_id=587493776]
+libraries/ = SubResource("AnimationLibrary_3lyxo")
+
+[node name="SensorPisar" type="Area2D" parent="MovingPlatforms/CaidaBloque1" unique_id=294088712]
+position = Vector2(-1.0989926, 5.4944816)
+scale = Vector2(0.99999994, 0.99999994)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="MovingPlatforms/CaidaBloque1/SensorPisar" unique_id=452250921]
+position = Vector2(-992.3079, 123.07684)
+scale = Vector2(0.9999988, 0.9999988)
+shape = SubResource("RectangleShape2D_fdjco")
+debug_color = Color(0.6604895, 0.37509295, 0.89386314, 0.41960785)
+
+[node name="CaidaBloque3" type="Node2D" parent="MovingPlatforms" unique_id=224067370]
+texture_filter = 1
+position = Vector2(334.66675, 265)
+scale = Vector2(0.30333334, 0.30333334)
+script = ExtResource("8_3lyxo")
+tiempo_espera = 0.04
+metadata/_edit_group_ = true
+
+[node name="bloque" type="AnimatableBody2D" parent="MovingPlatforms/CaidaBloque3" unique_id=1347183025]
+
+[node name="TileMapLayer" type="TileMapLayer" parent="MovingPlatforms/CaidaBloque3/bloque" unique_id=1734041387]
+position = Vector2(-1.098999, -21.977966)
+scale = Vector2(3, 3)
+tile_map_data = PackedByteArray("AADs/wMAAQACAAEAAADt/wMAAQACAAEAAADu/wMAAQACAAEAAAA=")
+tile_set = SubResource("TileSet_3lyxo")
+collision_enabled = false
+
+[node name="Sprite2D" type="Sprite2D" parent="MovingPlatforms/CaidaBloque3/bloque" unique_id=100722616]
+position = Vector2(-368, 20)
+scale = Vector2(0.99, 0.99)
+region_enabled = true
+region_rect = Rect2(4.003754, 5.005199, 125.01344, 475.01373)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="MovingPlatforms/CaidaBloque3/bloque" unique_id=503960476]
+position = Vector2(-992.1806, 174.40826)
+scale = Vector2(0.99999964, 0.99999964)
+shape = SubResource("RectangleShape2D_jkc4i")
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="MovingPlatforms/CaidaBloque3/bloque" unique_id=611754750]
+libraries/ = SubResource("AnimationLibrary_3lyxo")
+
+[node name="SensorPisar" type="Area2D" parent="MovingPlatforms/CaidaBloque3" unique_id=1115102801]
+position = Vector2(-1.0989926, 5.4944816)
+scale = Vector2(0.99999994, 0.99999994)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="MovingPlatforms/CaidaBloque3/SensorPisar" unique_id=1935415842]
+position = Vector2(-992.3079, 123.07684)
+scale = Vector2(0.9999988, 0.9999988)
+shape = SubResource("RectangleShape2D_fdjco")
+debug_color = Color(0.6604895, 0.37509295, 0.89386314, 0.41960785)
+
+[node name="CaidaBloque4" type="Node2D" parent="MovingPlatforms" unique_id=1518135848]
+texture_filter = 1
+position = Vector2(406.66675, 237.33334)
+scale = Vector2(0.30333334, 0.30333334)
+script = ExtResource("8_3lyxo")
+tiempo_espera = 0.04
+metadata/_edit_group_ = true
+
+[node name="bloque" type="AnimatableBody2D" parent="MovingPlatforms/CaidaBloque4" unique_id=930911991]
+
+[node name="TileMapLayer" type="TileMapLayer" parent="MovingPlatforms/CaidaBloque4/bloque" unique_id=1894469382]
+position = Vector2(-1.098999, -21.977966)
+scale = Vector2(3, 3)
+tile_map_data = PackedByteArray("AADs/wMAAQACAAEAAADt/wMAAQACAAEAAADu/wMAAQACAAEAAAA=")
+tile_set = SubResource("TileSet_3lyxo")
+collision_enabled = false
+
+[node name="Sprite2D" type="Sprite2D" parent="MovingPlatforms/CaidaBloque4/bloque" unique_id=590302363]
+position = Vector2(-368, 20)
+scale = Vector2(0.99, 0.99)
+region_enabled = true
+region_rect = Rect2(4.003754, 5.005199, 125.01344, 475.01373)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="MovingPlatforms/CaidaBloque4/bloque" unique_id=247902532]
+position = Vector2(-992.1806, 174.40826)
+scale = Vector2(0.99999964, 0.99999964)
+shape = SubResource("RectangleShape2D_jkc4i")
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="MovingPlatforms/CaidaBloque4/bloque" unique_id=77675407]
+libraries/ = SubResource("AnimationLibrary_3lyxo")
+
+[node name="SensorPisar" type="Area2D" parent="MovingPlatforms/CaidaBloque4" unique_id=937713077]
+position = Vector2(-1.0989926, 5.4944816)
+scale = Vector2(0.99999994, 0.99999994)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="MovingPlatforms/CaidaBloque4/SensorPisar" unique_id=778465432]
+position = Vector2(-992.3079, 123.07684)
+scale = Vector2(0.9999988, 0.9999988)
+shape = SubResource("RectangleShape2D_fdjco")
+debug_color = Color(0.6604895, 0.37509295, 0.89386314, 0.41960785)
+
+[node name="CaidaBloque2" type="Node2D" parent="MovingPlatforms" unique_id=810813822]
+texture_filter = 1
+position = Vector2(256.6667, 284.6667)
+scale = Vector2(0.30333334, 0.30333334)
+script = ExtResource("8_3lyxo")
+tiempo_espera = 0.04
+metadata/_edit_group_ = true
+
+[node name="bloque" type="AnimatableBody2D" parent="MovingPlatforms/CaidaBloque2" unique_id=74930974]
+
+[node name="TileMapLayer" type="TileMapLayer" parent="MovingPlatforms/CaidaBloque2/bloque" unique_id=187662448]
+position = Vector2(-1.098999, -21.977966)
+scale = Vector2(3, 3)
+tile_map_data = PackedByteArray("AADs/wMAAQACAAEAAADt/wMAAQACAAEAAADu/wMAAQACAAEAAAA=")
+tile_set = SubResource("TileSet_3lyxo")
+collision_enabled = false
+
+[node name="Sprite2D" type="Sprite2D" parent="MovingPlatforms/CaidaBloque2/bloque" unique_id=1155130922]
+position = Vector2(-368, 20)
+scale = Vector2(0.99, 0.99)
+region_enabled = true
+region_rect = Rect2(4.003754, 5.005199, 125.01344, 475.01373)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="MovingPlatforms/CaidaBloque2/bloque" unique_id=680220013]
+position = Vector2(-992.1806, 174.40826)
+scale = Vector2(0.99999964, 0.99999964)
+shape = SubResource("RectangleShape2D_jkc4i")
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="MovingPlatforms/CaidaBloque2/bloque" unique_id=1886302443]
+libraries/ = SubResource("AnimationLibrary_3lyxo")
+
+[node name="SensorPisar" type="Area2D" parent="MovingPlatforms/CaidaBloque2" unique_id=2117631954]
+position = Vector2(-1.0989926, 5.4944816)
+scale = Vector2(0.99999994, 0.99999994)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="MovingPlatforms/CaidaBloque2/SensorPisar" unique_id=344035342]
+position = Vector2(-992.3079, 123.07684)
+scale = Vector2(0.9999988, 0.9999988)
+shape = SubResource("RectangleShape2D_fdjco")
+debug_color = Color(0.6604895, 0.37509295, 0.89386314, 0.41960785)
+
+[node name="Checkpoint" parent="." unique_id=1628973322 instance=ExtResource("21_ih4os")]
+position = Vector2(2625.0002, 566)
+scale = Vector2(2.5, 2.5)
+
+[node name="Sprite2D Cielo" type="Sprite2D" parent="." unique_id=998212579]
+position = Vector2(3304.1245, -897.875)
+scale = Vector2(20.989681, 8.603983)
+texture = ExtResource("22_ih4os")
+
+[node name="PortalEntrada" parent="." unique_id=815139089 node_paths=PackedStringArray("destino") instance=ExtResource("23_v4vlh")]
+position = Vector2(3158, 293)
+scale = Vector2(2, 2)
+destino = NodePath("../PortalSalida")
+
+[node name="PortalSalida" parent="." unique_id=815660718 node_paths=PackedStringArray("destino") instance=ExtResource("23_v4vlh")]
+position = Vector2(3436, -170)
+scale = Vector2(2, 2)
+destino = NodePath("../PortalEntrada")
 
 [connection signal="pressed" from="UI/WinPanel/CenterContainer/PanelContainer/VBoxContainer/HBoxContainer/RetryButton" to="." method="_on_retry_button_pressed"]
 [connection signal="pressed" from="UI/WinPanel/CenterContainer/PanelContainer/VBoxContainer/HBoxContainer/MenuButton" to="." method="_on_menu_button_pressed"]

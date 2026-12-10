@@ -1,0 +1,19 @@
+[gd_scene format=3 uid="uid://dbspiqtncc4ym"]
+
+[ext_resource type="Texture2D" uid="uid://jcqleeaelcwi" path="res://assets/extras/portal.png" id="1_fw72y"]
+[ext_resource type="Script" uid="uid://bihap7602ycyj" path="res://scenes/portal.gd" id="1_k0w37"]
+
+[sub_resource type="CapsuleShape2D" id="CapsuleShape2D_y1d2t"]
+radius = 13.0
+height = 62.0
+
+[node name="Portal" type="Area2D" unique_id=815139089]
+script = ExtResource("1_k0w37")
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=1203071901]
+texture_filter = 1
+texture = ExtResource("1_fw72y")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1741367638]
+position = Vector2(1, 0)
+shape = SubResource("CapsuleShape2D_y1d2t")

@@ -870,8 +870,9 @@ tile_map_data = PackedByteArray("AAAxAEAAAwAFAAcAAAD//wUAAwACAAMAAAAAAAUAAwACAAM
 tile_set = SubResource("TileSet_qtcjj")
 
 [node name="Player" parent="." unique_id=1743865288 instance=ExtResource("2_player")]
-position = Vector2(66.99999, 246)
+position = Vector2(19, 235)
 scale = Vector2(0.09, 0.09)
+metadata/_edit_group_ = true
 
 [node name="CollisionShape2D" parent="Player" index="0" unique_id=1050723180]
 position = Vector2(105.555664, -259.64917)

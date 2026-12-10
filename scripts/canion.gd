@@ -2,6 +2,8 @@ extends StaticBody2D
 
 const BALA_SCENE = preload("res://scenes/bala_canon.tscn")
 
+@export var disparar_a_la_derecha: bool = false
+
 @onready var timer: Timer = find_child("Timer", false, false)
 @onready var punto_de_disparo: Marker2D = $PuntoDisparo
 @onready var zona_proximidad: Area2D = find_child("ZonaProximidad", false, false)
@@ -9,14 +11,11 @@ const BALA_SCENE = preload("res://scenes/bala_canon.tscn")
 var disparado: bool = false
 
 func _ready() -> void:
-	# MODO 1: Si el cañón tiene un Timer (como en el Nivel 3), dispara en bucle
 	if timer:
-		# Conecta la señal del timer si no está conectada
 		if not timer.timeout.is_connected(_on_timer_timeout):
 			timer.timeout.connect(_on_timer_timeout)
 		timer.start()
 	
-	# MODO 2: Si tiene ZonaProximidad (como en Nivel 2 y 4), dispara al acercarse
 	if zona_proximidad:
 		zona_proximidad.body_entered.connect(_on_zona_proximidad_body_entered)
 
@@ -33,9 +32,26 @@ func disparar() -> void:
 	if BALA_SCENE and punto_de_disparo:
 		var bala = BALA_SCENE.instantiate()
 		
-		# 1. PRIMERO la agregamos a la escena para que tenga padre y espacio global
 		get_tree().current_scene.add_child(bala)
-		
-		# 2. SEGUNDO fijamos su posición y rotación global exacta
 		bala.global_position = punto_de_disparo.global_position
-		bala.rotation = global_rotation
+		bala.global_rotation = global_rotation
+		
+		var dir: float = 1.0 if disparar_a_la_derecha else -1.0
+		
+		# Buscamos el nodo que tiene el script bala_canon.gd
+		var nodo_bala = bala if "direccion" in bala else null
+		if nodo_bala == null:
+			for hijo in bala.find_children("*", "", true, false):
+				if "direccion" in hijo:
+					nodo_bala = hijo
+					break
+		
+		if nodo_bala:
+			nodo_bala.direccion = dir
+			nodo_bala.global_rotation = global_rotation
+		
+		# Volteamos solo el sprite visual cuando dispara a la derecha
+		if disparar_a_la_derecha:
+			var sprite = bala.find_child("Sprite2D", true, false)
+			if sprite:
+				sprite.flip_h = true
