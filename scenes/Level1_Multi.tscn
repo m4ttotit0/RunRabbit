@@ -1,7 +1,6 @@
 [gd_scene format=3 uid="uid://b4q6qbt8lasjd"]
 
 [ext_resource type="Script" uid="uid://plm5oj3kwk0q" path="res://scripts/Level1_Multi.gd" id="1_fb7ev"]
-[ext_resource type="PackedScene" uid="uid://d7el6lajdqh2" path="res://scenes/caida_bloqueNether.tscn" id="piso_falso"]
 [ext_resource type="Texture2D" uid="uid://bn5haet4orf70" path="res://assets/fondo/nether2.png" id="2_kmhve"]
 [ext_resource type="Texture2D" uid="uid://drly336crpeex" path="res://assets/extras/pisos y bloques/17428.png" id="4_2dl0j"]
 [ext_resource type="Texture2D" uid="uid://c65x6lnkg6xtt" path="res://assets/extras/pisos y bloques/plataformaLargaNether.png" id="4_fb7ev"]
@@ -12,12 +11,13 @@
 [ext_resource type="Texture2D" uid="uid://cv80e8x4j301g" path="res://assets/extras/Reloj arena.png" id="12_0kg2p"]
 [ext_resource type="Texture2D" uid="uid://cilyb037ek4w6" path="res://assets/extras/ataques/puas Nivel1.png" id="13_jhfk8"]
 [ext_resource type="Script" uid="uid://b5e4iqomd0yen" path="res://scenes/area_2d_2.gd" id="14_o84vs"]
-[ext_resource type="Texture2D" uid="uid://dt8h6qua3p0ap" path="res://scenes/1Formato16_9.png" id="15_pej8t"]
+[ext_resource type="Texture2D" uid="uid://dg4cxe8dviapi" path="res://assets/extras/ataques/screamer2.png" id="14_p68h8"]
 [ext_resource type="Texture2D" uid="uid://3vwvkrnn4rq6" path="res://assets/extras/ataques/17439.png" id="16_jxe4d"]
 [ext_resource type="Script" uid="uid://ddue6b1b46rf6" path="res://scenes/caida.gd" id="17_fjbxb"]
 [ext_resource type="Script" uid="uid://dia80p2m6c0bx" path="res://scripts/zona_muerte.gd" id="18_1jyql"]
 [ext_resource type="AudioStream" uid="uid://boasihdxfhpqa" path="res://assets/sounds/WorldmapTheme.mp3" id="19_4ueyp"]
 [ext_resource type="PackedScene" uid="uid://d2b266ikvjpd5" path="res://scenes/Player2.tscn" id="21_vxdkg"]
+[ext_resource type="PackedScene" uid="uid://d7el6lajdqh2" path="res://scenes/caida_bloqueNether.tscn" id="piso_falso"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_ground"]
 size = Vector2(570, 133)
@@ -30,24 +30,6 @@ size = Vector2(741, 136)
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_ex2iu"]
 size = Vector2(768, 129)
-
-[sub_resource type="RectangleShape2D" id="RectangleShape2D_piso1"]
-size = Vector2(112, 114.01205)
-
-[sub_resource type="RectangleShape2D" id="RectangleShape2D_sensor1"]
-size = Vector2(108, 115.66269)
-
-[sub_resource type="RectangleShape2D" id="RectangleShape2D_pisoM"]
-size = Vector2(99, 114.01205)
-
-[sub_resource type="RectangleShape2D" id="RectangleShape2D_sensorM"]
-size = Vector2(95, 115.66269)
-
-[sub_resource type="RectangleShape2D" id="RectangleShape2D_piso2"]
-size = Vector2(105, 114.01205)
-
-[sub_resource type="RectangleShape2D" id="RectangleShape2D_sensor2"]
-size = Vector2(101, 115.66269)
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_is4ao"]
 size = Vector2(81.5, 28)
@@ -96,10 +78,11 @@ texture = ExtResource("2_kmhve")
 flip_h = true
 
 [node name="ColorRect" type="ColorRect" parent="." unique_id=934847618]
-offset_left = -8.0
-offset_top = -25.0
-offset_right = 2547.0
-offset_bottom = 656.0
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
 color = Color(0.1643247, 0.119386695, 0, 0.43529412)
 metadata/_edit_use_anchors_ = true
 
@@ -154,59 +137,14 @@ texture = ExtResource("4_fb7ev")
 position = Vector2(1169, 33.5)
 texture = ExtResource("4_fb7ev")
 
-[node name="PisoFalso1" parent="." instance=ExtResource("piso_falso")]
+[node name="PisoFalso1" parent="." unique_id=708769335 instance=ExtResource("piso_falso")]
 position = Vector2(279, 689)
 
-[node name="Sprite2D" parent="PisoFalso1/AnimatableBody2D" index="0"]
-position = Vector2(-66, -65)
-scale = Vector2(0.8, 0.9684)
-centered = false
-region_rect = Rect2(200, 0, 165, 139)
-
-[node name="CollisionShape2D" parent="PisoFalso1/AnimatableBody2D" index="1"]
-shape = SubResource("RectangleShape2D_piso1")
-
-[node name="AnimationPlayer" parent="PisoFalso1/AnimatableBody2D" index="2"]
-speed_scale = 2.5
-
-[node name="CollisionShape2D" parent="PisoFalso1/SensorPisar" index="0"]
-shape = SubResource("RectangleShape2D_sensor1")
-
-[node name="PisoFalso2" parent="." instance=ExtResource("piso_falso")]
+[node name="PisoFalso2" parent="." unique_id=1856259267 instance=ExtResource("piso_falso")]
 position = Vector2(1789.5, 689)
 
-[node name="Sprite2D" parent="PisoFalso2/AnimatableBody2D" index="0"]
-position = Vector2(-62.5, -65)
-scale = Vector2(0.8, 0.9684)
-centered = false
-region_rect = Rect2(300, 0, 159, 139)
-
-[node name="CollisionShape2D" parent="PisoFalso2/AnimatableBody2D" index="1"]
-shape = SubResource("RectangleShape2D_piso2")
-
-[node name="AnimationPlayer" parent="PisoFalso2/AnimatableBody2D" index="2"]
-speed_scale = 2.5
-
-[node name="CollisionShape2D" parent="PisoFalso2/SensorPisar" index="0"]
-shape = SubResource("RectangleShape2D_sensor2")
-
-[node name="PisoFalso3" parent="." instance=ExtResource("piso_falso")]
+[node name="PisoFalso3" parent="." unique_id=236432988 instance=ExtResource("piso_falso")]
 position = Vector2(950.5, 689)
-
-[node name="Sprite2D" parent="PisoFalso3/AnimatableBody2D" index="0"]
-position = Vector2(-59.5, -65)
-scale = Vector2(0.8, 0.9684)
-centered = false
-region_rect = Rect2(200, 0, 149, 139)
-
-[node name="CollisionShape2D" parent="PisoFalso3/AnimatableBody2D" index="1"]
-shape = SubResource("RectangleShape2D_pisoM")
-
-[node name="AnimationPlayer" parent="PisoFalso3/AnimatableBody2D" index="2"]
-speed_scale = 2.5
-
-[node name="CollisionShape2D" parent="PisoFalso3/SensorPisar" index="0"]
-shape = SubResource("RectangleShape2D_sensorM")
 
 [node name="PlatformB" type="StaticBody2D" parent="." unique_id=86756453]
 position = Vector2(1800, 580)
@@ -327,9 +265,9 @@ anchor_right = 1.0
 anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
-texture = ExtResource("15_pej8t")
+texture = ExtResource("14_p68h8")
 expand_mode = 1
-stretch_mode = 5
+stretch_mode = 6
 
 [node name="NeedStarsLabel" type="Label" parent="UI" unique_id=452194602]
 visible = false

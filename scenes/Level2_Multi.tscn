@@ -18,7 +18,7 @@
 [ext_resource type="PackedScene" uid="uid://d7el6lajdqh2" path="res://scenes/caida_bloqueNether.tscn" id="16_ctwwn"]
 [ext_resource type="Texture2D" uid="uid://3vwvkrnn4rq6" path="res://assets/extras/ataques/17439.png" id="18_bo13t"]
 [ext_resource type="Script" uid="uid://ddue6b1b46rf6" path="res://scenes/caida.gd" id="19_d5kiv"]
-[ext_resource type="Texture2D" uid="uid://dt8h6qua3p0ap" path="res://scenes/1Formato16_9.png" id="20_sb4i8"]
+[ext_resource type="Texture2D" uid="uid://dg4cxe8dviapi" path="res://assets/extras/ataques/screamer2.png" id="20_ctwwn"]
 [ext_resource type="PackedScene" uid="uid://d2b266ikvjpd5" path="res://scenes/Player2.tscn" id="21_yayui"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_2jdof"]
@@ -1053,9 +1053,9 @@ offset_right = 12.0
 offset_bottom = 15.0
 grow_horizontal = 2
 grow_vertical = 2
-texture = ExtResource("20_sb4i8")
+texture = ExtResource("20_ctwwn")
 expand_mode = 1
-stretch_mode = 5
+stretch_mode = 6
 
 [connection signal="pressed" from="UI/WinPanel/CenterContainer/PanelContainer/VBoxContainer/HBoxContainer/RetryButton" to="." method="_on_retry_button_pressed"]
 [connection signal="pressed" from="UI/WinPanel/CenterContainer/PanelContainer/VBoxContainer/HBoxContainer/MenuButton" to="." method="_on_menu_button_pressed"]

@@ -21,8 +21,8 @@
 [ext_resource type="Texture2D" uid="uid://c8vypwtpto24n" path="res://assets/extras/pisos y bloques/plataformaMultiLarga.png" id="18_bdxaw"]
 [ext_resource type="Texture2D" uid="uid://byvowjea4n07d" path="res://assets/extras/pisos y bloques/PlataformaTierra.png" id="18_t1yib"]
 [ext_resource type="PackedScene" uid="uid://su8r2wseb6e1" path="res://scenes/PlataformaSube.tscn" id="19_y3a5d"]
-[ext_resource type="Texture2D" uid="uid://dt8h6qua3p0ap" path="res://scenes/1Formato16_9.png" id="20_rfsua"]
 [ext_resource type="PackedScene" uid="uid://ca86wbr5xu713" path="res://scenes/bloque_invisible.tscn" id="21_7u8cx"]
+[ext_resource type="Texture2D" uid="uid://dg4cxe8dviapi" path="res://assets/extras/ataques/screamer2.png" id="22_i7e1c"]
 [ext_resource type="PackedScene" uid="uid://c7mlqugq3w433" path="res://scenes/bloque_invisible_ladoIZQ.tscn" id="22_iprye"]
 [ext_resource type="Texture2D" uid="uid://3vwvkrnn4rq6" path="res://assets/extras/ataques/17439.png" id="23_3mxxw"]
 [ext_resource type="Script" uid="uid://ddue6b1b46rf6" path="res://scenes/caida.gd" id="24_jblkw"]
@@ -1493,9 +1493,9 @@ offset_right = 12.0
 offset_bottom = 15.0
 grow_horizontal = 2
 grow_vertical = 2
-texture = ExtResource("20_rfsua")
+texture = ExtResource("22_i7e1c")
 expand_mode = 1
-stretch_mode = 5
+stretch_mode = 6
 
 [node name="BloquesInvisibles" type="Node2D" parent="." unique_id=242984912]
 position = Vector2(697, 946)
