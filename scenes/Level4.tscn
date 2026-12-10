@@ -607,7 +607,7 @@ _data = {
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_84h82"]
 size = Vector2(131.36095, 34.235054)
 
-[sub_resource type="Animation" id="Animation_ugfbn"]
+[sub_resource type="Animation" id="Animation_h200o"]
 length = 0.001
 tracks/0/type = "value"
 tracks/0/imported = false
@@ -622,9 +622,9 @@ tracks/0/keys = {
 "values": [Vector2(0, 0)]
 }
 
-[sub_resource type="Animation" id="Animation_r0y2d"]
+[sub_resource type="Animation" id="Animation_s2e3e"]
 resource_name = "caida"
-length = 2.2
+length = 3.2
 tracks/0/type = "value"
 tracks/0/imported = false
 tracks/0/enabled = true
@@ -632,16 +632,16 @@ tracks/0/path = NodePath(".:position")
 tracks/0/interp = 1
 tracks/0/loop_wrap = true
 tracks/0/keys = {
-"times": PackedFloat32Array(0, 2.2),
-"transitions": PackedFloat32Array(1, 1),
+"times": PackedFloat32Array(0, 2.2, 3.2),
+"transitions": PackedFloat32Array(1, 1, 1),
 "update": 0,
-"values": [Vector2(0, 0), Vector2(0, 1000)]
+"values": [Vector2(0, 0), Vector2(0, 1000), Vector2(0, 400)]
 }
 
 [sub_resource type="AnimationLibrary" id="AnimationLibrary_1ha1x"]
 _data = {
-&"RESET": SubResource("Animation_ugfbn"),
-&"caida": SubResource("Animation_r0y2d")
+&"RESET": SubResource("Animation_h200o"),
+&"caida": SubResource("Animation_s2e3e")
 }
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_xpb2a"]
