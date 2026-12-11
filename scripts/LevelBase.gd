@@ -21,6 +21,7 @@ const PAUSE_MENU_SCENE := preload("res://scenes/PauseMenu.tscn")
 const ENEMIGO_SCENE := preload("res://enemigo.tscn")
 const ENEMIGO_SCALE := Vector2(0.075, 0.075)
 const LEVEL_SELECT_SCENE := "res://scenes/LevelSelect.tscn"
+const LEVEL_SELECT_MULTI_SCENE := "res://scenes/LevelSelect_multi.tscn"
 ## Apariencia del jugador 2 (gato negro). Por ahora es un solo sprite sin
 ## animaciones: se usa la misma imagen para "idle", "running" y "jumping".
 const PLAYER2_TEXTURE := preload("res://assets/characters/8a6-11f1-9440-3ff576f3e298 (1).png")
@@ -352,7 +353,12 @@ func _win() -> void:
 		if retry:
 			retry.grab_focus()
 	else:
-		get_tree().change_scene_to_file(LEVEL_SELECT_SCENE)
+		get_tree().change_scene_to_file(_level_select_path())
+
+
+## Menú de selección que corresponde al modo actual (1 o 2 jugadores).
+func _level_select_path() -> String:
+	return LEVEL_SELECT_MULTI_SCENE if GameData.two_players else LEVEL_SELECT_SCENE
 
 
 func _on_retry_button_pressed() -> void:
@@ -364,7 +370,7 @@ func _on_retry_button_pressed() -> void:
 func _on_menu_button_pressed() -> void:
 	GameData.clear_checkpoint()
 	get_tree().paused = false
-	get_tree().change_scene_to_file(LEVEL_SELECT_SCENE)
+	get_tree().change_scene_to_file(_level_select_path())
 
 
 # ---------------------------------------------------------------------------
