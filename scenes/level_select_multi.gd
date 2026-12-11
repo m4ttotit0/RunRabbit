@@ -6,8 +6,8 @@ extends Control
 const LEVEL_PATHS := {
 	1: "res://scenes/Level1_Multi.tscn",
 	2: "res://scenes/Level2_Multi.tscn",
-	3: "res://scenes/Level3.tscn",
-	4: "res://scenes/Level4.tscn",
+	3: "res://scenes/Level3_Multi.tscn",
+	4: "res://scenes/Level4_Multi.tscn",
 	5: "res://scenes/Level5.tscn",
 }
 
@@ -44,9 +44,9 @@ func _refresh() -> void:
 			continue
 		var unlocked: bool = GameData.is_level_unlocked(stage) and LEVEL_PATHS[stage] != ""
 		button.disabled = not unlocked
-		button.tooltip_text = "Estrellas: %d" % GameData.get_level_stars(stage)
+		button.tooltip_text = "Fragmentos: %d" % GameData.get_level_stars(stage)
 
-	stars_label.text = "Estrellas: %d" % GameData.get_total_stars()
+	stars_label.text = "Fragmentos: %d" % GameData.get_total_stars()
 	debug_label.visible = GameData.debug_unlock_all
 
 

@@ -22,6 +22,22 @@ corner_radius_top_right = 8
 corner_radius_bottom_right = 8
 corner_radius_bottom_left = 8
 
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_panel_pause"]
+content_margin_left = 32.0
+content_margin_top = 24.0
+content_margin_right = 32.0
+content_margin_bottom = 24.0
+bg_color = Color(0.12, 0.12, 0.18, 0.95)
+border_width_left = 3
+border_width_top = 3
+border_width_right = 3
+border_width_bottom = 3
+border_color = Color(0.601423, 0.75554323, 0.9088809, 1)
+corner_radius_top_left = 10
+corner_radius_top_right = 10
+corner_radius_bottom_right = 10
+corner_radius_bottom_left = 10
+
 [sub_resource type="Animation" id="Animation_yqorp"]
 length = 0.001
 tracks/0/type = "value"
@@ -119,6 +135,10 @@ offset_top = 250.0
 offset_right = 978.0
 offset_bottom = 318.0
 theme_override_colors/font_color = Color(0.6, 0.75686276, 0.9098039, 1)
+theme_override_colors/font_pressed_color = Color(0.98774236, 0.39292228, 0.5790721, 1)
+theme_override_colors/font_hover_color = Color(0.98774236, 0.39292228, 0.5790721, 1)
+theme_override_colors/font_hover_pressed_color = Color(0.98774236, 0.39292228, 0.5790721, 1)
+theme_override_colors/font_focus_color = Color(0.98774236, 0.39292228, 0.5790721, 1)
 theme_override_colors/font_outline_color = Color(1, 1, 1, 1)
 theme_override_constants/outline_size = 2
 theme_override_font_sizes/font_size = 35
@@ -135,6 +155,10 @@ offset_top = 250.0
 offset_right = 502.0
 offset_bottom = 317.0
 theme_override_colors/font_color = Color(0.6, 0.75686276, 0.9098039, 1)
+theme_override_colors/font_pressed_color = Color(0.98774236, 0.39292228, 0.5790721, 1)
+theme_override_colors/font_hover_color = Color(0.98774236, 0.39292228, 0.5790721, 1)
+theme_override_colors/font_hover_pressed_color = Color(0.98774236, 0.39292228, 0.5790721, 1)
+theme_override_colors/font_focus_color = Color(0.98774236, 0.39292228, 0.5790721, 1)
 theme_override_colors/font_outline_color = Color(1, 1, 1, 1)
 theme_override_font_sizes/font_size = 35
 theme_override_styles/normal = SubResource("StyleBoxFlat_2wh52")
@@ -175,34 +199,36 @@ grow_vertical = 2
 
 [node name="PanelContainer" type="PanelContainer" parent="ModePanel/CenterContainer" unique_id=771203454]
 layout_mode = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_panel_pause")
 
 [node name="VBoxContainer" type="VBoxContainer" parent="ModePanel/CenterContainer/PanelContainer" unique_id=771203455]
-custom_minimum_size = Vector2(360, 0)
+custom_minimum_size = Vector2(340, 0)
 layout_mode = 2
-theme_override_constants/separation = 20
+theme_override_constants/separation = 16
 
 [node name="ModeLabel" type="Label" parent="ModePanel/CenterContainer/PanelContainer/VBoxContainer" unique_id=771203456]
 layout_mode = 2
-theme_override_font_sizes/font_size = 32
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+theme_override_font_sizes/font_size = 36
 text = "Selecciona el modo"
 horizontal_alignment = 1
 
 [node name="OnePlayerButton" type="Button" parent="ModePanel/CenterContainer/PanelContainer/VBoxContainer" unique_id=771203457]
-custom_minimum_size = Vector2(260, 56)
+custom_minimum_size = Vector2(0, 52)
 layout_mode = 2
-theme_override_font_sizes/font_size = 29
+theme_override_font_sizes/font_size = 24
 text = "Un jugador"
 
 [node name="TwoPlayersButton" type="Button" parent="ModePanel/CenterContainer/PanelContainer/VBoxContainer" unique_id=771203458]
-custom_minimum_size = Vector2(260, 56)
+custom_minimum_size = Vector2(0, 52)
 layout_mode = 2
-theme_override_font_sizes/font_size = 29
+theme_override_font_sizes/font_size = 24
 text = "Dos jugadores"
 
 [node name="ModeBackButton" type="Button" parent="ModePanel/CenterContainer/PanelContainer/VBoxContainer" unique_id=771203459]
-custom_minimum_size = Vector2(260, 48)
+custom_minimum_size = Vector2(0, 52)
 layout_mode = 2
-theme_override_font_sizes/font_size = 22
+theme_override_font_sizes/font_size = 24
 text = "Volver"
 
 [node name="ControlPanel" type="Control" parent="." unique_id=241697278]
@@ -233,11 +259,12 @@ grow_vertical = 2
 
 [node name="PanelContainer" type="PanelContainer" parent="ControlPanel/CenterContainer" unique_id=564494247]
 layout_mode = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_panel_pause")
 
 [node name="VBoxContainer" type="VBoxContainer" parent="ControlPanel/CenterContainer/PanelContainer" unique_id=1460403]
-custom_minimum_size = Vector2(360, 0)
+custom_minimum_size = Vector2(340, 0)
 layout_mode = 2
-theme_override_constants/separation = 20
+theme_override_constants/separation = 16
 
 [node name="ControlLabel" type="Label" parent="ControlPanel/CenterContainer/PanelContainer/VBoxContainer" unique_id=981767328]
 layout_mode = 2
@@ -246,28 +273,28 @@ text = "¿De qué forma desea jugar?"
 horizontal_alignment = 1
 
 [node name="KeyboardButton" type="Button" parent="ControlPanel/CenterContainer/PanelContainer/VBoxContainer" unique_id=852798488]
-custom_minimum_size = Vector2(260, 56)
+custom_minimum_size = Vector2(0, 52)
 layout_mode = 2
-theme_override_font_sizes/font_size = 29
+theme_override_font_sizes/font_size = 24
 text = "Teclado"
 
 [node name="GamepadButton" type="Button" parent="ControlPanel/CenterContainer/PanelContainer/VBoxContainer" unique_id=1311907877]
-custom_minimum_size = Vector2(260, 56)
+custom_minimum_size = Vector2(0, 52)
 layout_mode = 2
-theme_override_font_sizes/font_size = 29
+theme_override_font_sizes/font_size = 24
 text = "Control de juego"
 
 [node name="ControlHintLabel" type="Label" parent="ControlPanel/CenterContainer/PanelContainer/VBoxContainer" unique_id=725385894]
-custom_minimum_size = Vector2(360, 0)
+custom_minimum_size = Vector2(340, 0)
 layout_mode = 2
 theme_override_font_sizes/font_size = 18
 horizontal_alignment = 1
 autowrap_mode = 3
 
 [node name="ControlBackButton" type="Button" parent="ControlPanel/CenterContainer/PanelContainer/VBoxContainer" unique_id=1436315633]
-custom_minimum_size = Vector2(260, 48)
+custom_minimum_size = Vector2(0, 52)
 layout_mode = 2
-theme_override_font_sizes/font_size = 22
+theme_override_font_sizes/font_size = 24
 text = "Volver"
 
 [node name="LoadPanel" type="Control" parent="." unique_id=250384136]
@@ -298,29 +325,31 @@ grow_vertical = 2
 
 [node name="PanelContainer" type="PanelContainer" parent="LoadPanel/CenterContainer" unique_id=1855297689]
 layout_mode = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_panel_pause")
 
 [node name="VBoxContainer" type="VBoxContainer" parent="LoadPanel/CenterContainer/PanelContainer" unique_id=987468228]
 custom_minimum_size = Vector2(480, 0)
 layout_mode = 2
-theme_override_constants/separation = 20
+theme_override_constants/separation = 16
 
 [node name="LoadLabel" type="Label" parent="LoadPanel/CenterContainer/PanelContainer/VBoxContainer" unique_id=1716006748]
 layout_mode = 2
+theme_override_colors/font_color = Color(1, 1, 1, 1)
 theme_override_font_sizes/font_size = 30
 text = "¿Desea cargar una partida guardada?"
 horizontal_alignment = 1
 autowrap_mode = 3
 
 [node name="LoadYesButton" type="Button" parent="LoadPanel/CenterContainer/PanelContainer/VBoxContainer" unique_id=288276582]
-custom_minimum_size = Vector2(260, 56)
+custom_minimum_size = Vector2(0, 52)
 layout_mode = 2
-theme_override_font_sizes/font_size = 26
+theme_override_font_sizes/font_size = 24
 text = "Sí"
 
 [node name="LoadNoButton" type="Button" parent="LoadPanel/CenterContainer/PanelContainer/VBoxContainer" unique_id=1794415811]
-custom_minimum_size = Vector2(260, 56)
+custom_minimum_size = Vector2(0, 52)
 layout_mode = 2
-theme_override_font_sizes/font_size = 22
+theme_override_font_sizes/font_size = 24
 text = "No, deseo borrar la partida anterior"
 
 [node name="Music" type="AudioStreamPlayer" parent="." unique_id=821302979]

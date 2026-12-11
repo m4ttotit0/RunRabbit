@@ -283,7 +283,7 @@ theme_override_colors/font_shadow_color = Color(0, 0, 0, 1)
 theme_override_constants/shadow_offset_x = 2
 theme_override_constants/shadow_offset_y = 2
 theme_override_font_sizes/font_size = 20
-text = "Necesitas las 3 estrellas para completar el nivel"
+text = "Necesitas los 3 fragmentos para completar el nivel"
 horizontal_alignment = 1
 
 [node name="NeedStarsTimer" type="Timer" parent="UI" unique_id=1242456107]

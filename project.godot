@@ -21,6 +21,7 @@ config/features=PackedStringArray("4.7")
 [autoload]
 
 GameData="*res://scripts/GameData.gd"
+MusicLoop="*res://scripts/MusicLoop.gd"
 
 [display]
 
