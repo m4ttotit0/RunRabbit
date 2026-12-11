@@ -162,7 +162,7 @@ theme_override_font_sizes/font_size = 22
 text = "MODO DEBUG: niveles desbloqueados"
 horizontal_alignment = 2
 
-[node name="AnimationPlayer" type="AnimationPlayer" parent="."]
+[node name="AnimationPlayer" type="AnimationPlayer" parent="." unique_id=796146228]
 libraries/ = SubResource("AnimationLibrary_titulo")
 autoplay = &"flotar"
 speed_scale = 1.76

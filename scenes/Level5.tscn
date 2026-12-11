@@ -23,11 +23,11 @@
 [ext_resource type="Texture2D" uid="uid://cpe5p3l6624kv" path="res://assets/extras/petalo uwu.png" id="15_j6k30"]
 [ext_resource type="Script" uid="uid://glmmvedx5l31" path="res://scripts/canion.gd" id="16_os2ol"]
 [ext_resource type="Texture2D" uid="uid://cp620oh66sx1p" path="res://assets/extras/ataques/17468.png" id="17_4cr4v"]
-[ext_resource type="PackedScene" uid="uid://bgt0nlmhl3n6i" path="res://scenes/moving_platform.tscn" id="19_sq4nl"]
 [ext_resource type="PackedScene" uid="uid://drs5jbveexfga" path="res://scenes/checkpoint.tscn" id="21_ih4os"]
 [ext_resource type="Texture2D" uid="uid://dwij3hw7ycnq3" path="res://assets/extras/pisos y bloques/cielo.png" id="22_ih4os"]
 [ext_resource type="PackedScene" uid="uid://dbspiqtncc4ym" path="res://scenes/Portal.tscn" id="23_v4vlh"]
 [ext_resource type="Texture2D" uid="uid://b30cqlcbkeox4" path="res://assets/extras/pisos y bloques/bloque5.png" id="24_4cr4v"]
+[ext_resource type="Texture2D" uid="uid://cgefw66qd35pw" path="res://assets/extras/pisos y bloques/bloqueNivel55555.png" id="24_inkxb"]
 [ext_resource type="Texture2D" uid="uid://cwnpu0ro622vp" path="res://assets/extras/pisos y bloques/bloque6.png" id="25_inkxb"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_player"]
@@ -1017,6 +1017,47 @@ _data = {
 &"subir": SubResource("Animation_2wx0f")
 }
 
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_gnood"]
+size = Vector2(18, 18)
+
+[sub_resource type="Animation" id="Animation_1tdcd"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath(".:position")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector2(0, 0)]
+}
+
+[sub_resource type="Animation" id="Animation_mb26n"]
+resource_name = "move"
+length = 5.0
+loop_mode = 1
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath(".:position")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 2.5, 5),
+"transitions": PackedFloat32Array(1, 1, 1),
+"update": 0,
+"values": [Vector2(0, 0), Vector2(80, 0), Vector2(0, 0)]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_2glbg"]
+_data = {
+&"RESET": SubResource("Animation_1tdcd"),
+&"move": SubResource("Animation_mb26n")
+}
+
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_y1d2t"]
 size = Vector2(50, 656)
 
@@ -1952,31 +1993,20 @@ position = Vector2(4617, -795)
 position = Vector2(2073, -467)
 scale = Vector2(3, 3)
 
-[node name="MovingPlatformBloque" parent="MovingPlatforms" unique_id=1713670942 instance=ExtResource("19_sq4nl")]
-position = Vector2(-253.66666, 302.33334)
-scale = Vector2(1, 1)
-
 [node name="CaidaBloque1" type="Node2D" parent="MovingPlatforms" unique_id=847202237]
 texture_filter = 1
-position = Vector2(-273.3333, 311)
+position = Vector2(-273.3333, 309.3333)
 scale = Vector2(0.30333334, 0.30333334)
 script = ExtResource("8_3lyxo")
-metadata/_edit_group_ = true
 
 [node name="bloque" type="AnimatableBody2D" parent="MovingPlatforms/CaidaBloque1" unique_id=923592188]
 
-[node name="TileMapLayer" type="TileMapLayer" parent="MovingPlatforms/CaidaBloque1/bloque" unique_id=1925036551]
-position = Vector2(-1.098999, -21.977966)
-scale = Vector2(3, 3)
-tile_map_data = PackedByteArray("AADu/wQAAQACAAYAAADs/wQAAQACAAYAAADv/wQAAQACAAYAAADs/wMAAQACAAEAAADt/wMAAQACAAEAAADu/wMAAQACAAEAAADv/wMAAQACAAEAAADt/wQAAQACAAYAAADs/wUAAQACAAcAAADt/wUAAQACAAcAAADu/wUAAQACAAcAAADv/wUAAQACAAcAAAA=")
-tile_set = SubResource("TileSet_3lyxo")
-collision_enabled = false
-
 [node name="Sprite2D" type="Sprite2D" parent="MovingPlatforms/CaidaBloque1/bloque" unique_id=1086560920]
-position = Vector2(-368, 20)
-scale = Vector2(0.99, 0.99)
+position = Vector2(-987.3626, 229.67036)
+scale = Vector2(0.6711148, 0.7511479)
+texture = ExtResource("24_inkxb")
 region_enabled = true
-region_rect = Rect2(4.003754, 5.005199, 125.01344, 475.01373)
+region_rect = Rect2(0.1504364, 13.003245, 280.2627, 237.00493)
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="MovingPlatforms/CaidaBloque1/bloque" unique_id=210998346]
 position = Vector2(-992.1806, 174.40826)
@@ -2180,6 +2210,24 @@ debug_color = Color(0.9495266, 3.3691526e-06, 0.5754391, 0.41960785)
 libraries/ = SubResource("AnimationLibrary_v0c6x")
 autoplay = &"subir"
 speed_scale = 1.5
+
+[node name="MovingPlatformBloque" type="Node2D" parent="MovingPlatforms" unique_id=1468069803]
+position = Vector2(-253.66666, 302.33334)
+
+[node name="AnimatableBody2D" type="AnimatableBody2D" parent="MovingPlatforms/MovingPlatformBloque" unique_id=880957290]
+
+[node name="Sprite2D" type="Sprite2D" parent="MovingPlatforms/MovingPlatformBloque/AnimatableBody2D" unique_id=1712380139]
+texture_filter = 1
+texture = ExtResource("5_6r0j5")
+region_enabled = true
+region_rect = Rect2(-0.014598273, 0.031154633, 18, 18)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="MovingPlatforms/MovingPlatformBloque/AnimatableBody2D" unique_id=1171613267]
+shape = SubResource("RectangleShape2D_gnood")
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="MovingPlatforms/MovingPlatformBloque/AnimatableBody2D" unique_id=9278719]
+libraries/ = SubResource("AnimationLibrary_2glbg")
+autoplay = &"move"
 
 [node name="Checkpoint" parent="." unique_id=1628973322 instance=ExtResource("21_ih4os")]
 position = Vector2(2625.0002, 566)

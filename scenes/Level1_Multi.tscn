@@ -17,13 +17,11 @@
 [ext_resource type="Texture2D" uid="uid://bxjtnyfsev63c" path="res://assets/extras/pisos y bloques/bloqueNivel1Nether.png" id="17_fb7ev"]
 [ext_resource type="Script" uid="uid://ddue6b1b46rf6" path="res://scenes/caida.gd" id="17_fjbxb"]
 [ext_resource type="Script" uid="uid://dia80p2m6c0bx" path="res://scripts/zona_muerte.gd" id="18_1jyql"]
+[ext_resource type="PackedScene" uid="uid://d2b266ikvjpd5" path="res://scenes/Player2.tscn" id="18_p23a2"]
 [ext_resource type="AudioStream" uid="uid://boasihdxfhpqa" path="res://assets/sounds/WorldmapTheme.mp3" id="19_4ueyp"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_is4ao"]
 size = Vector2(166, 77.25006)
-
-[sub_resource type="RectangleShape2D" id="RectangleShape2D_ecr63"]
-size = Vector2(726.3158, 1263.158)
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_12enf"]
 size = Vector2(28, 39)
@@ -884,6 +882,9 @@ size = Vector2(110.375, 306)
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_thv4y"]
 size = Vector2(110.375, 410)
 
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_kmhve"]
+size = Vector2(366.66663, 1185.965)
+
 [node name="Level1" type="Node2D" unique_id=1156114961]
 script = ExtResource("1_p23a2")
 
@@ -955,27 +956,6 @@ shape = SubResource("RectangleShape2D_is4ao")
 
 [node name="StartMarker" type="Marker2D" parent="." unique_id=1795464747]
 position = Vector2(100, 580)
-
-[node name="Player" parent="." unique_id=2037065929 instance=ExtResource("10_tlii6")]
-position = Vector2(107, 542)
-scale = Vector2(0.095, 0.095)
-metadata/_edit_group_ = true
-
-[node name="CollisionShape2D" parent="Player" index="0" unique_id=1050723180]
-position = Vector2(110.526245, -221.05273)
-shape = SubResource("RectangleShape2D_ecr63")
-
-[node name="Camera2D" parent="Player" index="1" unique_id=620828668]
-position = Vector2(0, 2)
-zoom = Vector2(1, 1)
-limit_left = -1
-limit_top = 2
-limit_right = 2500
-limit_bottom = 722
-
-[node name="AnimatedSprite2D" parent="Player" index="2" unique_id=1913535713]
-position = Vector2(178.94739, -242.10495)
-scale = Vector2(0.7, 0.686)
 
 [node name="Star1" parent="." unique_id=784573789 instance=ExtResource("11_5oixv")]
 position = Vector2(700, 541)
@@ -1157,7 +1137,7 @@ autoplay = true
 texture_filter = 1
 position = Vector2(0, -5)
 scale = Vector2(5.5, 5.5)
-tile_map_data = PackedByteArray("AAAxAEAAAwAFAAcAAAD//wYAAAAFAAEAAAAAAAYAAAAGAAEAAAABAAYAAAAGAAEAAAADAAYAAAAGAAEAAAAEAAYAAAAGAAEAAAAFAAYAAAAGAAEAAAAGAAYAAAAGAAEAAAAHAAYAAAAGAAEAAAAIAAYAAAAGAAEAAAAKAAYAAAAGAAEAAAALAAYAAAAGAAEAAAAMAAYAAAAGAAEAAAANAAYAAAAGAAEAAAAOAAYAAAAGAAEAAAASAAYAAAAGAAEAAAATAAYAAAAGAAEAAAAUAAYAAAAGAAEAAAAVAAYAAAAGAAEAAAAWAAYAAAAGAAEAAAAXAAYAAAAGAAEAAAAYAAYAAAAGAAEAAAAZAAYAAAAHAAEAAAAQAAYAAAAGAAEAAAAZAAcAAAAHAAIAAAAYAAcAAAAGAAIAAAAXAAcAAAAGAAIAAAAWAAcAAAAGAAIAAAAVAAcAAAAGAAIAAAAUAAcAAAAGAAIAAAATAAcAAAAGAAIAAAASAAcAAAAGAAIAAAAQAAcAAAAGAAIAAAAOAAcAAAAGAAIAAAANAAcAAAAGAAIAAAAMAAcAAAAGAAIAAAALAAcAAAAGAAIAAAAKAAcAAAAGAAIAAAAIAAcAAAAGAAIAAAAHAAcAAAAGAAIAAAAGAAcAAAAGAAIAAAAFAAcAAAAGAAIAAAAEAAcAAAAGAAIAAAADAAcAAAAGAAIAAAABAAcAAAAGAAIAAAAAAAcAAAAGAAIAAAD//wcAAAAFAAIAAAA=")
+tile_map_data = PackedByteArray("AAAxAEAAAwAFAAcAAAD//wYAAAAFAAEAAAAAAAYAAAAGAAEAAAABAAYAAAAGAAEAAAADAAYAAAAGAAEAAAAEAAYAAAAGAAEAAAAFAAYAAAAGAAEAAAAGAAYAAAAGAAEAAAAHAAYAAAAGAAEAAAAIAAYAAAAGAAEAAAAKAAYAAAAGAAEAAAALAAYAAAAGAAEAAAAMAAYAAAAGAAEAAAANAAYAAAAGAAEAAAAOAAYAAAAGAAEAAAASAAYAAAAGAAEAAAATAAYAAAAGAAEAAAAUAAYAAAAGAAEAAAAVAAYAAAAGAAEAAAAWAAYAAAAGAAEAAAAXAAYAAAAGAAEAAAAYAAYAAAAGAAEAAAAZAAYAAAAHAAEAAAAQAAYAAAAGAAEAAAAZAAcAAAAHAAIAAAAYAAcAAAAGAAIAAAAXAAcAAAAGAAIAAAAWAAcAAAAGAAIAAAAVAAcAAAAGAAIAAAAUAAcAAAAGAAIAAAATAAcAAAAGAAIAAAASAAcAAAAGAAIAAAAQAAcAAAAGAAIAAAAOAAcAAAAGAAIAAAANAAcAAAAGAAIAAAAMAAcAAAAGAAIAAAALAAcAAAAGAAIAAAAKAAcAAAAGAAIAAAAIAAcAAAAGAAIAAAAHAAcAAAAGAAIAAAAGAAcAAAAGAAIAAAAFAAcAAAAGAAIAAAAEAAcAAAAGAAIAAAADAAcAAAAGAAIAAAABAAcAAAAGAAIAAAAAAAcAAAAGAAIAAAD//wcAAAAFAAIAAAD//wUAAAAHAAIAAAD//wQAAAAHAAIAAAD//wMAAAAHAAIAAAD//wIAAAAHAAIAAAD//wEAAAAHAAIAAAD//wAAAAAHAAIAAAA=")
 tile_set = SubResource("TileSet_vbuca")
 
 [node name="PlataformasCaen" type="Node2D" parent="." unique_id=1889258274]
@@ -1352,8 +1332,39 @@ position = Vector2(593.8125, -64)
 shape = SubResource("RectangleShape2D_thv4y")
 debug_color = Color(0.9590079, 2.0214916e-06, 0.526672, 0.41960785)
 
+[node name="Players" type="Node2D" parent="." unique_id=10765390]
+position = Vector2(1649, -29)
+scale = Vector2(1.0000001, 1.0000001)
+metadata/_edit_group_ = true
+
+[node name="Player2" parent="Players" unique_id=1743865288 instance=ExtResource("18_p23a2")]
+position = Vector2(-55.999996, 429.99997)
+scale = Vector2(1.5999998, 1.5999998)
+
+[node name="Player" parent="Players" unique_id=1087730810 instance=ExtResource("10_tlii6")]
+position = Vector2(-3, 453.99988)
+scale = Vector2(0.089999996, 0.089999996)
+metadata/_edit_group_ = true
+
+[node name="CollisionShape2D" parent="Players/Player" index="0" unique_id=1050723180]
+position = Vector2(105.555664, -259.64917)
+scale = Vector2(1.0000001, 1.0000001)
+shape = SubResource("RectangleShape2D_kmhve")
+
+[node name="Camera2D" parent="Players/Player" index="1" unique_id=620828668]
+position = Vector2(0, 2)
+zoom = Vector2(1, 1)
+limit_left = -1
+limit_top = 2
+limit_right = 2790
+limit_bottom = 722
+
+[node name="AnimatedSprite2D" parent="Players/Player" index="2" unique_id=1913535713]
+position = Vector2(115.789474, -315.7895)
+scale = Vector2(0.7, 0.686)
+
 [connection signal="pressed" from="UI/WinPanel/CenterContainer/PanelContainer/VBoxContainer/HBoxContainer/RetryButton" to="." method="_on_retry_button_pressed"]
 [connection signal="pressed" from="UI/WinPanel/CenterContainer/PanelContainer/VBoxContainer/HBoxContainer/MenuButton" to="." method="_on_menu_button_pressed"]
 
-[editable path="Player"]
 [editable path="Star1"]
+[editable path="Players/Player"]
