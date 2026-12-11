@@ -6,8 +6,8 @@ extends Control
 const LEVEL_PATHS := {
 	1: "res://scenes/Level1_Multi.tscn",
 	2: "res://scenes/Level2_Multi.tscn",
-	3: "res://scenes/Level3.tscn",
-	4: "res://scenes/Level4.tscn",
+	3: "res://scenes/Level3_Multi.tscn",
+	4: "res://scenes/Level4_Multi.tscn",
 	5: "res://scenes/Level5.tscn",
 }
 

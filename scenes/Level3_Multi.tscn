@@ -1,6 +1,6 @@
 [gd_scene format=4 uid="uid://c23yd0v76wuda"]
 
-[ext_resource type="Script" uid="uid://ypf2jo525fip" path="res://scripts/Level3.gd" id="1_qxc04"]
+[ext_resource type="Script" path="res://scripts/Level3_Multi.gd" id="1_qxc04"]
 [ext_resource type="Texture2D" uid="uid://bn5haet4orf70" path="res://assets/fondo/nether2.png" id="2_ycjbn"]
 [ext_resource type="PackedScene" uid="uid://c6l6tjumwbgw8" path="res://scenes/Star.tscn" id="3_ycjbn"]
 [ext_resource type="Texture2D" uid="uid://cv80e8x4j301g" path="res://assets/extras/Reloj arena.png" id="4_4852x"]
