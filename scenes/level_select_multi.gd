@@ -44,9 +44,9 @@ func _refresh() -> void:
 			continue
 		var unlocked: bool = GameData.is_level_unlocked(stage) and LEVEL_PATHS[stage] != ""
 		button.disabled = not unlocked
-		button.tooltip_text = "Estrellas: %d" % GameData.get_level_stars(stage)
+		button.tooltip_text = "Fragmentos: %d" % GameData.get_level_stars(stage)
 
-	stars_label.text = "Estrellas: %d" % GameData.get_total_stars()
+	stars_label.text = "Fragmentos: %d" % GameData.get_total_stars()
 	debug_label.visible = GameData.debug_unlock_all
 
 

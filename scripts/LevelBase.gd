@@ -35,6 +35,9 @@ const HAPPY_WHEELS_AUDIO = preload("res://assets/sounds/happy_wheels.mp3")
 ## Si el jugador muere por cualquiera de las trampas o rami, suena el sonido de screamer.
 var sonido_screamer: AudioStreamPlayer
 const SCREAMER_AUDIO = preload("res://assets/sounds/screamer_sound.mp3")
+## Sonido al recoger un fragmento del cubo (el coleccionable rojo).
+var sonido_cubo: AudioStreamPlayer
+const CUBO_AUDIO = preload("res://assets/sounds/cubo_efecto.wav")
 ## Texto que aparece al llegar a la meta.
 var win_text: String = "¡Final del nivel!"
 ## Si es true, aparece el "enemigo" que persigue al jugador copiando su
@@ -73,6 +76,11 @@ func _ready() -> void:
 	sonido_screamer.stream = SCREAMER_AUDIO
 	sonido_screamer.process_mode =Node.PROCESS_MODE_ALWAYS
 	add_child(sonido_screamer)
+
+	sonido_cubo = AudioStreamPlayer.new()
+	sonido_cubo.stream = CUBO_AUDIO
+	sonido_cubo.process_mode = Node.PROCESS_MODE_ALWAYS
+	add_child(sonido_cubo)
 	if win_panel:
 		win_panel.visible = false
 		# Para que los botones funcionen con el juego en pausa.
@@ -156,8 +164,7 @@ func _setup_music() -> void:
 	var stream: AudioStream = music.stream
 	if "loop" in stream:
 		stream.loop = true
-	elif not music.finished.is_connected(music.play):
-		music.finished.connect(music.play)
+	# El autoload MusicLoop se encarga de reiniciarla si termina (ej. WAV).
 	if not music.playing:
 		music.play()
 
@@ -185,6 +192,8 @@ func _star_id(star: Node) -> String:
 
 
 func _on_star_collected(star_id: String) -> void:
+	if sonido_cubo:
+		sonido_cubo.play()
 	if not star_id in pending_stars:
 		pending_stars.append(star_id)
 	_update_star_label()
@@ -198,7 +207,7 @@ func _commit_pending_stars() -> void:
 func _update_star_label() -> void:
 	if star_label:
 		var level_stars := GameData.get_level_stars(level_id) + pending_stars.size()
-		star_label.text = "Estrellas: %d" % level_stars
+		star_label.text = "Fragmentos: %d" % level_stars
 
 
 # ---------------------------------------------------------------------------

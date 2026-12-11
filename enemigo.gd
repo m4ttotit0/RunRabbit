@@ -20,7 +20,9 @@ extends CharacterBody2D
 
 enum Estado { ESPERANDO, PERSIGUIENDO, DETENIDO }
 
-const SCRIPTS_ZONA_MUERTE := ["zona_muerte.gd", "dead.gd", "die.gd"]
+## Solo el vacío (zonas "zona_muerte") lo hace reaparecer. Las zonas die/dead,
+## sensores de aplastadores, balas, púas, etc. no le afectan.
+const SCRIPTS_ZONA_MUERTE := ["zona_muerte.gd"]
 
 @export_group("Movimiento")
 ## Velocidad base del jugador (Player.gd -> SPEED).
@@ -502,7 +504,7 @@ func _on_area_entered(otra: Area2D) -> void:
 
 
 func _es_zona_muerte(otra: Area2D) -> bool:
-	if String(otra.name).to_lower().contains("muerte"):
+	if String(otra.name).to_lower().begins_with("zona_muerte"):
 		return true
 	var s: Script = otra.get_script()
 	return s != null and s.resource_path.get_file() in SCRIPTS_ZONA_MUERTE
