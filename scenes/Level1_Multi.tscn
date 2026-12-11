@@ -8,7 +8,6 @@
 [ext_resource type="PackedScene" uid="uid://cwx417bt1ib1" path="res://scenes/Player.tscn" id="10_tlii6"]
 [ext_resource type="PackedScene" uid="uid://c6l6tjumwbgw8" path="res://scenes/Star.tscn" id="11_5oixv"]
 [ext_resource type="Texture2D" uid="uid://cv80e8x4j301g" path="res://assets/extras/Reloj arena.png" id="12_0kg2p"]
-[ext_resource type="PackedScene" uid="uid://bv6dalkvfnim4" path="res://enemigo.tscn" id="12_2dl0j"]
 [ext_resource type="Texture2D" uid="uid://dthdl60j7c0ci" path="res://assets/fondo/tilemap/tilemapMulti.png" id="13_1ek4n"]
 [ext_resource type="Script" uid="uid://b5e4iqomd0yen" path="res://scenes/area_2d_2.gd" id="14_o84vs"]
 [ext_resource type="Texture2D" uid="uid://vw1fgjl1q8ws" path="res://assets/fondo/tilemap/SegTilemap.png" id="14_q4cb0"]
@@ -1153,11 +1152,6 @@ repeat_size = Vector2(2360, 0)
 stream = ExtResource("19_4ueyp")
 volume_db = -5.0
 autoplay = true
-
-[node name="Enemigo" parent="." unique_id=1787918559 instance=ExtResource("12_2dl0j")]
-position = Vector2(-10, 515)
-scale = Vector2(0.075, 0.075)
-metadata/_edit_group_ = true
 
 [node name="TileMapLayer" type="TileMapLayer" parent="." unique_id=1637986182]
 texture_filter = 1
