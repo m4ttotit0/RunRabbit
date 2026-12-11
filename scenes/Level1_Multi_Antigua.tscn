@@ -18,6 +18,7 @@
 [ext_resource type="Script" uid="uid://ddue6b1b46rf6" path="res://scenes/caida.gd" id="16_8mrhm"]
 [ext_resource type="Script" uid="uid://dia80p2m6c0bx" path="res://scripts/zona_muerte.gd" id="17_6lkul"]
 [ext_resource type="AudioStream" uid="uid://boasihdxfhpqa" path="res://assets/sounds/WorldmapTheme.mp3" id="18_fdfa7"]
+[ext_resource type="Texture2D" uid="uid://dhvlty8poh4km" path="res://assets/extras/particula_fuego.png" id="19_7clrm"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_ground"]
 size = Vector2(570, 133)
@@ -386,6 +387,20 @@ repeat_size = Vector2(2360, 0)
 stream = ExtResource("18_fdfa7")
 volume_db = -5.0
 autoplay = true
+
+[node name="Particulas_Fuego" type="CanvasLayer" parent="." unique_id=531170839]
+
+[node name="CPUParticles2D" type="CPUParticles2D" parent="Particulas_Fuego" unique_id=1779685422]
+texture_filter = 1
+position = Vector2(700, 25)
+texture = ExtResource("19_7clrm")
+lifetime = 5.5
+preprocess = 4.9
+emission_shape = 3
+emission_rect_extents = Vector2(650, 10)
+gravity = Vector2(0, 50)
+scale_amount_min = 0.4
+scale_amount_max = 0.6
 
 [connection signal="pressed" from="UI/WinPanel/CenterContainer/PanelContainer/VBoxContainer/HBoxContainer/RetryButton" to="." method="_on_retry_button_pressed"]
 [connection signal="pressed" from="UI/WinPanel/CenterContainer/PanelContainer/VBoxContainer/HBoxContainer/MenuButton" to="." method="_on_menu_button_pressed"]

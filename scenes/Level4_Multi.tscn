@@ -14,6 +14,7 @@
 [ext_resource type="Script" uid="uid://glmmvedx5l31" path="res://scripts/canion.gd" id="11_15427"]
 [ext_resource type="Texture2D" uid="uid://cp620oh66sx1p" path="res://assets/extras/ataques/17468.png" id="12_40b3w"]
 [ext_resource type="Texture2D" uid="uid://vw1fgjl1q8ws" path="res://assets/fondo/tilemap/SegTilemap.png" id="13_8jeun"]
+[ext_resource type="PackedScene" uid="uid://dvdilnnepbnx7" path="res://scenes/bala_fuego.tscn" id="13_bdxaw"]
 [ext_resource type="Texture2D" uid="uid://dthdl60j7c0ci" path="res://assets/fondo/tilemap/tilemapMulti.png" id="14_i7e1c"]
 [ext_resource type="Texture2D" uid="uid://dlooxtxlo8muo" path="res://assets/fondo/tilemap/tilemap.png" id="14_ijwj6"]
 [ext_resource type="Script" uid="uid://b4823bdociv34" path="res://scripts/caida_bloque_2.gd" id="15_l6238"]
@@ -27,6 +28,7 @@
 [ext_resource type="Texture2D" uid="uid://3vwvkrnn4rq6" path="res://assets/extras/ataques/17439.png" id="23_3mxxw"]
 [ext_resource type="Script" uid="uid://ddue6b1b46rf6" path="res://scenes/caida.gd" id="24_jblkw"]
 [ext_resource type="PackedScene" uid="uid://drs5jbveexfga" path="res://scenes/checkpoint.tscn" id="25_bn46i"]
+[ext_resource type="Texture2D" uid="uid://dhvlty8poh4km" path="res://assets/extras/particula_fuego.png" id="29_42nwo"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_2jdof"]
 size = Vector2(95, 20)
@@ -1243,6 +1245,7 @@ metadata/_edit_group_ = true
 position = Vector2(1894.9999, 526.99994)
 rotation = 0.59166664
 script = ExtResource("11_15427")
+bala_scene = ExtResource("13_bdxaw")
 metadata/_edit_group_ = true
 
 [node name="Sprite2D" type="Sprite2D" parent="Canions/canion1" unique_id=1983649028]
@@ -1270,6 +1273,7 @@ debug_color = Color(0.8307031, 0.30248347, 0.64350206, 0.41960785)
 position = Vector2(1648, 514.99994)
 rotation = 2.1973696
 script = ExtResource("11_15427")
+bala_scene = ExtResource("13_bdxaw")
 metadata/_edit_group_ = true
 
 [node name="Sprite2D" type="Sprite2D" parent="Canions/canion2" unique_id=1014000212]
@@ -1611,6 +1615,20 @@ debug_color = Color(0.9590079, 2.0214916e-06, 0.526672, 0.41960785)
 [node name="Checkpoint" parent="." unique_id=1628973322 instance=ExtResource("25_bn46i")]
 position = Vector2(2623.0002, 573)
 scale = Vector2(2.5, 2.5)
+
+[node name="Particulas_Fuego" type="CanvasLayer" parent="." unique_id=1681731675]
+
+[node name="CPUParticles2D" type="CPUParticles2D" parent="Particulas_Fuego" unique_id=538266857]
+texture_filter = 1
+position = Vector2(700, 25)
+texture = ExtResource("29_42nwo")
+lifetime = 5.5
+preprocess = 4.9
+emission_shape = 3
+emission_rect_extents = Vector2(650, 10)
+gravity = Vector2(0, 50)
+scale_amount_min = 0.4
+scale_amount_max = 0.6
 
 [connection signal="pressed" from="UI/WinPanel/CenterContainer/PanelContainer/VBoxContainer/HBoxContainer/RetryButton" to="." method="_on_retry_button_pressed"]
 [connection signal="pressed" from="UI/WinPanel/CenterContainer/PanelContainer/VBoxContainer/HBoxContainer/MenuButton" to="." method="_on_menu_button_pressed"]

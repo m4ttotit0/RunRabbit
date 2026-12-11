@@ -1,6 +1,6 @@
 extends StaticBody2D
 
-const BALA_SCENE = preload("res://scenes/bala_canon.tscn")
+@export var bala_scene: PackedScene = preload("res://scenes/bala_canon.tscn")
 
 @export var disparar_a_la_derecha: bool = false
 
@@ -29,8 +29,8 @@ func _on_zona_proximidad_body_entered(body: Node2D) -> void:
 		disparar()
 
 func disparar() -> void:
-	if BALA_SCENE and punto_de_disparo:
-		var bala = BALA_SCENE.instantiate()
+	if bala_scene and punto_de_disparo:
+		var bala = bala_scene.instantiate()
 		
 		get_tree().current_scene.add_child(bala)
 		bala.global_position = punto_de_disparo.global_position

@@ -26,6 +26,8 @@
 [ext_resource type="Script" uid="uid://glmmvedx5l31" path="res://scripts/canion.gd" id="22_mrln5"]
 [ext_resource type="Texture2D" uid="uid://cp620oh66sx1p" path="res://assets/extras/ataques/17468.png" id="23_mj17a"]
 [ext_resource type="PackedScene" uid="uid://d2b266ikvjpd5" path="res://scenes/Player2.tscn" id="23_t1g2p"]
+[ext_resource type="PackedScene" uid="uid://dvdilnnepbnx7" path="res://scenes/bala_fuego.tscn" id="26_r66pi"]
+[ext_resource type="Texture2D" uid="uid://dhvlty8poh4km" path="res://assets/extras/particula_fuego.png" id="28_iwa3g"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_star"]
 size = Vector2(28, 39)
@@ -1427,6 +1429,7 @@ position = Vector2(416, 57)
 [node name="canion1" type="StaticBody2D" parent="Canions" unique_id=1657921994]
 position = Vector2(916, 451)
 script = ExtResource("22_mrln5")
+bala_scene = ExtResource("26_r66pi")
 metadata/_edit_group_ = true
 
 [node name="Sprite2D" type="Sprite2D" parent="Canions/canion1" unique_id=1556885626]
@@ -1454,6 +1457,20 @@ debug_color = Color(0.8307031, 0.30248347, 0.64350206, 0.41960785)
 [node name="Timer" type="Timer" parent="Canions/canion1" unique_id=75839486]
 wait_time = 0.5
 autostart = true
+
+[node name="Particulas_Fuego" type="CanvasLayer" parent="." unique_id=2005076656]
+
+[node name="CPUParticles2D" type="CPUParticles2D" parent="Particulas_Fuego" unique_id=1830507907]
+texture_filter = 1
+position = Vector2(700, 25)
+texture = ExtResource("28_iwa3g")
+lifetime = 5.5
+preprocess = 4.9
+emission_shape = 3
+emission_rect_extents = Vector2(650, 10)
+gravity = Vector2(0, 50)
+scale_amount_min = 0.4
+scale_amount_max = 0.6
 
 [connection signal="pressed" from="UI/WinPanel/CenterContainer/PanelContainer/VBoxContainer/HBoxContainer/RetryButton" to="." method="_on_retry_button_pressed"]
 [connection signal="pressed" from="UI/WinPanel/CenterContainer/PanelContainer/VBoxContainer/HBoxContainer/MenuButton" to="." method="_on_menu_button_pressed"]

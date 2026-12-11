@@ -10,7 +10,6 @@
 [ext_resource type="Texture2D" uid="uid://dr6ur0n04qxs8" path="res://png/cine/pt7.png" id="8_ty2vl"]
 [ext_resource type="Texture2D" uid="uid://dduya0h0dcsgj" path="res://png/cine/pt8.png" id="9_mlvm0"]
 
-
 [sub_resource type="Animation" id="Animation_q8c0b"]
 length = 0.001
 tracks/0/type = "value"
@@ -60,6 +59,7 @@ grow_horizontal = 2
 grow_vertical = 2
 script = ExtResource("1_q8c0b")
 imagenes_cinematica = Array[Texture2D]([ExtResource("2_x6i2r"), ExtResource("3_77heu"), ExtResource("4_1xbg7"), ExtResource("5_t71q4"), ExtResource("6_pxk5t"), ExtResource("7_qj7ak"), ExtResource("8_ty2vl"), ExtResource("9_mlvm0")])
+subtitulos_monojugador = Array[String](["Bajo el cielo estrellado, dos amigos navegaban en busca de una nueva aventura...", "¡Hasta que avistaron una misteriosa isla flotando en el horizonte!", "Sin pensarlo dos veces, cruzaron las olas para explorarla.", "Al adentrarse en el bosque, un extraño resplandor rojo llamó su atención...", "Entre los árboles flotaba un cubo misterioso que brillaba con una energía inquietante.", "¡De pronto, el cubo estalló violentamente!", "El conejo intentó proteger a su amigo con todas sus fuerzas...", "¡Pero la energía del cubo lo poseyó! Ahora deberá cruzar toda la isla para salvarlo."])
 
 [node name="TextureRect" type="TextureRect" parent="Control" unique_id=180030938]
 layout_mode = 0
@@ -79,3 +79,13 @@ horizontal_alignment = 1
 [node name="AnimationPlayer" type="AnimationPlayer" parent="Control" unique_id=231910268]
 libraries/ = SubResource("AnimationLibrary_77heu")
 autoplay = &"byeol"
+
+[node name="Subtitulos" type="Label" parent="Control" unique_id=1279486057]
+custom_minimum_size = Vector2(1000, 0)
+layout_mode = 0
+offset_right = 40.0
+offset_bottom = 24.0
+theme_override_constants/outline_size = 4
+theme_override_font_sizes/font_size = 26
+horizontal_alignment = 1
+autowrap_mode = 2

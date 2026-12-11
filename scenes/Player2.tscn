@@ -124,16 +124,17 @@ stream = ExtResource("8_eajky")
 
 [node name="CPUParticles2D" type="CPUParticles2D" parent="." unique_id=1005224899]
 position = Vector2(0, 41)
+scale = Vector2(0.55, 0.55)
 emitting = false
 amount = 30
 one_shot = true
 explosiveness = 1.0
-emission_shape = 3
-emission_rect_extents = Vector2(10, 2)
-spread = 180.0
+emission_shape = 1
+emission_sphere_radius = 1.0
+spread = 87.69
 gravity = Vector2(0, -50)
-initial_velocity_min = 40.0
-initial_velocity_max = 66.67
+initial_velocity_min = 20.0
+initial_velocity_max = 33.34
 scale_amount_min = 3.0
 scale_amount_max = 3.0
 color = Color(0.9516118, 0.85715294, 0.7476262, 0.18039216)

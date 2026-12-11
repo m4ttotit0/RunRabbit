@@ -1,0 +1,23 @@
+[gd_scene format=3 uid="uid://dvdilnnepbnx7"]
+
+[ext_resource type="Script" uid="uid://n4tpkqhugrqe" path="res://scripts/bala_canon.gd" id="1_m7gc5"]
+[ext_resource type="Texture2D" uid="uid://jcc4soylj0it" path="res://assets/extras/ataques/fuego 2.png" id="2_m7gc5"]
+
+[sub_resource type="CapsuleShape2D" id="CapsuleShape2D_y1d2t"]
+height = 37.999996
+
+[node name="Node2D" type="Node2D" unique_id=1312879851]
+
+[node name="BalaCanon" type="Area2D" parent="." unique_id=229627296]
+script = ExtResource("1_m7gc5")
+metadata/_edit_group_ = true
+
+[node name="Sprite2D" type="Sprite2D" parent="BalaCanon" unique_id=1171861370]
+position = Vector2(-2.0000005, -3.4999983)
+scale = Vector2(1, 1.03125)
+texture = ExtResource("2_m7gc5")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="BalaCanon" unique_id=1916263654]
+rotation = 1.5707964
+scale = Vector2(0.99999994, 0.99999994)
+shape = SubResource("CapsuleShape2D_y1d2t")

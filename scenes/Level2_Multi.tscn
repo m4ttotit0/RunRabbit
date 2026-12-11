@@ -11,6 +11,7 @@
 [ext_resource type="PackedScene" uid="uid://c6l6tjumwbgw8" path="res://scenes/Star.tscn" id="9_0a15d"]
 [ext_resource type="Texture2D" uid="uid://cv80e8x4j301g" path="res://assets/extras/Reloj arena.png" id="10_i4kqw"]
 [ext_resource type="AudioStream" uid="uid://boasihdxfhpqa" path="res://assets/sounds/WorldmapTheme.mp3" id="11_wfjb1"]
+[ext_resource type="PackedScene" uid="uid://dvdilnnepbnx7" path="res://scenes/bala_fuego.tscn" id="12_476bi"]
 [ext_resource type="Script" uid="uid://glmmvedx5l31" path="res://scripts/canion.gd" id="12_t3vcm"]
 [ext_resource type="Texture2D" uid="uid://cp620oh66sx1p" path="res://assets/extras/ataques/17468.png" id="13_vibgp"]
 [ext_resource type="Script" uid="uid://b4823bdociv34" path="res://scripts/caida_bloque_2.gd" id="16_3p4fc"]
@@ -20,6 +21,7 @@
 [ext_resource type="Script" uid="uid://ddue6b1b46rf6" path="res://scenes/caida.gd" id="19_d5kiv"]
 [ext_resource type="Texture2D" uid="uid://dg4cxe8dviapi" path="res://assets/extras/ataques/screamer2.png" id="20_ctwwn"]
 [ext_resource type="PackedScene" uid="uid://d2b266ikvjpd5" path="res://scenes/Player2.tscn" id="21_yayui"]
+[ext_resource type="Texture2D" uid="uid://dhvlty8poh4km" path="res://assets/extras/particula_fuego.png" id="22_qo0ks"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_2jdof"]
 size = Vector2(51, 16)
@@ -879,6 +881,7 @@ autoplay = true
 [node name="canion1" type="StaticBody2D" parent="Canions" unique_id=1107922927]
 position = Vector2(829, 452)
 script = ExtResource("12_t3vcm")
+bala_scene = ExtResource("12_476bi")
 
 [node name="Sprite2D" type="Sprite2D" parent="Canions/canion1" unique_id=1229577229]
 scale = Vector2(0.15, 0.15)
@@ -1056,6 +1059,20 @@ grow_vertical = 2
 texture = ExtResource("20_ctwwn")
 expand_mode = 1
 stretch_mode = 6
+
+[node name="Particulas_Fuego" type="CanvasLayer" parent="." unique_id=236985262]
+
+[node name="CPUParticles2D" type="CPUParticles2D" parent="Particulas_Fuego" unique_id=1704694826]
+texture_filter = 1
+position = Vector2(700, 25)
+texture = ExtResource("22_qo0ks")
+lifetime = 5.5
+preprocess = 4.9
+emission_shape = 3
+emission_rect_extents = Vector2(650, 10)
+gravity = Vector2(0, 50)
+scale_amount_min = 0.4
+scale_amount_max = 0.6
 
 [connection signal="pressed" from="UI/WinPanel/CenterContainer/PanelContainer/VBoxContainer/HBoxContainer/RetryButton" to="." method="_on_retry_button_pressed"]
 [connection signal="pressed" from="UI/WinPanel/CenterContainer/PanelContainer/VBoxContainer/HBoxContainer/MenuButton" to="." method="_on_menu_button_pressed"]
