@@ -14,6 +14,7 @@ const LEVEL_PATHS := {
 ## El nivel 1 empieza con la cinemática.
 const LEVEL1_INTRO := "res://scenes/cinematica.tscn"
 
+
 @onready var stars_label: Label = $StarsLabel
 @onready var debug_label: Label = $DebugLabel
 @onready var background: TextureRect = $Background

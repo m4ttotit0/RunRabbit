@@ -1,0 +1,92 @@
+[gd_scene format=3 uid="uid://cxdnsjvp1r6ya"]
+
+[ext_resource type="Script" uid="uid://c233ij663fhno" path="res://scenes/control_2.gd" id="1_dab3a"]
+[ext_resource type="Texture2D" uid="uid://hjymkd6llf3o" path="res://png/cineMulti/Pt2 (1).png" id="3_psae4"]
+[ext_resource type="Texture2D" uid="uid://rnbryovqh7e6" path="res://png/cineMulti/Pt3 (1).png" id="4_vahf0"]
+[ext_resource type="Texture2D" uid="uid://b2l7rdru36jr8" path="res://png/cineMulti/Pt4 (1).png" id="5_7t0c8"]
+[ext_resource type="Texture2D" uid="uid://dlvnb0id1kl0m" path="res://png/cineMulti/Pt5 (1).png" id="6_4h0xj"]
+[ext_resource type="Texture2D" uid="uid://bq5o06xrwo1gi" path="res://png/cineMulti/Pt6 (1).png" id="7_u44eh"]
+[ext_resource type="Texture2D" uid="uid://bj3se7s1ehm6p" path="res://png/cineMulti/Pt7 (1).png" id="8_5plql"]
+[ext_resource type="Texture2D" uid="uid://cjuankw4a6pl2" path="res://png/cineMulti/Pt8 (1).png" id="9_3qevo"]
+
+[sub_resource type="CompressedTexture2D" id="CompressedTexture2D_i3yrn"]
+load_path = "res://.godot/imported/Pt1 (1).png-9ac148c7758d18f7c333ff16023e179d.ctex"
+
+[sub_resource type="Animation" id="Animation_q8c0b"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Label:scale")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector2(1.1, 1.1)]
+}
+
+[sub_resource type="Animation" id="Animation_x6i2r"]
+resource_name = "byeol"
+length = 2.0
+loop_mode = 1
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Label:scale")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 1, 2),
+"transitions": PackedFloat32Array(1, 1, 1),
+"update": 0,
+"values": [Vector2(1, 1), Vector2(1.1, 1.1), Vector2(1.001, 1.001)]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_77heu"]
+_data = {
+&"RESET": SubResource("Animation_q8c0b"),
+&"byeol": SubResource("Animation_x6i2r")
+}
+
+[node name="cinematicMulti" type="Node2D" unique_id=2083872457]
+
+[node name="Control2" type="Control" parent="." unique_id=1443235381]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_dab3a")
+imagenes_cinematica = Array[Texture2D]([SubResource("CompressedTexture2D_i3yrn"), ExtResource("3_psae4"), ExtResource("4_vahf0"), ExtResource("5_7t0c8"), ExtResource("6_4h0xj"), ExtResource("7_u44eh"), ExtResource("8_5plql"), ExtResource("9_3qevo")])
+
+[node name="TextureRect" type="TextureRect" parent="Control2" unique_id=180030938]
+layout_mode = 0
+stretch_mode = 6
+
+[node name="Label" type="Label" parent="Control2" unique_id=1929976609]
+layout_mode = 0
+offset_left = 394.0
+offset_top = 674.1689
+offset_right = 817.9751
+offset_bottom = 698.1689
+scale = Vector2(1.1, 1.1)
+pivot_offset = Vector2(205.77658, 10.115356)
+text = "Presiona espacio para continuar"
+horizontal_alignment = 1
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="Control2" unique_id=231910268]
+libraries/ = SubResource("AnimationLibrary_77heu")
+autoplay = &"byeol"
+
+[node name="Subtitulos" type="Label" parent="Control2" unique_id=1279486057]
+custom_minimum_size = Vector2(1000, 0)
+layout_mode = 0
+offset_right = 40.0
+offset_bottom = 24.0
+theme_override_constants/outline_size = 4
+theme_override_font_sizes/font_size = 26
+horizontal_alignment = 1
+autowrap_mode = 2

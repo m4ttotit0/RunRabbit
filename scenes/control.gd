@@ -44,6 +44,6 @@ func siguiente_imagen() -> void:
 	else:
 		# Cuando se acaben las imágenes, pasa al juego principal
 		if GameData.two_players:
-			get_tree().change_scene_to_file("res://scenes/Level1_Multi.tscn")
+			print("Eueueueueueue")
 		else:
 			get_tree().change_scene_to_file("res://scenes/Level1.tscn")
