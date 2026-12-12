@@ -25,7 +25,7 @@
 [ext_resource type="Script" uid="uid://b4823bdociv34" path="res://scripts/caida_bloque_2.gd" id="23_bgs3q"]
 [ext_resource type="Texture2D" uid="uid://di6vphdlojq0p" path="res://assets/extras/pisos y bloques/plataformaLarga2Nether.png" id="24_awxd2"]
 [ext_resource type="Texture2D" uid="uid://cr0rmjkhv4rp2" path="res://assets/extras/pisos y bloques/plataformaMulti.png" id="24_kipxs"]
-[ext_resource type="Texture2D" uid="uid://b30cqlcbkeox4" path="res://assets/extras/pisos y bloques/bloque5.png" id="25_7d7y8"]
+[ext_resource type="Texture2D" uid="uid://g72dc3gygjfw" path="res://assets/extras/pisos y bloques/bloqueNetherNivel1.png" id="25_kipxs"]
 [ext_resource type="PackedScene" uid="uid://drs5jbveexfga" path="res://scenes/checkpoint.tscn" id="26_c5rr2"]
 [ext_resource type="Texture2D" uid="uid://dwij3hw7ycnq3" path="res://assets/extras/pisos y bloques/cielo.png" id="27_kqxvj"]
 [ext_resource type="PackedScene" uid="uid://dbspiqtncc4ym" path="res://scenes/Portal.tscn" id="28_4fmxr"]
@@ -2197,9 +2197,11 @@ metadata/_edit_group_ = true
 
 [node name="Sprite2D" type="Sprite2D" parent="MovingPlatforms/PlataformaSube/Plataforma" unique_id=709896183]
 texture_filter = 1
-texture = ExtResource("25_7d7y8")
+position = Vector2(2.3138275, 2.314787)
+scale = Vector2(1.7140824, 1.6283518)
+texture = ExtResource("25_kipxs")
 region_enabled = true
-region_rect = Rect2(2, 5, 496.007, 248.014)
+region_rect = Rect2(6.26989, 13.948242, 289.69644, 145.32889)
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="MovingPlatforms/PlataformaSube/Plataforma" unique_id=1075403796]
 position = Vector2(-0.005859375, 0)
