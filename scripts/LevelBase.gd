@@ -98,7 +98,7 @@ func _ready() -> void:
 	pause_menu = PAUSE_MENU_SCENE.instantiate()
 	add_child(pause_menu)
 
-	if supports_two_players and GameData.two_players and player1:
+	if supports_two_players and GameData.two_players and player1 and player2 == null:
 		_spawn_player2()
 
 	if player2 != null:
@@ -234,6 +234,9 @@ func _restore_checkpoint() -> void:
 	if player1:
 		player1.global_position = pos
 		player1.velocity = Vector2.ZERO
+	if player2:
+		player2.global_position = pos + PLAYER2_OFFSET
+		player2.velocity = Vector2.ZERO
 	if camera:
 		camera.reset_smoothing()
 
@@ -244,9 +247,9 @@ func _restore_checkpoint() -> void:
 
 	# La bandera ya tomada se muestra activada y no vuelve a avisar.
 	for cp in get_tree().get_nodes_in_group("checkpoints"):
-		if is_ancestor_of(cp) and cp.global_position.distance_to(pos) < 1.0 				and cp.has_method("marcar_activado"):
+		if is_ancestor_of(cp) and cp.global_position.distance_to(pos) < 1.0 \
+				and cp.has_method("marcar_activado"):
 			cp.marcar_activado()
-
 
 # ---------------------------------------------------------------------------
 # Enemigo perseguidor

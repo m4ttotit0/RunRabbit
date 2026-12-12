@@ -2236,7 +2236,7 @@ libraries/ = SubResource("AnimationLibrary_2glbg")
 autoplay = &"move"
 
 [node name="Checkpoint" parent="." unique_id=1628973322 instance=ExtResource("26_c5rr2")]
-position = Vector2(2625.0002, 566)
+position = Vector2(2553, 564.00006)
 scale = Vector2(2.5, 2.5)
 
 [node name="Sprite2D Cielo" type="Sprite2D" parent="." unique_id=998212579]
@@ -2295,12 +2295,12 @@ position = Vector2(67, 576.00006)
 scale = Vector2(0.008100001, 0.008100001)
 
 [node name="Player2" parent="Players" unique_id=1743865288 instance=ExtResource("29_kipxs")]
-position = Vector2(-1358.0247, -5185.1885)
+position = Vector2(-617.28125, -5555.562)
 scale = Vector2(196, 196)
 metadata/_edit_group_ = true
 
 [node name="Player" parent="Players" unique_id=1918149670 instance=ExtResource("4_awxd2")]
-position = Vector2(5432.097, -2098.769)
+position = Vector2(6172.8438, -2469.142)
 scale = Vector2(11.111111, 11.111111)
 metadata/_edit_group_ = true
 
