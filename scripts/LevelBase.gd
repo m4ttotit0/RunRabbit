@@ -73,14 +73,16 @@ var player2: CharacterBody2D = null
 var enemigo: Node2D = null
 var jugador_muerto: bool = false
 var pause_menu: CanvasLayer = null
+# Etiqueta que muestra las muertes
+var death_label: Label = null
 
 ## Estrellas tomadas en este intento que aún no se guardan en GameData.
 ## Se confirman al terminar el nivel o al usar "Guardar" en la pausa.
 var pending_stars: Array[String] = []
 
-
 func _ready() -> void:
 	_find_players()
+	_setup_death_counter()
 	sonido_victoria = AudioStreamPlayer.new()
 	sonido_victoria.stream = HAPPY_WHEELS_AUDIO
 	sonido_victoria.process_mode = Node.PROCESS_MODE_ALWAYS
@@ -136,6 +138,43 @@ func _ready() -> void:
 		_remove_enemigos()
 	elif usar_enemigo:
 		_setup_enemigo()
+
+
+func _setup_death_counter() -> void:
+	var ui = get_node_or_null("UI") as CanvasLayer
+
+	if ui == null:
+		return
+
+	death_label = Label.new()
+
+	var muertes = GameData.deaths_multi if GameData.two_players else GameData.deaths_single
+
+	death_label.text = "Muertes: %d" % muertes
+
+	# Posición: esquina superior derecha
+	death_label.set_anchors_and_offsets_preset(Control.PRESET_TOP_RIGHT)
+	death_label.offset_left = -210
+	death_label.offset_top = 15
+	death_label.offset_right = -20
+	death_label.offset_bottom = 55
+
+	# Apariencia
+	death_label.horizontal_alignment = HORIZONTAL_ALIGNMENT_RIGHT
+	death_label.add_theme_font_size_override("font_size", 24)
+	death_label.add_theme_color_override("font_color", Color.WHITE)
+	death_label.add_theme_color_override("font_outline_color", Color.BLACK)
+	death_label.add_theme_constant_override("outline_size", 5)
+
+	death_label.z_index = 20
+
+	ui.add_child(death_label)
+
+
+func _update_death_counter() -> void:
+	if death_label:
+		var muertes = GameData.deaths_multi if GameData.two_players else GameData.deaths_single
+		death_label.text = "Muertes: %d" % muertes
 
 
 func _find_players() -> void:
@@ -458,6 +497,12 @@ func mostrar_screamer() -> void:
 		return
 
 	jugador_muerto = true
+	if GameData.two_players:
+		GameData.deaths_multi += 1
+	else:
+		GameData.deaths_single += 1
+
+	_update_death_counter()
 
 	for p in [player1, player2]:
 		if is_instance_valid(p):

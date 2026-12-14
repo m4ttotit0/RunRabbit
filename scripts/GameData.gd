@@ -32,6 +32,10 @@ var two_players: bool = false
 # Permite activar o desactivar los screamers.
 var screamers_enabled: bool = true
 
+# Contadores de muertes independientes
+var deaths_single: int = 0
+var deaths_multi: int = 0
+
 enum InputMode { KEYBOARD, GAMEPAD }
 var input_mode: int = InputMode.KEYBOARD
 
@@ -212,7 +216,8 @@ func reset_progress() -> void:
 	unlocked_level = 1
 	completed_levels.clear()
 	collected_stars.clear()
-
+	deaths_single = 0
+	deaths_multi = 0
 
 # ---------------------------------------------------------------------------
 # Progreso de niveles
