@@ -2,10 +2,13 @@ extends Control
 
 # Arrastra tus imágenes aquí desde el panel FileSystem en el Inspector
 @export var imagenes_cinematica: Array[Texture2D] = []
+# Escribe aquí los subtítulos para el modo multijugador (en el mismo orden)
+@export_multiline var subtitulos_multijugador: Array[String] = []
 
 @onready var texture_rect: TextureRect = $TextureRect
 @onready var label: Label = $Label
 @onready var animation_player: AnimationPlayer = $AnimationPlayer
+@onready var subtitulo_label: Label = $Subtitulos
 
 var indice_actual: int = 0
 
@@ -25,6 +28,11 @@ func _input(event: InputEvent) -> void:
 
 func actualizar_escena() -> void:
 	texture_rect.texture = imagenes_cinematica[indice_actual]
+	
+	if indice_actual < subtitulos_multijugador.size():
+		subtitulo_label.text = subtitulos_multijugador[indice_actual]
+	else:
+		subtitulo_label.text = ""
 
 func siguiente_imagen() -> void:
 	indice_actual += 1

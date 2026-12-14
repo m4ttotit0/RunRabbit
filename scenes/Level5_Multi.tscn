@@ -11,7 +11,6 @@
 [ext_resource type="Texture2D" uid="uid://dt8h6qua3p0ap" path="res://scenes/1Formato16_9.png" id="9_ccftf"]
 [ext_resource type="Texture2D" uid="uid://3vwvkrnn4rq6" path="res://assets/extras/ataques/17439.png" id="10_tmuqm"]
 [ext_resource type="Script" uid="uid://ddue6b1b46rf6" path="res://scenes/caida.gd" id="11_h5epu"]
-[ext_resource type="Texture2D" uid="uid://cpe5p3l6624kv" path="res://assets/extras/petalo uwu.png" id="12_efaaa"]
 [ext_resource type="Script" uid="uid://cn42tosbfmj0v" path="res://scripts/puas_trampa.gd" id="13_i5tj7"]
 [ext_resource type="Texture2D" uid="uid://btuyph3v413j8" path="res://assets/extras/ataques/puas Nivel2.png" id="14_eitfm"]
 [ext_resource type="Texture2D" uid="uid://c62lfsv5wiuji" path="res://assets/extras/pisos y bloques/arbol fondo.png" id="15_xe3tc"]
@@ -30,6 +29,7 @@
 [ext_resource type="Texture2D" uid="uid://dwij3hw7ycnq3" path="res://assets/extras/pisos y bloques/cielo.png" id="27_kqxvj"]
 [ext_resource type="PackedScene" uid="uid://dbspiqtncc4ym" path="res://scenes/Portal.tscn" id="28_4fmxr"]
 [ext_resource type="PackedScene" uid="uid://d2b266ikvjpd5" path="res://scenes/Player2.tscn" id="29_kipxs"]
+[ext_resource type="Texture2D" uid="uid://dhvlty8poh4km" path="res://assets/extras/particula_fuego.png" id="30_kipxs"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_star"]
 size = Vector2(28, 39)
@@ -63,16 +63,6 @@ size = Vector2(72.75, 82)
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_h200o"]
 size = Vector2(72.75, 82)
-
-[sub_resource type="ParticleProcessMaterial" id="ParticleProcessMaterial_onogs"]
-particle_flag_disable_z = true
-emission_shape = 3
-emission_box_extents = Vector3(3400, 20, 1)
-angular_velocity_min = -408.0
-angular_velocity_max = 39.999985
-gravity = Vector3(-15, 35, 0)
-scale_min = 0.39999998
-scale_max = 0.59999996
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_as2id"]
 size = Vector2(50, 13.5)
@@ -1388,16 +1378,6 @@ position = Vector2(575, 101.5)
 shape = SubResource("RectangleShape2D_s2e3e")
 debug_color = Color(0.9590079, 2.0214916e-06, 0.526672, 0.41960785)
 
-[node name="caida de petalos" type="GPUParticles2D" parent="." unique_id=213165515]
-texture_filter = 1
-position = Vector2(3569, -28)
-amount = 40
-texture = ExtResource("12_efaaa")
-lifetime = 8.0
-preprocess = 5.0
-visibility_rect = Rect2(-1000, 0, 5000, 200)
-process_material = SubResource("ParticleProcessMaterial_onogs")
-
 [node name="TrampasPuas" type="Node2D" parent="." unique_id=140913623]
 
 [node name="Puas1" type="Area2D" parent="TrampasPuas" unique_id=408922112]
@@ -2322,6 +2302,20 @@ limit_bottom = 739
 [node name="AnimatedSprite2D" parent="Players/Player" index="2" unique_id=1913535713]
 position = Vector2(115.789474, -315.7895)
 scale = Vector2(0.7, 0.686)
+
+[node name="Particulas_Fuego" type="CanvasLayer" parent="." unique_id=111789832]
+
+[node name="CPUParticles2D" type="CPUParticles2D" parent="Particulas_Fuego" unique_id=2083196508]
+texture_filter = 1
+position = Vector2(649, -346)
+texture = ExtResource("30_kipxs")
+lifetime = 5.5
+preprocess = 4.9
+emission_shape = 3
+emission_rect_extents = Vector2(650, 10)
+gravity = Vector2(0, 50)
+scale_amount_min = 0.4
+scale_amount_max = 0.6
 
 [connection signal="pressed" from="UI/WinPanel/CenterContainer/PanelContainer/VBoxContainer/HBoxContainer/RetryButton" to="." method="_on_retry_button_pressed"]
 [connection signal="pressed" from="UI/WinPanel/CenterContainer/PanelContainer/VBoxContainer/HBoxContainer/MenuButton" to="." method="_on_menu_button_pressed"]

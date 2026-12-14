@@ -1333,7 +1333,7 @@ shape = SubResource("RectangleShape2D_thv4y")
 debug_color = Color(0.9590079, 2.0214916e-06, 0.526672, 0.41960785)
 
 [node name="Players" type="Node2D" parent="." unique_id=10765390]
-position = Vector2(1649, -29)
+position = Vector2(100, 92)
 scale = Vector2(1.0000001, 1.0000001)
 metadata/_edit_group_ = true
 

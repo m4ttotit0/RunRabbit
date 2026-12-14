@@ -1,6 +1,7 @@
 [gd_scene format=3 uid="uid://cxdnsjvp1r6ya"]
 
 [ext_resource type="Script" uid="uid://c233ij663fhno" path="res://scenes/control_2.gd" id="1_dab3a"]
+[ext_resource type="Texture2D" uid="uid://7ipc48p3p30d" path="res://png/cineMulti/Pt1 (1).png" id="2_dab3a"]
 [ext_resource type="Texture2D" uid="uid://hjymkd6llf3o" path="res://png/cineMulti/Pt2 (1).png" id="3_psae4"]
 [ext_resource type="Texture2D" uid="uid://rnbryovqh7e6" path="res://png/cineMulti/Pt3 (1).png" id="4_vahf0"]
 [ext_resource type="Texture2D" uid="uid://b2l7rdru36jr8" path="res://png/cineMulti/Pt4 (1).png" id="5_7t0c8"]
@@ -8,9 +9,6 @@
 [ext_resource type="Texture2D" uid="uid://dbo8jwcti5x3y" path="res://png/cineMulti/Pt7 (2).png" id="7_i3yrn"]
 [ext_resource type="Texture2D" uid="uid://bq5o06xrwo1gi" path="res://png/cineMulti/Pt6 (1).png" id="7_u44eh"]
 [ext_resource type="Texture2D" uid="uid://cjuankw4a6pl2" path="res://png/cineMulti/Pt8 (1).png" id="9_3qevo"]
-
-[sub_resource type="CompressedTexture2D" id="CompressedTexture2D_i3yrn"]
-load_path = "res://.godot/imported/Pt1 (1).png-9ac148c7758d18f7c333ff16023e179d.ctex"
 
 [sub_resource type="Animation" id="Animation_q8c0b"]
 length = 0.001
@@ -60,7 +58,8 @@ anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
 script = ExtResource("1_dab3a")
-imagenes_cinematica = Array[Texture2D]([SubResource("CompressedTexture2D_i3yrn"), ExtResource("3_psae4"), ExtResource("4_vahf0"), ExtResource("5_7t0c8"), ExtResource("6_4h0xj"), ExtResource("7_u44eh"), ExtResource("7_i3yrn"), ExtResource("9_3qevo")])
+imagenes_cinematica = Array[Texture2D]([ExtResource("2_dab3a"), ExtResource("3_psae4"), ExtResource("4_vahf0"), ExtResource("5_7t0c8"), ExtResource("6_4h0xj"), ExtResource("7_u44eh"), ExtResource("7_i3yrn"), ExtResource("9_3qevo")])
+subtitulos_multijugador = Array[String](["Bajo el cielo estrellado, la tripulación navegaba en busca de una nueva aventura...", "¡Hasta que el vigía divisó una misteriosa isla flotando en el horizonte!", "Al adentrarse en el bosque, algo extraño llamó su atención entre los árboles...", "En lo profundo, una cueva emanaba un inquietante resplandor rojo.", "¡Su compañero había quedado atrapado por el poder de un cubo misterioso!", "Decididos a rescatarlo, Dongdong y Larry se acercaron sin miedo al cubo...", "¡Pero la energía los arrastró de golpe hacia otra dimensión!", "Ahora deberán unir fuerzas y cruzar este peligroso mundo para llegar a la cima y salvarlo."])
 
 [node name="TextureRect" type="TextureRect" parent="Control2" unique_id=180030938]
 layout_mode = 0
