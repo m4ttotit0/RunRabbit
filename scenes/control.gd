@@ -1,8 +1,6 @@
 extends Control
 
-# Arrastra tus imágenes aquí desde el panel FileSystem en el Inspector
 @export var imagenes_cinematica: Array[Texture2D] = []
-# Escribe aquí los subtítulos solo para el modo monojugador (en el mismo orden)
 @export_multiline var subtitulos_monojugador: Array[String] = []
 
 @onready var texture_rect: TextureRect = $TextureRect
