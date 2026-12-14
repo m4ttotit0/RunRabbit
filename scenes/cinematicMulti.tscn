@@ -5,8 +5,8 @@
 [ext_resource type="Texture2D" uid="uid://rnbryovqh7e6" path="res://png/cineMulti/Pt3 (1).png" id="4_vahf0"]
 [ext_resource type="Texture2D" uid="uid://b2l7rdru36jr8" path="res://png/cineMulti/Pt4 (1).png" id="5_7t0c8"]
 [ext_resource type="Texture2D" uid="uid://dlvnb0id1kl0m" path="res://png/cineMulti/Pt5 (1).png" id="6_4h0xj"]
+[ext_resource type="Texture2D" uid="uid://dbo8jwcti5x3y" path="res://png/cineMulti/Pt7 (2).png" id="7_i3yrn"]
 [ext_resource type="Texture2D" uid="uid://bq5o06xrwo1gi" path="res://png/cineMulti/Pt6 (1).png" id="7_u44eh"]
-[ext_resource type="Texture2D" uid="uid://bj3se7s1ehm6p" path="res://png/cineMulti/Pt7 (1).png" id="8_5plql"]
 [ext_resource type="Texture2D" uid="uid://cjuankw4a6pl2" path="res://png/cineMulti/Pt8 (1).png" id="9_3qevo"]
 
 [sub_resource type="CompressedTexture2D" id="CompressedTexture2D_i3yrn"]
@@ -60,7 +60,7 @@ anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
 script = ExtResource("1_dab3a")
-imagenes_cinematica = Array[Texture2D]([SubResource("CompressedTexture2D_i3yrn"), ExtResource("3_psae4"), ExtResource("4_vahf0"), ExtResource("5_7t0c8"), ExtResource("6_4h0xj"), ExtResource("7_u44eh"), ExtResource("8_5plql"), ExtResource("9_3qevo")])
+imagenes_cinematica = Array[Texture2D]([SubResource("CompressedTexture2D_i3yrn"), ExtResource("3_psae4"), ExtResource("4_vahf0"), ExtResource("5_7t0c8"), ExtResource("6_4h0xj"), ExtResource("7_u44eh"), ExtResource("7_i3yrn"), ExtResource("9_3qevo")])
 
 [node name="TextureRect" type="TextureRect" parent="Control2" unique_id=180030938]
 layout_mode = 0
