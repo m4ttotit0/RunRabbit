@@ -51,11 +51,20 @@ func _refresh() -> void:
 
 
 func _unhandled_input(event: InputEvent) -> void:
-	if event is InputEventKey and event.pressed and not event.echo \
-			and event.keycode == KEY_C and event.ctrl_pressed:
-		GameData.debug_unlock_all = true
-		_refresh()
-		get_viewport().set_input_as_handled()
+	if not (event is InputEventKey and event.pressed and not event.echo \
+			and event.ctrl_pressed):
+		return
+	match event.keycode:
+		KEY_C:
+			# CTRL + C: todos los niveles + los 5 fragmentos.
+			GameData.debug_unlock_all_with_fragments()
+		KEY_B:
+			# CTRL + B: todos los niveles, sin ningún fragmento.
+			GameData.debug_unlock_all_without_fragments()
+		_:
+			return
+	_refresh()
+	get_viewport().set_input_as_handled()
 
 
 func _on_stage_1_pressed() -> void:

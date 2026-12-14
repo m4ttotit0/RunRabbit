@@ -526,17 +526,6 @@ shape = SubResource("RectangleShape2D_qwp14")
 [node name="Sprite2D" parent="Star" index="1" unique_id=312082972]
 position = Vector2(3, -5)
 
-[node name="Star2" parent="." unique_id=737046005 instance=ExtResource("6_4p0dt")]
-position = Vector2(-45, 512)
-metadata/_edit_group_ = true
-
-[node name="CollisionShape2D" parent="Star2" index="0" unique_id=1907839505]
-position = Vector2(0, -3.5)
-shape = SubResource("RectangleShape2D_qwp14")
-
-[node name="Sprite2D" parent="Star2" index="1" unique_id=312082972]
-position = Vector2(3, -5)
-
 [node name="EndPoint" type="Area2D" parent="." unique_id=418761199]
 position = Vector2(2531, 247)
 
@@ -725,4 +714,3 @@ stretch_mode = 5
 
 [editable path="Player"]
 [editable path="Star"]
-[editable path="Star2"]

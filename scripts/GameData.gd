@@ -16,6 +16,16 @@ const SAVE_VERSION := 1
 ## Cantidad total de niveles del juego (para el modo debug y la selección).
 const TOTAL_LEVELS := 5
 
+## Id del fragmento de cada nivel (nombre del nodo de la estrella dentro de
+## la escena del nivel, ver LevelBase._star_id). Lo usa el atajo CTRL + C.
+const FRAGMENT_IDS := {
+	1: "Star1",
+	2: "Star",
+	3: "Star",
+	4: "Star",
+	5: "Star",
+}
+
 ## Modo de juego elegido: false = un jugador, true = dos jugadores.
 var two_players: bool = false
 
@@ -254,6 +264,32 @@ func get_total_stars() -> int:
 	for level_id in collected_stars.keys():
 		total += collected_stars[level_id].size()
 	return total
+
+
+## true si ya se recolectó el fragmento de cada uno de los niveles (1..5).
+## Decide si el final del juego es el Good Ending o el Bad Ending.
+func has_all_fragments() -> bool:
+	for level_id in range(1, TOTAL_LEVELS + 1):
+		if get_level_stars(level_id) <= 0:
+			return false
+	return true
+
+
+## Atajos de la selección de niveles (solo esta sesión; no escriben el save
+## hasta que el jugador use "Guardar" en la pausa).
+## CTRL + C: desbloquea todos los niveles y entrega los 5 fragmentos.
+func debug_unlock_all_with_fragments() -> void:
+	debug_unlock_all = true
+	collected_stars.clear()
+	for level_id in FRAGMENT_IDS.keys():
+		var list: Array[String] = [FRAGMENT_IDS[level_id]]
+		collected_stars[level_id] = list
+
+
+## CTRL + B: desbloquea todos los niveles y elimina todos los fragmentos.
+func debug_unlock_all_without_fragments() -> void:
+	debug_unlock_all = true
+	collected_stars.clear()
 
 
 # ---------------------------------------------------------------------------
