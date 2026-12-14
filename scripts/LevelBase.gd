@@ -39,6 +39,12 @@ const SCREAMER_AUDIO = preload("res://assets/sounds/screamer_sound.mp3")
 ## Sonido al recoger un fragmento del cubo (el coleccionable rojo).
 var sonido_cubo: AudioStreamPlayer
 const CUBO_AUDIO = preload("res://assets/sounds/cubo_efecto.wav")
+## Finales del juego (se muestran al terminar el último nivel).
+const ENDING_SCREEN := preload("res://scripts/EndingScreen.gd")
+const GOOD_ENDING_MONO_IMAGE := "res://assets/endings/GoodEndingMonoJugador.png"
+const GOOD_ENDING_MULTI_IMAGE := "res://assets/endings/GoodEndingMultiJugador.png"
+const BAD_ENDING_IMAGE := "res://assets/endings/artworks-BadEnding.jpg"
+var ending_shown: bool = false
 ## Texto que aparece al llegar a la meta.
 var win_text: String = "¡Final del nivel!"
 ## Si es true, aparece el "enemigo" que persigue al jugador copiando su
@@ -153,6 +159,31 @@ func _remove_enemigos() -> void:
 func _process(_delta: float) -> void:
 	if player2 != null and camera:
 		camera.global_position = _players_center()
+
+
+## CTRL + P: lleva al jugador (o a los dos) al final del nivel.
+func _unhandled_input(event: InputEvent) -> void:
+	if not (event is InputEventKey and event.pressed and not event.echo \
+			and event.ctrl_pressed and event.keycode == KEY_P):
+		return
+	get_viewport().set_input_as_handled()
+	_go_to_end_of_level()
+
+
+func _go_to_end_of_level() -> void:
+	if end_point == null or jugador_muerto or ending_shown \
+			or (win_panel and win_panel.visible):
+		return
+	var target: Vector2 = end_point.global_position
+	for p in [player1, player2]:
+		if is_instance_valid(p):
+			p.global_position = target
+			p.velocity = Vector2.ZERO
+	if camera:
+		camera.reset_smoothing()
+	# La meta se activa sola al tocarla; si algo lo impide, se fuerza.
+	await get_tree().create_timer(0.3).timeout
+	_win()
 
 
 # ---------------------------------------------------------------------------
@@ -336,17 +367,23 @@ func _on_end_point_body_entered(body: Node) -> void:
 
 
 func _win() -> void:
-	if jugador_muerto or (win_panel and win_panel.visible):
+	if jugador_muerto or ending_shown or (win_panel and win_panel.visible):
 		return
 
 	_commit_pending_stars()
 	GameData.clear_checkpoint()
 	GameData.complete_level(level_id)
 	_update_star_label()
-	
+
 	# Activa el sonido de Happy Wheels
 	if sonido_victoria:
 		sonido_victoria.play()
+
+	# Último nivel: en vez del panel de reintentar/menú se muestra el final.
+	if level_id == GameData.TOTAL_LEVELS:
+		_show_ending()
+		return
+
 	if win_panel:
 		if win_label:
 			win_label.text = win_text
@@ -357,6 +394,21 @@ func _win() -> void:
 			retry.grab_focus()
 	else:
 		get_tree().change_scene_to_file(_level_select_path())
+
+
+## Final del juego (se llama al terminar el nivel 5). Con los 5 fragmentos
+## se muestra el Good Ending del modo actual; si no, el Bad Ending (artwork).
+func _show_ending() -> void:
+	ending_shown = true
+	var multiplayer_mode: bool = GameData.two_players or player2 != null
+	var path: String = BAD_ENDING_IMAGE
+	if GameData.has_all_fragments():
+		path = GOOD_ENDING_MULTI_IMAGE if multiplayer_mode else GOOD_ENDING_MONO_IMAGE
+	var texture := load(path) as Texture2D
+	if texture == null:
+		push_error("No se pudo cargar la imagen del final: %s" % path)
+	add_child(ENDING_SCREEN.create(texture))
+	get_tree().paused = true
 
 
 ## Menú de selección que corresponde al modo actual (1 o 2 jugadores).
