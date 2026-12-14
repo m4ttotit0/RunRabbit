@@ -59,6 +59,13 @@ var usar_enemigo: bool = true
 var player1: CharacterBody2D = null
 var camera: Camera2D = null
 @onready var screamer: TextureRect = get_node_or_null("UI/Screamer")
+var screamer_background: ColorRect = null
+# Imágenes disponibles para los screamers
+const SCREAMER_TEXTURES = [
+	preload("res://scenes/1Formato16_9.png"),
+	preload("res://assets/extras/ataques/screamer2.png"),
+	preload("res://assets/extras/ataques/screamer3.png")]
+	
 @onready var star_label: Label = get_node_or_null("UI/StarLabel")
 @onready var music: Node = get_node_or_null("Music")
 
@@ -94,6 +101,19 @@ func _ready() -> void:
 		win_panel.process_mode = Node.PROCESS_MODE_ALWAYS
 	if screamer:
 		screamer.hide()
+
+		# Crear fondo negro para el screamer 3
+		screamer_background = ColorRect.new()
+		screamer_background.color = Color.BLACK
+		screamer_background.mouse_filter = Control.MOUSE_FILTER_IGNORE
+		screamer_background.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
+
+		var parent = screamer.get_parent()
+		parent.add_child(screamer_background)
+		parent.move_child(screamer_background, screamer.get_index())
+
+		screamer_background.hide()
+	
 	if end_point:
 		end_point.body_entered.connect(_on_end_point_body_entered)
 
@@ -432,6 +452,7 @@ func _on_menu_button_pressed() -> void:
 # Muerte
 # ---------------------------------------------------------------------------
 
+
 func mostrar_screamer() -> void:
 	if jugador_muerto or (win_panel and win_panel.visible):
 		return
@@ -445,11 +466,34 @@ func mostrar_screamer() -> void:
 			p.set_process_input(false)
 
 	if GameData.screamers_enabled and screamer and randf() < 0.2:
+		# Elegir un screamer aleatorio
+		var indice = randi_range(0, SCREAMER_TEXTURES.size() - 1)
+
+		screamer.texture = SCREAMER_TEXTURES[indice]
+		screamer.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
+		screamer.modulate = Color.WHITE
+
+		if indice == 2:
+			# Screamer 3: araña completa con fondo negro
+			screamer_background.show()
+			screamer.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
+
+		elif indice == 1:
+			# Screamer 2: ocupar toda la pantalla sin cortar esquinas
+			screamer_background.hide()
+			screamer.stretch_mode = TextureRect.STRETCH_SCALE
+
+		else:
+			# Screamer 1: mantener configuración original
+			screamer_background.hide()
+			screamer.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_COVERED
+
 		screamer.show()
+
 		if sonido_screamer:
-			sonido_screamer.play(0.3) ## Salta los primeros 0.3 segundos de silencio del audio
+			sonido_screamer.play(0.3)
+
 		await get_tree().create_timer(1.5).timeout
 
-	# Si hay checkpoint, el nivel recargado pone al jugador ahí
-	# (ver _restore_checkpoint); todo lo demás se reinicia.
+	# Recargar el nivel
 	get_tree().call_deferred("reload_current_scene")
