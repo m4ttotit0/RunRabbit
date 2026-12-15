@@ -43,7 +43,7 @@ const CUBO_AUDIO = preload("res://assets/sounds/cubo_efecto.wav")
 const ENDING_SCREEN := preload("res://scripts/EndingScreen.gd")
 const GOOD_ENDING_MONO_IMAGE := "res://assets/endings/GoodEndingMonoJugador.png"
 const GOOD_ENDING_MULTI_IMAGE := "res://assets/endings/GoodEndingMultiJugador.png"
-const BAD_ENDING_IMAGE := "res://assets/endings/artworks-BadEnding.jpg"
+const BAD_ENDING_IMAGE := "res://assets/endings/bad_ending_mono.jpg"
 const BAD_ENDING_MULTI_IMAGE := "res://assets/endings/bad_ending_multi.webp"
 var ending_shown: bool = false
 ## Texto que aparece al llegar a la meta.
