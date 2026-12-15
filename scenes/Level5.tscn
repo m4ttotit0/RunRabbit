@@ -29,6 +29,8 @@
 [ext_resource type="Texture2D" uid="uid://b30cqlcbkeox4" path="res://assets/extras/pisos y bloques/bloque5.png" id="24_4cr4v"]
 [ext_resource type="Texture2D" uid="uid://cgefw66qd35pw" path="res://assets/extras/pisos y bloques/bloqueNivel55555.png" id="24_inkxb"]
 [ext_resource type="Texture2D" uid="uid://cwnpu0ro622vp" path="res://assets/extras/pisos y bloques/bloque6.png" id="25_inkxb"]
+[ext_resource type="Texture2D" uid="uid://d3lk61nov8k2j" path="res://assets/extras/pisos y bloques/fondoBloque3.png" id="26_iedop"]
+[ext_resource type="Script" uid="uid://bh74db2vm77vc" path="res://scenes/caida_bloque_6.gd" id="26_jscks"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_player"]
 size = Vector2(366.66663, 1185.965)
@@ -931,7 +933,7 @@ _data = {
 size = Vector2(160.9891, 13.186832)
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_v0c6x"]
-size = Vector2(186.66682, 34.235054)
+size = Vector2(716.6682, 22.222408)
 
 [sub_resource type="Animation" id="Animation_h200o"]
 length = 0.001
@@ -961,7 +963,7 @@ tracks/0/keys = {
 "times": PackedFloat32Array(0, 1.9333333, 7.5),
 "transitions": PackedFloat32Array(1, 1, 1),
 "update": 0,
-"values": [Vector2(0, 0), Vector2(0, 1000), Vector2(0, 288)]
+"values": [Vector2(0, 0), Vector2(0, 1000), Vector2(0, 291)]
 }
 
 [sub_resource type="AnimationLibrary" id="AnimationLibrary_jj2a0"]
@@ -972,6 +974,46 @@ _data = {
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_reoo2"]
 size = Vector2(187.1066, 41.19825)
+
+[sub_resource type="Animation" id="Animation_jscks"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("bloque:position")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector2(0, 0)]
+}
+
+[sub_resource type="Animation" id="Animation_v0c6x"]
+resource_name = "animacionSubida"
+length = 5.0
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("bloque:position")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 5),
+"transitions": PackedFloat32Array(25.106693, 1.4640857),
+"update": 0,
+"values": [Vector2(0, 200), Vector2(0, 0)]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_h200o"]
+_data = {
+&"RESET": SubResource("Animation_jscks"),
+&"animacionSubida": SubResource("Animation_v0c6x")
+}
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_2glbg"]
+size = Vector2(187.99812, 17.26575)
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_iedop"]
 size = Vector2(494.95508, 242.42444)
@@ -1115,7 +1157,7 @@ scale = Vector2(1.1099664, 1.0502794)
 texture = ExtResource("3_iedop")
 
 [node name="Player" parent="." unique_id=2085764056 instance=ExtResource("3_us807")]
-position = Vector2(73.999756, 533)
+position = Vector2(5129, 247.99988)
 scale = Vector2(0.09, 0.09)
 metadata/_edit_group_ = true
 
@@ -2056,6 +2098,7 @@ shape = SubResource("RectangleShape2D_jkc4i")
 
 [node name="AnimationPlayer" type="AnimationPlayer" parent="MovingPlatforms/CaidaBloque3/bloque" unique_id=611754750]
 libraries/ = SubResource("AnimationLibrary_3lyxo")
+speed_scale = 1.3
 
 [node name="SensorPisar" type="Area2D" parent="MovingPlatforms/CaidaBloque3" unique_id=1115102801]
 position = Vector2(-1.0989926, 5.4944816)
@@ -2097,6 +2140,7 @@ shape = SubResource("RectangleShape2D_jkc4i")
 
 [node name="AnimationPlayer" type="AnimationPlayer" parent="MovingPlatforms/CaidaBloque4/bloque" unique_id=77675407]
 libraries/ = SubResource("AnimationLibrary_3lyxo")
+speed_scale = 1.3
 
 [node name="SensorPisar" type="Area2D" parent="MovingPlatforms/CaidaBloque4" unique_id=937713077]
 position = Vector2(-1.0989926, 5.4944816)
@@ -2138,6 +2182,7 @@ shape = SubResource("RectangleShape2D_jkc4i")
 
 [node name="AnimationPlayer" type="AnimationPlayer" parent="MovingPlatforms/CaidaBloque2/bloque" unique_id=1886302443]
 libraries/ = SubResource("AnimationLibrary_3lyxo")
+speed_scale = 1.3
 
 [node name="SensorPisar" type="Area2D" parent="MovingPlatforms/CaidaBloque2" unique_id=2117631954]
 position = Vector2(-1.0989926, 5.4944816)
@@ -2181,6 +2226,39 @@ position = Vector2(-369.1084, -213.3334)
 scale = Vector2(0.9999988, 0.9999988)
 shape = SubResource("RectangleShape2D_reoo2")
 debug_color = Color(0.6604895, 0.37509295, 0.89386314, 0.41960785)
+
+[node name="CaidaBloque6" type="Node2D" parent="MovingPlatforms" unique_id=1521390027]
+texture_filter = 1
+position = Vector2(1327.667, 341)
+scale = Vector2(0.3, 0.3)
+script = ExtResource("26_jscks")
+
+[node name="bloque" type="AnimatableBody2D" parent="MovingPlatforms/CaidaBloque6" unique_id=570579092]
+
+[node name="Sprite2D" type="Sprite2D" parent="MovingPlatforms/CaidaBloque6/bloque" unique_id=937101387]
+position = Vector2(-372.51624, 46.517475)
+scale = Vector2(1.1137619, 1.1391401)
+texture = ExtResource("26_iedop")
+region_enabled = true
+region_rect = Rect2(8.960529, 13.052391, 641.01776, 29.18571)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="MovingPlatforms/CaidaBloque6/bloque" unique_id=1556724935]
+position = Vector2(-370.55615, 41.111206)
+scale = Vector2(0.99999964, 0.99999964)
+shape = SubResource("RectangleShape2D_v0c6x")
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="MovingPlatforms/CaidaBloque6/bloque" unique_id=2081266883]
+root_node = NodePath("../..")
+libraries/ = SubResource("AnimationLibrary_h200o")
+
+[node name="SensorPisar" type="Area2D" parent="MovingPlatforms/CaidaBloque6" unique_id=1739796961]
+scale = Vector2(0.99999994, 0.99999994)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="MovingPlatforms/CaidaBloque6/SensorPisar" unique_id=1287504426]
+position = Vector2(-812.66797, -316.66672)
+scale = Vector2(0.9999988, 0.9999988)
+shape = SubResource("RectangleShape2D_2glbg")
+debug_color = Color(0, 0.8901961, 0.47058824, 0.41960785)
 
 [node name="PlataformaSube" type="Node2D" parent="MovingPlatforms" unique_id=875834107]
 position = Vector2(1364.3333, 377.6667)
