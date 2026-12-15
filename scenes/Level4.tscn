@@ -24,6 +24,7 @@
 [ext_resource type="PackedScene" uid="uid://c7mlqugq3w433" path="res://scenes/bloque_invisible_ladoIZQ.tscn" id="21_3c8bk"]
 [ext_resource type="Texture2D" uid="uid://3vwvkrnn4rq6" path="res://assets/extras/ataques/17439.png" id="22_1181m"]
 [ext_resource type="Script" uid="uid://ddue6b1b46rf6" path="res://scenes/caida.gd" id="23_e4ile"]
+[ext_resource type="PackedScene" uid="uid://1u4e0h42f8if" path="res://scenes/bloque_invisible_colision.tscn" id="23_xrs80"]
 [ext_resource type="PackedScene" uid="uid://drs5jbveexfga" path="res://scenes/checkpoint.tscn" id="26_s82c4"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_2jdof"]
@@ -666,6 +667,12 @@ height = 98.0
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_wwkcm"]
 size = Vector2(72.75, 28)
 
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_vhnht"]
+size = Vector2(59.375, 361)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_dtfg3"]
+size = Vector2(63.375, 148)
+
 [node name="Level4" type="Node2D" unique_id=2040493032]
 position = Vector2(-4, -3)
 script = ExtResource("1_mlxvv")
@@ -1184,18 +1191,6 @@ stretch_mode = 5
 [node name="BloquesInvisibles" type="Node2D" parent="." unique_id=242984912]
 position = Vector2(697, 946)
 
-[node name="BloqueInvisible" parent="BloquesInvisibles" unique_id=361352784 instance=ExtResource("20_4ilpr")]
-position = Vector2(565, -655)
-
-[node name="BloqueInvisible2" parent="BloquesInvisibles" unique_id=686480175 instance=ExtResource("20_4ilpr")]
-position = Vector2(403, -655)
-
-[node name="BloqueInvisible3" parent="BloquesInvisibles" unique_id=1608698704 instance=ExtResource("20_4ilpr")]
-position = Vector2(457, -655)
-
-[node name="BloqueInvisible4" parent="BloquesInvisibles" unique_id=1030206221 instance=ExtResource("20_4ilpr")]
-position = Vector2(511, -655)
-
 [node name="BloqueInvisible5" parent="BloquesInvisibles" unique_id=844417655 instance=ExtResource("20_4ilpr")]
 position = Vector2(-244, -675)
 
@@ -1205,6 +1200,18 @@ metadata/_edit_group_ = true
 
 [node name="BloqueInvisible8" parent="BloquesInvisibles" unique_id=1387709793 instance=ExtResource("21_3c8bk")]
 position = Vector2(638, -819)
+
+[node name="BloqueInvisible" parent="BloquesInvisibles" unique_id=361352784 instance=ExtResource("23_xrs80")]
+position = Vector2(457, -655)
+
+[node name="BloqueInvisible3" parent="BloquesInvisibles" unique_id=1919884111 instance=ExtResource("23_xrs80")]
+position = Vector2(403, -655)
+
+[node name="BloqueInvisible2" parent="BloquesInvisibles" unique_id=178881453 instance=ExtResource("23_xrs80")]
+position = Vector2(511, -656)
+
+[node name="BloqueInvisible4" parent="BloquesInvisibles" unique_id=330456451 instance=ExtResource("23_xrs80")]
+position = Vector2(565, -656)
 
 [node name="Anclas" type="Node2D" parent="." unique_id=2110896167]
 position = Vector2(8, -49)
@@ -1260,8 +1267,8 @@ script = ExtResource("23_e4ile")
 metadata/_edit_group_ = true
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Anclas/Caida2" unique_id=347692323]
-position = Vector2(575, 127)
-shape = SubResource("RectangleShape2D_wwkcm")
+position = Vector2(581.6875, -39.5)
+shape = SubResource("RectangleShape2D_vhnht")
 debug_color = Color(0.9590079, 2.0214916e-06, 0.526672, 0.41960785)
 
 [node name="Ancla3" type="RigidBody2D" parent="Anclas" unique_id=1816786205]
@@ -1288,8 +1295,8 @@ script = ExtResource("23_e4ile")
 metadata/_edit_group_ = true
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Anclas/Caida3" unique_id=853705557]
-position = Vector2(575, 127)
-shape = SubResource("RectangleShape2D_wwkcm")
+position = Vector2(579.6875, 67)
+shape = SubResource("RectangleShape2D_dtfg3")
 debug_color = Color(0.9590079, 2.0214916e-06, 0.526672, 0.41960785)
 
 [node name="Checkpoint" parent="." unique_id=1628973322 instance=ExtResource("26_s82c4")]

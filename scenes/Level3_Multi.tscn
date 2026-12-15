@@ -26,10 +26,8 @@
 [ext_resource type="Texture2D" uid="uid://cp620oh66sx1p" path="res://assets/extras/ataques/17468.png" id="23_mj17a"]
 [ext_resource type="PackedScene" uid="uid://d2b266ikvjpd5" path="res://scenes/Player2.tscn" id="23_t1g2p"]
 [ext_resource type="PackedScene" uid="uid://dvdilnnepbnx7" path="res://scenes/bala_fuego.tscn" id="26_r66pi"]
+[ext_resource type="Texture2D" uid="uid://36y6dwm184k6" path="res://assets/extras/N3.png" id="28_bulc2"]
 [ext_resource type="Texture2D" uid="uid://dhvlty8poh4km" path="res://assets/extras/particula_fuego.png" id="28_iwa3g"]
-
-[sub_resource type="RectangleShape2D" id="RectangleShape2D_star"]
-size = Vector2(28, 39)
 
 [sub_resource type="CapsuleShape2D" id="CapsuleShape2D_meta"]
 radius = 43.0
@@ -1022,6 +1020,9 @@ size = Vector2(188, 20)
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_heyux"]
 size = Vector2(86, 72)
 
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_sspwn"]
+size = Vector2(28, 39)
+
 [node name="Level3" type="Node2D" unique_id=1117038883]
 script = ExtResource("1_qxc04")
 
@@ -1048,17 +1049,6 @@ offset_top = -41.0
 offset_right = 2860.0
 offset_bottom = 782.0
 color = Color(0.050980393, 0, 0, 0.44705883)
-
-[node name="Star" parent="." unique_id=633691491 instance=ExtResource("3_ycjbn")]
-visible = false
-position = Vector2(1000, 560)
-
-[node name="CollisionShape2D" parent="Star" index="0" unique_id=1907839505]
-position = Vector2(0, -3.5)
-shape = SubResource("RectangleShape2D_star")
-
-[node name="Sprite2D" parent="Star" index="1" unique_id=312082972]
-position = Vector2(3, -5)
 
 [node name="EndPoint" type="Area2D" parent="." unique_id=1569768512]
 position = Vector2(2400, 440)
@@ -1094,7 +1084,6 @@ offset_right = 220.0
 offset_bottom = 50.0
 theme_override_colors/font_color = Color(1, 1, 1, 1)
 theme_override_font_sizes/font_size = 24
-text = "Nivel 3"
 
 [node name="Screamer" type="TextureRect" parent="UI" unique_id=884810472]
 visible = false
@@ -1348,7 +1337,7 @@ script = ExtResource("17_khd7j")
 [node name="Sprite2D" type="Sprite2D" parent="MovingPlataforms/Aplastador3000/AnimatableBody2D" unique_id=435668833]
 texture_filter = 1
 position = Vector2(2077, 128)
-scale = Vector2(0.8839911, 0.76446277)
+scale = Vector2(0.8017815, 0.72147644)
 texture = ExtResource("20_bulc2")
 region_enabled = true
 region_rect = Rect2(-1.0778198, -1.7690811, 602.49994, 398.76907)
@@ -1387,6 +1376,7 @@ shape = SubResource("RectangleShape2D_5dwya")
 debug_color = Color(0.80931807, 0.0022798574, 0.99351853, 0.41960785)
 
 [node name="zona_muerte2" type="Area2D" parent="MovingPlataforms" unique_id=690513001]
+script = ExtResource("19_2d6op")
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="MovingPlataforms/zona_muerte2" unique_id=479358934]
 position = Vector2(1928.25, 335.5)
@@ -1475,11 +1465,24 @@ gravity = Vector2(0, 50)
 scale_amount_min = 0.4
 scale_amount_max = 0.6
 
+[node name="Star" parent="." unique_id=1119494563 instance=ExtResource("3_ycjbn")]
+position = Vector2(2245, 81)
+metadata/_edit_group_ = true
+
+[node name="CollisionShape2D" parent="Star" index="0" unique_id=1907839505]
+position = Vector2(0, -3.5)
+shape = SubResource("RectangleShape2D_sspwn")
+
+[node name="Sprite2D" parent="Star" index="1" unique_id=312082972]
+position = Vector2(-0.60927725, -7.2077875)
+scale = Vector2(0.13957293, 0.1427998)
+texture = ExtResource("28_bulc2")
+
 [connection signal="pressed" from="UI/WinPanel/CenterContainer/PanelContainer/VBoxContainer/HBoxContainer/RetryButton" to="." method="_on_retry_button_pressed"]
 [connection signal="pressed" from="UI/WinPanel/CenterContainer/PanelContainer/VBoxContainer/HBoxContainer/MenuButton" to="." method="_on_menu_button_pressed"]
 [connection signal="body_entered" from="MovingPlataforms/bloqueinv/sensor1" to="MovingPlataforms/bloqueinv/sensor1" method="_on_body_entered"]
 [connection signal="body_entered" from="MovingPlataforms/Aplastador3000/sensormuerte" to="MovingPlataforms/Aplastador3000" method="_on_sensormuerte_body_entered"]
 [connection signal="timeout" from="Canions/canion1/Timer" to="Canions/canion1" method="_on_timer_timeout"]
 
-[editable path="Star"]
 [editable path="Players/Player"]
+[editable path="Star"]

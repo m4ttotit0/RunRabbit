@@ -29,6 +29,7 @@
 [ext_resource type="Texture2D" uid="uid://g72dc3gygjfw" path="res://assets/extras/pisos y bloques/bloqueNetherNivel1.png" id="23_d3w4h"]
 [ext_resource type="Script" uid="uid://ddue6b1b46rf6" path="res://scenes/caida.gd" id="24_jblkw"]
 [ext_resource type="PackedScene" uid="uid://drs5jbveexfga" path="res://scenes/checkpoint.tscn" id="25_bn46i"]
+[ext_resource type="PackedScene" uid="uid://1u4e0h42f8if" path="res://scenes/bloque_invisible_colision.tscn" id="27_8s3c1"]
 [ext_resource type="Texture2D" uid="uid://dhvlty8poh4km" path="res://assets/extras/particula_fuego.png" id="29_42nwo"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_2jdof"]
@@ -1652,18 +1653,6 @@ stretch_mode = 6
 [node name="BloquesInvisibles" type="Node2D" parent="." unique_id=242984912]
 position = Vector2(697, 946)
 
-[node name="BloqueInvisible" parent="BloquesInvisibles" unique_id=361352784 instance=ExtResource("21_7u8cx")]
-position = Vector2(565, -655)
-
-[node name="BloqueInvisible2" parent="BloquesInvisibles" unique_id=686480175 instance=ExtResource("21_7u8cx")]
-position = Vector2(403, -655)
-
-[node name="BloqueInvisible3" parent="BloquesInvisibles" unique_id=1608698704 instance=ExtResource("21_7u8cx")]
-position = Vector2(457, -655)
-
-[node name="BloqueInvisible4" parent="BloquesInvisibles" unique_id=1030206221 instance=ExtResource("21_7u8cx")]
-position = Vector2(511, -655)
-
 [node name="BloqueInvisible5" parent="BloquesInvisibles" unique_id=844417655 instance=ExtResource("21_7u8cx")]
 position = Vector2(-244, -675)
 
@@ -1673,6 +1662,18 @@ metadata/_edit_group_ = true
 
 [node name="BloqueInvisible8" parent="BloquesInvisibles" unique_id=1387709793 instance=ExtResource("22_iprye")]
 position = Vector2(638, -819)
+
+[node name="BloqueInvisible4" parent="BloquesInvisibles" unique_id=361352784 instance=ExtResource("27_8s3c1")]
+position = Vector2(565, -656)
+
+[node name="BloqueInvisible2" parent="BloquesInvisibles" unique_id=846729122 instance=ExtResource("27_8s3c1")]
+position = Vector2(511, -656)
+
+[node name="BloqueInvisible3" parent="BloquesInvisibles" unique_id=329915899 instance=ExtResource("27_8s3c1")]
+position = Vector2(403, -655)
+
+[node name="BloqueInvisible" parent="BloquesInvisibles" unique_id=590227084 instance=ExtResource("27_8s3c1")]
+position = Vector2(457, -655)
 
 [node name="Anclas" type="Node2D" parent="." unique_id=2110896167]
 position = Vector2(8, -49)

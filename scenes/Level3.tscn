@@ -1022,8 +1022,9 @@ script = ExtResource("18_xwks1")
 [node name="AnimatableBody2D" type="AnimatableBody2D" parent="MovingPlataforms/Aplastador3000" unique_id=31532920]
 
 [node name="Sprite2D" type="Sprite2D" parent="MovingPlataforms/Aplastador3000/AnimatableBody2D" unique_id=435668833]
+texture_filter = 1
 position = Vector2(2077, 128)
-scale = Vector2(0.6103096, 0.44962215)
+scale = Vector2(0.75566745, 0.6880565)
 texture = ExtResource("11_1fmh2")
 region_enabled = true
 region_rect = Rect2(-1.0778198, -1.7690811, 602.49994, 398.76907)
@@ -1062,6 +1063,7 @@ shape = SubResource("RectangleShape2D_5dwya")
 debug_color = Color(0.80931807, 0.0022798574, 0.99351853, 0.41960785)
 
 [node name="zona_muerte2" type="Area2D" parent="MovingPlataforms" unique_id=690513001]
+script = ExtResource("19_bwcbd")
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="MovingPlataforms/zona_muerte2" unique_id=479358934]
 position = Vector2(1928.25, 335.5)
