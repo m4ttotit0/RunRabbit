@@ -44,6 +44,7 @@ const ENDING_SCREEN := preload("res://scripts/EndingScreen.gd")
 const GOOD_ENDING_MONO_IMAGE := "res://assets/endings/GoodEndingMonoJugador.png"
 const GOOD_ENDING_MULTI_IMAGE := "res://assets/endings/GoodEndingMultiJugador.png"
 const BAD_ENDING_IMAGE := "res://assets/endings/artworks-BadEnding.jpg"
+const BAD_ENDING_MULTI_IMAGE := "res://assets/endings/bad_ending_multi.webp"
 var ending_shown: bool = false
 ## Texto que aparece al llegar a la meta.
 var win_text: String = "¡Final del nivel!"
@@ -461,7 +462,7 @@ func _win() -> void:
 func _show_ending() -> void:
 	ending_shown = true
 	var multiplayer_mode: bool = GameData.two_players or player2 != null
-	var path: String = BAD_ENDING_IMAGE
+	var path: String = BAD_ENDING_MULTI_IMAGE if multiplayer_mode else BAD_ENDING_IMAGE
 	if GameData.has_all_fragments():
 		path = GOOD_ENDING_MULTI_IMAGE if multiplayer_mode else GOOD_ENDING_MONO_IMAGE
 	var texture := load(path) as Texture2D
