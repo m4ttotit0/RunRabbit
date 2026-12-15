@@ -59,7 +59,10 @@ func _on_resume_pressed() -> void:
 func _on_save_pressed() -> void:
 	var level := get_parent()
 	var ok: bool = level.save_progress() if level and level.has_method("save_progress") else GameData.save_game()
-	status_label.text = "Partida guardada" if ok else "Error al guardar"
+	if ok:
+		status_label.text = "Partida guardada"
+	else:
+		status_label.text = "Error al guardar (%s)" % GameData.last_error
 
 
 func _on_main_menu_pressed() -> void:

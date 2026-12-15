@@ -73,6 +73,7 @@ var load_prompt_shown: bool = false
 
 var save_dir: String = ""
 var save_path: String = ""
+var last_error: String = ""
 
 
 func _ready() -> void:
@@ -104,26 +105,46 @@ func _input(event: InputEvent) -> void:
 # Carpeta / archivo de guardado
 # ---------------------------------------------------------------------------
 
-func _setup_save_folder() -> void:
+func _candidate_dirs() -> Array[String]:
 	var candidates: Array[String] = []
 	if not OS.has_feature("editor"):
 		candidates.append(OS.get_executable_path().get_base_dir().path_join(SAVE_DIR_NAME))
 	candidates.append("user://" + SAVE_DIR_NAME)
+	return candidates
 
-	for dir in candidates:
-		# Solo se crea si no existe: nunca se sobrescribe la carpeta.
-		if not DirAccess.dir_exists_absolute(dir):
-			DirAccess.make_dir_recursive_absolute(dir)
-		if DirAccess.dir_exists_absolute(dir) and _is_writable(dir):
+
+func _dir_usable(dir: String) -> bool:
+	# Solo se crea si no existe: nunca se sobrescribe la carpeta.
+	if not DirAccess.dir_exists_absolute(dir):
+		DirAccess.make_dir_recursive_absolute(dir)
+	return DirAccess.dir_exists_absolute(dir) and _is_writable(dir)
+
+
+func _setup_save_folder(skip: String = "") -> void:
+	var usable: Array[String] = []
+	for dir in _candidate_dirs():
+		if dir != skip and _dir_usable(dir):
+			usable.append(dir)
+
+	save_dir = ""
+	for dir in usable:
+		if FileAccess.file_exists(dir.path_join(SAVE_FILE_NAME)):
 			save_dir = dir
 			break
+	if save_dir == "" and not usable.is_empty():
+		save_dir = usable[0]
+
+	if save_dir == "":
+		save_path = ""
+		push_error("[GameData] No hay ninguna carpeta donde guardar la partida.")
+		return
 
 	save_path = save_dir.path_join(SAVE_FILE_NAME)
 
 	# Si todavía no hay archivo de guardado se crea uno vacío
 	# (si ya existe NO se toca).
 	if not FileAccess.file_exists(save_path):
-		_write_file(_empty_data())
+		_write_to(save_path, JSON.stringify(_empty_data(), "\t"))
 
 	print("[GameData] Archivo de guardado: ", ProjectSettings.globalize_path(save_path))
 
@@ -139,7 +160,7 @@ func _is_writable(dir: String) -> bool:
 
 
 func has_save_file() -> bool:
-	return FileAccess.file_exists(save_path)
+	return save_path != "" and FileAccess.file_exists(save_path)
 
 
 func _empty_data() -> Dictionary:
@@ -148,6 +169,8 @@ func _empty_data() -> Dictionary:
 		"unlocked_level": 1,
 		"completed_levels": [],
 		"stars": {},
+		"deaths_single": 0,
+		"deaths_multi": 0,
 	}
 
 
@@ -160,22 +183,60 @@ func _to_data() -> Dictionary:
 		"unlocked_level": unlocked_level,
 		"completed_levels": completed_levels.duplicate(),
 		"stars": stars,
+		"deaths_single": deaths_single,
+		"deaths_multi": deaths_multi,
 	}
 
 
-func _write_file(data: Dictionary) -> bool:
-	var f := FileAccess.open(save_path, FileAccess.WRITE)
+func _write_to(path: String, text: String) -> bool:
+	var tmp := path + ".tmp"
+	var f := FileAccess.open(tmp, FileAccess.WRITE)
 	if f == null:
-		push_error("No se pudo escribir el guardado: %s" % error_string(FileAccess.get_open_error()))
+		last_error = error_string(FileAccess.get_open_error())
 		return false
-	f.store_string(JSON.stringify(data, "\t"))
+	f.store_string(text)
+	f.flush()
+	f.close()
+
+	if DirAccess.rename_absolute(tmp, path) == OK:
+		return true
+
+	DirAccess.remove_absolute(tmp)
+	f = FileAccess.open(path, FileAccess.WRITE)
+	if f == null:
+		last_error = error_string(FileAccess.get_open_error())
+		return false
+	f.store_string(text)
 	f.close()
 	return true
+
+
+func _write_file(data: Dictionary) -> bool:
+	var text := JSON.stringify(data, "\t")
+	last_error = ""
+
+	if save_path != "" and _write_to(save_path, text):
+		return true
+
+	push_warning("No se pudo escribir el guardado (%s). Reintentando en otra carpeta." % last_error)
+	var failed_dir := save_dir
+	_setup_save_folder(failed_dir)
+	if save_path != "" and _write_to(save_path, text):
+		return true
+
+	push_error("No se pudo escribir el guardado: %s" % last_error)
+	return false
 
 
 ## Guarda el progreso actual (en memoria) en el archivo save.
 func save_game() -> bool:
 	return _write_file(_to_data())
+
+
+func autosave() -> void:
+	if debug_unlock_all:
+		return
+	save_game()
 
 
 ## Lee el archivo save y carga el progreso. Devuelve false si no existe o
@@ -195,12 +256,15 @@ func load_game() -> bool:
 	unlocked_level = clampi(int(data.get("unlocked_level", 1)), 1, TOTAL_LEVELS)
 	for id in data.get("completed_levels", []):
 		completed_levels.append(int(id))
-	var stars: Dictionary = data.get("stars", {})
-	for key in stars.keys():
-		var list: Array[String] = []
-		for star_id in stars[key]:
-			list.append(str(star_id))
-		collected_stars[int(key)] = list
+	var stars = data.get("stars", {})
+	if typeof(stars) == TYPE_DICTIONARY:
+		for key in stars.keys():
+			var list: Array[String] = []
+			for star_id in stars[key]:
+				list.append(str(star_id))
+			collected_stars[int(key)] = list
+	deaths_single = maxi(int(data.get("deaths_single", 0)), 0)
+	deaths_multi = maxi(int(data.get("deaths_multi", 0)), 0)
 	return true
 
 

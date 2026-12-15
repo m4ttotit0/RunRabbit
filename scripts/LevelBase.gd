@@ -432,6 +432,7 @@ func _win() -> void:
 	_commit_pending_stars()
 	GameData.clear_checkpoint()
 	GameData.complete_level(level_id)
+	GameData.autosave()
 	_update_star_label()
 
 	# Activa el sonido de Happy Wheels
