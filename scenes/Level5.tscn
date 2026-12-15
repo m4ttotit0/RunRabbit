@@ -1157,7 +1157,7 @@ scale = Vector2(1.1099664, 1.0502794)
 texture = ExtResource("3_iedop")
 
 [node name="Player" parent="." unique_id=2085764056 instance=ExtResource("3_us807")]
-position = Vector2(5129, 247.99988)
+position = Vector2(78.999756, 528.00006)
 scale = Vector2(0.09, 0.09)
 metadata/_edit_group_ = true
 
@@ -2210,7 +2210,7 @@ region_enabled = true
 region_rect = Rect2(18.343765, 17.146, 167.80716, 431.865)
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="MovingPlatforms/CaidaBloque5/bloque" unique_id=1842818934]
-position = Vector2(-368.88803, -172.22224)
+position = Vector2(-368.88803, -179.88893)
 scale = Vector2(0.99999964, 0.99999964)
 shape = SubResource("RectangleShape2D_v0c6x")
 
