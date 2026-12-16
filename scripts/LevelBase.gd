@@ -463,12 +463,15 @@ func _show_ending() -> void:
 	ending_shown = true
 	var multiplayer_mode: bool = GameData.two_players or player2 != null
 	var path: String = BAD_ENDING_MULTI_IMAGE if multiplayer_mode else BAD_ENDING_IMAGE
+	var ending_name := "Bad Ending"
 	if GameData.has_all_fragments():
 		path = GOOD_ENDING_MULTI_IMAGE if multiplayer_mode else GOOD_ENDING_MONO_IMAGE
+		ending_name = "Good Ending"
 	var texture := load(path) as Texture2D
 	if texture == null:
 		push_error("No se pudo cargar la imagen del final: %s" % path)
-	add_child(ENDING_SCREEN.create(texture))
+	# Primero aparece el nombre del final y luego la ilustración, poco a poco.
+	add_child(ENDING_SCREEN.create(texture, ending_name))
 	get_tree().paused = true
 
 
@@ -494,7 +497,13 @@ func _on_menu_button_pressed() -> void:
 # ---------------------------------------------------------------------------
 
 
-func mostrar_screamer() -> void:
+## Probabilidad de que salga un screamer al morir por caída o trampas.
+const SCREAMER_CHANCE := 0.3
+
+## `por_enemigo` = true cuando lo mata el "enemigo": siempre sale el screamer
+## "1Formato16_9" (índice 0), sin azar ni elección aleatoria de imagen.
+## (Sigue respetando el interruptor "Screamers" del menú principal.)
+func mostrar_screamer(por_enemigo: bool = false) -> void:
 	if jugador_muerto or (win_panel and win_panel.visible):
 		return
 
@@ -512,9 +521,9 @@ func mostrar_screamer() -> void:
 			p.set_physics_process(false)
 			p.set_process_input(false)
 
-	if GameData.screamers_enabled and screamer and randf() < 0.2:
-		# Elegir un screamer aleatorio
-		var indice = randi_range(0, SCREAMER_TEXTURES.size() - 1)
+	if GameData.screamers_enabled and screamer and (por_enemigo or randf() < SCREAMER_CHANCE):
+		# El enemigo siempre usa 1Formato16_9; las demás muertes eligen al azar.
+		var indice := 0 if por_enemigo else randi_range(0, SCREAMER_TEXTURES.size() - 1)
 
 		screamer.texture = SCREAMER_TEXTURES[indice]
 		screamer.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
