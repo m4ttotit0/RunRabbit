@@ -24,8 +24,9 @@ var _title: Label = null
 var _image: TextureRect = null
 
 
-## Crea la pantalla ya configurada con el nombre del final y su ilustración.
-static func create(texture: Texture2D, title_text: String = "") -> CanvasLayer:
+## Crea la pantalla ya configurada con el nombre del final, su ilustración y
+## la música que suena mientras está abierta.
+static func create(texture: Texture2D, title_text: String = "", music_stream: AudioStream = null) -> CanvasLayer:
 	var screen := CanvasLayer.new()
 	screen.set_script(load("res://scripts/EndingScreen.gd"))
 	screen.layer = 100
@@ -59,12 +60,30 @@ static func create(texture: Texture2D, title_text: String = "") -> CanvasLayer:
 	title.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	title.modulate.a = 0.0
 	screen.add_child(title)
+
+	if music_stream != null:
+		# Se llama "EndingMusic" (no "Music") para que el autoload MusicLoop no
+		# la toque; el loop se activa aquí.
+		if "loop" in music_stream:
+			music_stream.loop = true
+		var music := AudioStreamPlayer.new()
+		music.name = "EndingMusic"
+		music.stream = music_stream
+		music.volume_db = -40.0
+		screen.add_child(music)
 	return screen
 
 
 func _ready() -> void:
 	_title = get_node_or_null("Title") as Label
 	_image = get_node_or_null("Image") as TextureRect
+	var music := get_node_or_null("EndingMusic") as AudioStreamPlayer
+	if music != null:
+		music.play()
+		# La música entra suavemente junto con el nombre del final.
+		var fade := create_tween()
+		fade.set_pause_mode(Tween.TWEEN_PAUSE_PROCESS)
+		fade.tween_property(music, "volume_db", 0.0, TITLE_FADE_IN)
 	_play_sequence()
 
 

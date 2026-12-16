@@ -45,6 +45,9 @@ const GOOD_ENDING_MONO_IMAGE := "res://assets/endings/GoodEndingMonoJugador.png"
 const GOOD_ENDING_MULTI_IMAGE := "res://assets/endings/GoodEndingMultiJugador.png"
 const BAD_ENDING_IMAGE := "res://assets/endings/bad_ending_mono.jpg"
 const BAD_ENDING_MULTI_IMAGE := "res://assets/endings/bad_ending_multi.webp"
+## Música de los finales (bueno / malo).
+const GOOD_ENDING_MUSIC := preload("res://assets/sounds/ending_good.mp3")
+const BAD_ENDING_MUSIC := preload("res://assets/sounds/ending_bad.mp3")
 var ending_shown: bool = false
 ## Texto que aparece al llegar a la meta.
 var win_text: String = "¡Final del nivel!"
@@ -464,14 +467,21 @@ func _show_ending() -> void:
 	var multiplayer_mode: bool = GameData.two_players or player2 != null
 	var path: String = BAD_ENDING_MULTI_IMAGE if multiplayer_mode else BAD_ENDING_IMAGE
 	var ending_name := "Bad Ending"
+	var ending_music: AudioStream = BAD_ENDING_MUSIC
 	if GameData.has_all_fragments():
 		path = GOOD_ENDING_MULTI_IMAGE if multiplayer_mode else GOOD_ENDING_MONO_IMAGE
 		ending_name = "Good Ending"
+		ending_music = GOOD_ENDING_MUSIC
 	var texture := load(path) as Texture2D
 	if texture == null:
 		push_error("No se pudo cargar la imagen del final: %s" % path)
 	# Primero aparece el nombre del final y luego la ilustración, poco a poco.
-	add_child(ENDING_SCREEN.create(texture, ending_name))
+	# Se silencia la música del nivel y el sonido de victoria: el final trae la suya.
+	if music is AudioStreamPlayer:
+		music.stop()
+	if sonido_victoria:
+		sonido_victoria.stop()
+	add_child(ENDING_SCREEN.create(texture, ending_name, ending_music))
 	get_tree().paused = true
 
 
