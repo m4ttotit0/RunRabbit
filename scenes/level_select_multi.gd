@@ -14,9 +14,12 @@ const LEVEL_PATHS := {
 ## El nivel 1 empieza con la cinemática.
 const LEVEL1_INTRO := "res://scenes/cinematicMulti.tscn"
 
+const MENU_NAV := preload("res://scripts/MenuNav.gd")
+
 @onready var stars_label: Label = $StarsLabel
 @onready var debug_label: Label = $DebugLabel
 @onready var background: TextureRect = $Background
+@onready var back_button: Button = $BackButton
 
 
 func _ready() -> void:
@@ -48,9 +51,26 @@ func _refresh() -> void:
 
 	stars_label.text = "Fragmentos: %d" % GameData.get_total_stars()
 	debug_label.visible = GameData.debug_unlock_all
+	_link_focus()
+
+
+## Los niveles están repartidos sobre el fondo, así que se enlazan a mano:
+## izquierda / derecha recorre 1→5 y arriba / abajo va a "Volver".
+func _link_focus() -> void:
+	var stages: Array = []
+	for stage in LEVEL_PATHS.keys():
+		var button: Button = get_node_or_null("Stage%d" % stage)
+		if button != null:
+			stages.append(button)
+	MENU_NAV.link_level_select(stages, back_button)
 
 
 func _unhandled_input(event: InputEvent) -> void:
+	# Cancelar (Esc / botón B del control) vuelve al menú principal.
+	if event.is_action_pressed("ui_cancel"):
+		get_viewport().set_input_as_handled()
+		_on_back_button_pressed()
+		return
 	if not (event is InputEventKey and event.pressed and not event.echo \
 			and event.ctrl_pressed):
 		return

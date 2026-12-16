@@ -4,6 +4,7 @@ extends CanvasLayer
 ## ESC abre/cierra el menú.
 
 const MAIN_MENU_SCENE := "res://scenes/MainMenu.tscn"
+const MENU_NAV := preload("res://scripts/MenuNav.gd")
 
 @onready var root: Control = $Root
 @onready var resume_button: Button = $Root/CenterContainer/PanelContainer/VBoxContainer/ResumeButton
@@ -19,6 +20,8 @@ func _ready() -> void:
 	resume_button.pressed.connect(_on_resume_pressed)
 	save_button.pressed.connect(_on_save_pressed)
 	main_menu_button.pressed.connect(_on_main_menu_pressed)
+	# Abajo desde el último botón vuelve al primero (y al revés).
+	MENU_NAV.wrap_vertical([resume_button, save_button, main_menu_button])
 
 
 func _unhandled_input(event: InputEvent) -> void:
@@ -26,7 +29,9 @@ func _unhandled_input(event: InputEvent) -> void:
 			and event.keycode == KEY_ESCAPE
 	var is_start: bool = event is InputEventJoypadButton and event.pressed \
 			and event.button_index == JOY_BUTTON_START
-	if not (is_escape or is_start):
+	# Con el menú abierto, "cancelar" (botón B del control) también lo cierra.
+	var is_cancel: bool = root.visible and event.is_action_pressed("ui_cancel")
+	if not (is_escape or is_start or is_cancel):
 		return
 	get_viewport().set_input_as_handled()
 	if root.visible:

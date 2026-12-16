@@ -1,5 +1,7 @@
 extends Control
 
+const MENU_NAV := preload("res://scripts/MenuNav.gd")
+
 @onready var mode_panel: Control = $ModePanel
 @onready var control_panel: Control = $ControlPanel
 @onready var load_panel: Control = $LoadPanel
@@ -30,6 +32,7 @@ func _ready() -> void:
 	load_panel.visible = not GameData.load_prompt_shown
 
 	_sync_background_focus()
+	_link_focus()
 
 	if load_panel.visible:
 		load_yes_button.grab_focus()
@@ -39,11 +42,36 @@ func _ready() -> void:
 	Input.joy_connection_changed.connect(_on_joy_connection_changed)
 
 
+## Enlaza el foco a mano para que las flechas / D-pad se muevan de forma
+## predecible: Play ↔ Exit en fila, el interruptor de screamers arriba, y las
+## listas de los paneles dan la vuelta (de la última opción a la primera).
+func _link_focus() -> void:
+	play_button.focus_neighbor_right = play_button.get_path_to(quit_button)
+	play_button.focus_neighbor_left = play_button.get_path_to(quit_button)
+	quit_button.focus_neighbor_left = quit_button.get_path_to(play_button)
+	quit_button.focus_neighbor_right = quit_button.get_path_to(play_button)
+	for b in [play_button, quit_button]:
+		b.focus_neighbor_top = b.get_path_to(screamer_toggle)
+		b.focus_neighbor_bottom = b.get_path_to(screamer_toggle)
+	screamer_toggle.focus_neighbor_top = screamer_toggle.get_path_to(quit_button)
+	screamer_toggle.focus_neighbor_bottom = screamer_toggle.get_path_to(quit_button)
+	screamer_toggle.focus_neighbor_left = screamer_toggle.get_path_to(play_button)
+
+	for panel in [mode_panel, control_panel, load_panel]:
+		var buttons: Array = []
+		for node in panel.find_children("*", "Button", true, false):
+			buttons.append(node)
+		MENU_NAV.wrap_vertical(buttons)
+
+
 func _sync_background_focus() -> void:
 	var panel_open := mode_panel.visible or control_panel.visible or load_panel.visible
 	var mode := Control.FOCUS_NONE if panel_open else Control.FOCUS_ALL
 	play_button.focus_mode = mode
 	quit_button.focus_mode = mode
+	# El interruptor de screamers también es del fondo: sin esto el foco se
+	# "escapaba" hacia él desde los paneles.
+	screamer_toggle.focus_mode = mode
 
 
 func _unhandled_input(event: InputEvent) -> void:

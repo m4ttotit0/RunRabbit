@@ -2,6 +2,24 @@
 
 [ext_resource type="FontFile" uid="uid://do0ad456okxou" path="res://fonts/Minecraft.ttf" id="1_wkbgy"]
 
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_focus"]
+draw_center = false
+border_width_left = 4
+border_width_top = 4
+border_width_right = 4
+border_width_bottom = 4
+border_color = Color(1, 0.85, 0.2, 1)
+corner_radius_top_left = 4
+corner_radius_top_right = 4
+corner_radius_bottom_right = 4
+corner_radius_bottom_left = 4
+expand_margin_left = 3.0
+expand_margin_top = 3.0
+expand_margin_right = 3.0
+expand_margin_bottom = 3.0
+
 [resource]
 default_font = ExtResource("1_wkbgy")
 default_font_size = 24
+Button/styles/focus = SubResource("StyleBoxFlat_focus")
+CheckButton/styles/focus = SubResource("StyleBoxFlat_focus")
